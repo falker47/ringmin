@@ -80,6 +80,8 @@ Repository materials:
 
 Both papers are publicly available as arXiv preprints. Journal preparation and any subsequent editorial review are separate from these public versions; this README does not claim journal acceptance.
 
+**Journal manuscripts, December 2026.** Revised manuscripts of both papers are prepared and not yet submitted: [Paper I for the Journal of Global Optimization](paper_assets/journal_p1_jogo/MATH_DIFF.md) (tag `paper-i-jogo-r1`) and [Paper II for the SIAM Journal on Discrete Mathematics](paper_assets/journal_p2_sidma/MATH_DIFF.md) (tag `paper-ii-sidma-r1`). They go beyond the public arXiv versions described above: Paper I adds certified brackets for square radii, and Paper II adds a limit law for general radius profiles, an explicit convergence rate and certified upper bounds. The upload packages are in [`submission/`](submission/AUTHOR_ACTIONS_IT.md), and the [publication history](knowledge/PUBLICATION_HISTORY.md) records which version is public.
+
 > **Italian introduction:** [SPIEGAMI.md](SPIEGAMI.md) explains the geometric problem, the main results, and the distinction between finite certification and asymptotic theory without requiring specialist background.
 
 ## Mathematical scope

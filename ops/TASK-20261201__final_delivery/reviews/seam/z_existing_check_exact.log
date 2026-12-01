@@ -1,0 +1,17 @@
+derivative_upper_c5_at_6=-205349/72000 margin_below_minus_8over3=13349/72000
+derivative_lower_c6_at_6=1398247/363000 margin_above_8over3=430247/363000
+parity_constructions=4 cyclic_edges=104 central_correction=PASS
+c=5 gate=radical_coefficient degree=8 positive_coefficients=9 origin_zero=False endpoint_1over6=PASS
+c=5 gate=lower_presquare degree=10 positive_coefficients=11 origin_zero=False endpoint_1over6=PASS
+c=5 gate=lower_margin degree=20 positive_coefficients=20 origin_zero=True endpoint_1over6=PASS
+c=5 gate=upper_presquare degree=10 positive_coefficients=11 origin_zero=False endpoint_1over6=PASS
+c=5 gate=upper_margin degree=20 positive_coefficients=20 origin_zero=True endpoint_1over6=PASS
+c=6 gate=radical_coefficient degree=8 positive_coefficients=9 origin_zero=False endpoint_1over6=PASS
+c=6 gate=lower_presquare degree=10 positive_coefficients=11 origin_zero=False endpoint_1over6=PASS
+c=6 gate=lower_margin degree=20 positive_coefficients=20 origin_zero=True endpoint_1over6=PASS
+c=6 gate=upper_presquare degree=10 positive_coefficients=11 origin_zero=False endpoint_1over6=PASS
+c=6 gate=upper_margin degree=20 positive_coefficients=20 origin_zero=True endpoint_1over6=PASS
+targeted_rejections=6 PASS
+exact_sequence_gates=PASS arithmetic=stdlib/Fraction optimized_safe=YES
+production_imports=0 diagnostic_imports=0 root_evaluations=0 k_scan=NONE
+exit=0

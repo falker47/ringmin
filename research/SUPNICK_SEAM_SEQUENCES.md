@@ -468,3 +468,22 @@ The dossier records normal/optimized exact runs, rejection checks, a
 separate symbolic differentiation audit, and the existing radius-6 exact
 bridge check. No finite diagnostic supplies a premise of (1) or (2), and
 no radius-by-radius onset artifacts were generated.
+
+## Independent review, 2026-12-01
+
+A fresh agent re-derived this note line by line and recomputed every
+algebraic and rational gate. It found no mathematical error and no gap
+([report](../ops/TASK-20261201__final_delivery/reviews/REVIEW_SEAM.md)).
+Its editorial remarks are recorded here; the text above is unchanged.
+
+- Section 5, (19): at `c=6`, `k=6` the bound `[c^3/480+c^2/64]/(pi k^2)`
+  equals `3/320` exactly when `pi` is replaced by `3`. The strict
+  inequality `<3/320` therefore holds through `pi>3`. The final margins are
+  unaffected.
+- Section 4: (14) holds for every real `k>=6`, that is `0<t<=1/6`.
+  Section 6 integrates over real `k`.
+- Section 2: the hypothesis used is `c<=k`.
+- Dependencies: Lemma 1 of `FIXED_K_SUPNICK_SEAM.md` uses Supnick
+  optimality. Lemma A.1 of the JOGO draft of Paper I proves the same growth
+  of the chain root by edge matching, without it; a reader of that draft
+  should use Lemma A.1.

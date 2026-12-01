@@ -1,0 +1,27 @@
+macros: {'CstarLower': '0.1405694688', 'CstarUpper': '0.140958576058', 'CtwoUpper': '0.088581212993'}
+  [ok] numbers.tex defines exactly CstarLower, CstarUpper, CtwoUpper
+  [ok] abstract spells out the same three decimals as the macros
+  [ok] main.tex has no other literal copy of the upper decimals outside the abstract (macros used elsewhere)
+  [ok] 'Take m=3200' and both artifacts have n = 3200
+  [ok] printed H (p=1) 4531424532506678377 = artifact span = max-min of positions
+  [ok] printed H (p=2) 9108638531 = artifact span = max-min of positions
+  [ok] printed D: m*10^12 (p=1), m^2 (p=2) = artifact D
+  [ok] artifact B fields equal the printed ceilings
+  [ok] 'all 5,118,400 pairs' = C(3200,2)
+  [ok] line_upper/numbers.tex and journal_p2_v4/numbers.tex agree with journal_p2_sidma/numbers.tex
+  [ok] Remark interval upper end = line_upper CstarBlockUpper
+  [ok] article Proposition 'lower' enclosure digits
+  [ok] supplement abstract enclosure has the same digits
+  [ok] CstarLower 0.1405694688 is a truncation of the enclosure's lower end (safe)
+  [ok] 1/8 < CstarLower < CstarUpper < four-block lower end
+  [ok] C_2 lower endpoint (434+4sqrt2)/(1587pi): abstract, section 'upper', supplement abstract, Theorem SM13.1 all agree
+  [ok] 'approximately 0.08818344' and 'approximately 0.09093052' printed, correct to the printed digits
+  [ok] 857/(3000 pi) printed twice in main.tex
+  [ok] lower endpoint < CtwoUpper < 857/(3000pi); 1/(6pi) < lower endpoint
+  [ok] supplement theorem concerns liminf R_2^*(n)/n^3
+  [ok] article cites s1-thm:square-lower; label exists; supplement inputs the section
+  [ok] worked example: 37/162 in text and table; bracket 5/(81pi), 32/(81pi) and table [5/81,32/81]
+  [ok] 37/162 -+ 1/6 = 5/81, 32/81 ; 7/32 -+ 1/4 = -1/32, 15/32 ; 41/216 - 1/6, + 1/4 = 5/216, 95/216
+  [ok] words.tex: 'k=r=64 gives width 1/(32pi) < 0.01'
+  [ok] C_2 >= 1/(6pi) printed in Corollary profile-powers and in section 'upper'
+OVERALL: PASS

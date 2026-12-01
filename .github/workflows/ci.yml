@@ -31,3 +31,20 @@ jobs:
 
       - name: Verify complete global brackets and original input binding
         run: python -I -S verify_global_brackets.py
+
+      - name: Verify Paper II package integrity
+        run: python -I -S paper_assets/paper_ii_journal/verify_package.py
+
+      - name: Verify Paper II bounded mathematics including LP and S1 controls
+        run: python -I paper_assets/paper_ii_journal/verify_math.py --with-lp
+
+      - name: Verify the arithmetic of the rate theorem of Paper II
+        run: python -I -S -B independent_check/p2_rate/check.py
+
+      - name: Verify the 24 general-radii certificates of Paper I
+        run: python -I -S paper_assets/general_radii/verify_radii_certificate.py --all
+
+      - name: Verify the two line certificates of Paper II
+        run: |
+          python -I -S paper_assets/line_upper/verify_line_certificate.py paper_assets/line_upper/certificates/p1_n03200.json
+          python -I -S paper_assets/line_upper/verify_line_certificate.py paper_assets/line_upper/certificates/p2_n03200.json

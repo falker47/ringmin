@@ -1,0 +1,49 @@
+p=1
+  [ok] baseline: verdict=True (expected True)
+     pi bounds vs Arb: True | least 12-digit ceiling: True
+  [ok] move label 1682 one unit toward its tight partner: verdict=False (expected False)
+      reason: pair constraint violated at labels (32, 1682) (lhs-rhs=-4751359999999989760000)
+  [ok] swap positions of labels 1 and m: verdict=False (expected False)
+      reason: pair constraint violated at labels (298, 3200) (lhs-rhs=-9761812479999999670769134933104640000)
+  [ok] shrink placement by 1e-9: verdict=False (expected False)
+      reason: pair constraint violated at labels (1, 298) (lhs-rhs=-6102825135571999744000000)
+  [ok] coincident labels 2,3: verdict=False (expected False)
+      reason: pair constraint violated at labels (2, 3) (lhs-rhs=-61440000000000000000000000000000)
+  [ok] tightened ceiling 0.140958576057: verdict=False (expected False)
+      reason: ceiling not certified
+  [ok] printed H off by one: verdict=False (expected False)
+      reason: span numerator 4531424532506678377 != printed 4531424532506678376
+  [ok] wrong D rule: verdict=False (expected False)
+  [ok] certificate judged under the other profile's separation rule: verdict=True (expected True)
+      reason: None
+  [ok] missing label: verdict=False (expected False)
+p=2
+  [ok] baseline: verdict=True (expected True)
+     pi bounds vs Arb: True | least 12-digit ceiling: True
+  [ok] move label 3198 one unit toward its tight partner: verdict=False (expected False)
+      reason: pair constraint violated at labels (1, 3198) (lhs-rhs=-10240000)
+  [ok] swap positions of labels 1 and m: verdict=False (expected False)
+      reason: pair constraint violated at labels (703, 3200) (lhs-rhs=-47144960000)
+  [ok] shrink placement by 1e-9: verdict=False (expected False)
+      reason: pair constraint violated at labels (622, 1429) (lhs-rhs=-10240000)
+  [ok] coincident labels 2,3: verdict=False (expected False)
+      reason: pair constraint violated at labels (2, 3) (lhs-rhs=-61440000)
+  [ok] tightened ceiling 0.088581212992: verdict=False (expected False)
+      reason: ceiling not certified
+  [ok] printed H off by one: verdict=False (expected False)
+      reason: span numerator 9108638531 != printed 9108638530
+  [ok] wrong D rule: verdict=False (expected False)
+  [ok] certificate judged under the other profile's separation rule: verdict=False (expected False)
+      reason: pair constraint violated at labels (1, 3198) (lhs-rhs=-335229878231040000)
+  [ok] missing label: verdict=False (expected False)
+semantic control, p=2 small n: certificate span vs exhaustive minimum over all orders (exact)
+  n=3: exact b_n = 6/9; certificate span 6/9; feasible=True; cert>=min: True; equal: True
+  n=4: exact b_n = 14/16; certificate span 14/16; feasible=True; cert>=min: True; equal: True
+  n=5: exact b_n = 28/25; certificate span 28/25; feasible=True; cert>=min: True; equal: True
+  n=6: exact b_n = 50/36; certificate span 50/36; feasible=True; cert>=min: True; equal: True
+semantic control, p=1 small n (FLOAT exploration only): certificate span vs exhaustive minimum
+  n=3: float b_n ~ 1.048754789981; certificate span 1.048754789981; diff 3.424e-13
+  n=4: float b_n ~ 1.465925826289; certificate span 1.465925826290; diff 4.319e-13
+  n=5: float b_n ~ 1.849207130520; certificate span 1.849207130520; diff 3.930e-13
+  n=6: float b_n ~ 2.282907847862; certificate span 2.282907847862; diff 3.983e-13
+ALL CONTROLS AS EXPECTED
