@@ -1302,7 +1302,7 @@ symbolic rank/identity checks and finite diagnostics are recorded in
 
 **Recorded:** 2026-12-01. **Source of every statement below:**
 `paper_assets/journal_p2_sidma/` (`main.tex`, `sections/`, `supplement.tex`)
-at tag `paper-ii-sidma-r1`. Statement numbers are those of that PDF. This
+at tag `paper-ii-sidma-r2`. Statement numbers are those of that PDF. This
 entry indexes the results; the manuscript holds the proofs.
 
 | Claim | Class | Evidence |

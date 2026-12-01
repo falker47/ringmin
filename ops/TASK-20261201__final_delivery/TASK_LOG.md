@@ -108,3 +108,17 @@ Append-only. Times are UTC.
 - 2026-12-01T12:59:04Z. Package builder: text members of every archive now get LF line
   endings on every platform (this checkout has `core.autocrlf=true`).
   Two builds from two checkouts of `d2f4c09` gave 20 identical files.
+- 2026-12-01T13:31:16Z. Gate 7: final check delivered (`reviews/FINAL_CHECK.md`). All 20
+  package files rebuilt byte-identical from a fresh clone of the tag. Ten
+  defects, one of them a wrong revision pointer in Remark 5.3 of Paper I.
+- 2026-12-01T13:31:16Z. Own error found by the final check: this task had written lines
+  about the earlier editorial history of the manuscripts into `PLAN.md`,
+  two cover-letter drafts and two stored reports, in a public repository.
+  They are removed from the current tree. They remain in the history of
+  `main` and under the `-r1` tags; a history rewrite is outside this
+  task's authorization and is left to the author.
+- 2026-12-01T13:31:16Z. Branch `delivery/r2`: Remark 5.3 pointer fixed; tag names
+  `paper-ii-sidma-r2` and `paper-i-jogo-r2` in manuscripts, tests and
+  package texts; MR journal abbreviations in the SIDMA bibliography;
+  `SMindex.html` disclosure; package texts corrected; builder leaves unused
+  bibliography files out of the arXiv tarballs. PDFs rebuilt.

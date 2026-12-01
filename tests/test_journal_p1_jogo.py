@@ -16,7 +16,7 @@ REVIEWED = ASSETS / "journal_p1_v5"
 JOGO = ASSETS / "journal_p1_jogo"
 FIGURES = ("01_kernel", "02_necklace", "03_seam", "04_witness", "05_ratios", "06_deficits")
 BUILD = runpy.run_path(str(JOGO / "build.py"))
-RELEASE_TAG = "paper-i-jogo-r1"
+RELEASE_TAG = "paper-i-jogo-r2"
 
 
 def tex(folder, name="main.tex"):
@@ -109,9 +109,9 @@ SEAM_REMARK = (
     r"rational bridges for $k=4,5,6$ of the kind given in Appendix~\ref{app:seam}, followed "
     r"by an induction on $k\ge6$. It is recorded in the notes "
     r"\path{research/SUPNICK_SEAM_SEQUENCES.md} and \path{research/RADIUS4_SEAM_ONSET.md} to "
-    r"\path{research/RADIUS6_SEAM_ONSET.md} of the repository revision cited in "
-    r"Section~\ref{sec:repro}. An independent interval-arithmetic certificate in "
-    r"\path{research/fable_sprint_2026-11/seam} of the same revision confirms these values "
+    r"\path{research/RADIUS6_SEAM_ONSET.md} of the repository of Section~\ref{sec:repro} at "
+    r"tag \GeneralRadiiCommit. An independent interval-arithmetic certificate in "
+    r"\path{research/fable_sprint_2026-11/seam} at the same tag confirms these values "
     r"for all $k\le5000$. \end{remark}"
 )
 DELIVERY = (
