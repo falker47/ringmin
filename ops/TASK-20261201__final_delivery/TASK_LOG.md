@@ -101,3 +101,10 @@ Append-only. Times are UTC.
   two certificate checks added to CI; `CURRENT_STATUS.md` rewritten;
   texts of the four packages, `AUTHOR_ACTIONS_IT.md` and `VOICE_NOTES.md`
   written.
+- 2026-12-01T12:59:04Z. PR #30 opened. Hosted checks on `d2f4c09`, inspected with
+  `gh pr checks 30`: `test` (push), `test` (pull request),
+  `referee-check`, `quadratic-lower-bound`, `reproduce`, GitGuardian:
+  all pass.
+- 2026-12-01T12:59:04Z. Package builder: text members of every archive now get LF line
+  endings on every platform (this checkout has `core.autocrlf=true`).
+  Two builds from two checkouts of `d2f4c09` gave 20 identical files.

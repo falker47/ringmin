@@ -87,11 +87,20 @@ def write_text(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+TEXT_SUFFIXES = (".tex", ".bib", ".bbl", ".json", ".txt", ".html")
+
+
+def lf(name, data):
+    """Text members get LF line endings on every platform; binaries are untouched."""
+    return data.replace(b"\r\n", b"\n") if name.endswith(TEXT_SUFFIXES) else data
+
+
 def deterministic_tar_gz(target, members):
     """members: list of (archive name, bytes). Sorted, fixed metadata."""
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w", format=tarfile.USTAR_FORMAT) as archive:
         for name, data in sorted(members):
+            data = lf(name, data)
             info = tarfile.TarInfo(name)
             info.size, info.mtime, info.mode = len(data), int(EPOCH), 0o644
             info.uid = info.gid = 0
@@ -105,7 +114,7 @@ def deterministic_tar_gz(target, members):
 def deterministic_zip(target, members):
     with ZipFile(target, "w") as archive:
         for name, data in sorted(members):
-            archive.writestr(ZipInfo(name, (1980, 1, 1, 0, 0, 0)), data, compress_type=ZIP_DEFLATED)
+            archive.writestr(ZipInfo(name, (1980, 1, 1, 0, 0, 0)), lf(name, data), compress_type=ZIP_DEFLATED)
 
 
 def stage_sidma(stage, review):
@@ -157,7 +166,7 @@ def package_p2(out):
         for name in ("main.pdf", "supplement.pdf"):
             shutil.copyfile(stage / name, target / name)
         for name in ("s1_support.zip", "SMindex.html"):
-            shutil.copyfile(SIDMA / name, target / name)
+            (target / name).write_bytes(lf(name, (SIDMA / name).read_bytes()))
         names = ["main.tex", "supplement.tex", "shared.tex", "numbers.tex", "references.bib",
                  "supplement-references.bib", "main.bbl", "supplement.bbl",
                  "siamart251216.cls", "siamplain.bst"]
@@ -241,7 +250,10 @@ def package_p1(out):
     for index in range(1, 7):
         shutil.copyfile(JOGO / f"Fig{index}.pdf", target / f"Fig{index}.pdf")
     with ZipFile(target / "latex_source.zip") as archive:
-        members = [(name, archive.read(name)) for name in archive.namelist() if name != "main.pdf"]
+        everything = [(name, archive.read(name)) for name in archive.namelist()]
+    # Same members, LF line endings in the text files on every platform.
+    deterministic_zip(target / "latex_source.zip", everything)
+    members = [(name, data) for name, data in everything if name != "main.pdf"]
     names = sorted(name for name, _ in members)
     # arXiv compiles the same flat source from its .bbl; the .bib and .bst stay
     # in the tarball as unused files so that the two uploads hold one source.
