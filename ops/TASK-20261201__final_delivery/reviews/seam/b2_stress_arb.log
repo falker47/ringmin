@@ -1,0 +1,40 @@
+radius-6 bridge: C_(6,29)(211/2) < 2pi : True   C-2pi = [-0.00438104304948 +/- 4.96e-15]
+radius-6 bridge: C_(6,30)(211/2) > 2pi : True   C-2pi = [0.400795479021 +/- 2.13e-13]
+radius-4 bridge: C_(4,20)(50) < 2pi : True;  T_(4,20) > 50: True
+radius-4 bridge: C_(4,21)(50) > 2pi : True;  T_(4,21) < 50: True
+radius-5 bridge: C_(5,24)(75) < 2pi : True;  T_(5,24) > 75: True
+radius-5 bridge: C_(5,25)(75) > 2pi : True;  T_(5,25) < 75: True
+T_(6,29) > 211/2: True;  T_(6,30) < 211/2: True
+
+info (1) D_5(k)-D_5(k+1)>0 [k<6 (info only)]                    min slack >= -0.989299 at 1  not-certified at [1, 2]
+ok   (1) D_5(k)-D_5(k+1)>0 [k>=6]                               min slack >= 3.41153 at 6
+ok   (1) D_6(k+1)-D_6(k)>0 [k<6 (info only)]                    min slack >= 3.63303 at 1
+ok   (1) D_6(k+1)-D_6(k)>0 [k>=6]                               min slack >= 4.04902 at 6
+ok   (10) (X-L/2+2)-R>0 [k<6 (outside the note's domain, info only)] min slack >= 1.48244 at (5, 5)
+ok   (10) (X-L/2+2)-R>0 [k>=6]                                  min slack >= 1.42764 at (5000, 5)
+ok   (10) R-(X-L/2-1/2)>0 [k<6 (outside the note's domain, info only)] min slack >= 0.958968 at (1, 5)
+ok   (10) R-(X-L/2-1/2)>0 [k>=6]                                min slack >= 1.02145 at (6, 6)
+ok   (11) (D-V)-a>0 [k<6 (outside the note's domain, info only)] min slack >= 1.04349 at (1, 6)
+ok   (11) (D-V)-a>0 [k>=6]                                      min slack >= 1.11698 at (6, 6)
+ok   (11) b-(D-V)>0 [k<6 (outside the note's domain, info only)] min slack >= 1.53147 at (5, 5)
+ok   (11) b-(D-V)>0 [k>=6]                                      min slack >= 1.4759 at (4999, 5)
+ok   (12) -8/3-V_5'>0                                           min slack >= 0.319273 at 6.0
+ok   (12) V_6'-8/3>0                                            min slack >= 1.32663 at 6.0
+ok   (14) (2a k+b+1/8)-dT/dk>0 c=5                              min slack >= 0.125 at 100000000.0
+ok   (14) (2a k+b+1/8)-dT/dk>0 c=6                              min slack >= 0.125 at 100000000.0
+ok   (14) dT/dk-(2a k+b-1/8)>0 c=5                              min slack >= 0.122933 at 6.0
+ok   (14) dT/dk-(2a k+b-1/8)>0 c=6                              min slack >= 0.122092 at 6.0
+ok   (19) 3/320-e>0 c=5                                         min slack >= 0.00467875 at 6.0
+ok   (19) 3/320-e>0 c=6                                         min slack >= 0.00234861 at 6.0
+ok   (19) e>=0 (certified e>-1e-40) c=5                         min slack >= 8.28932e-27 at 5000000000000.0
+ok   (19) e>=0 (certified e>-1e-40) c=6                         min slack >= 1.28916e-26 at 5000000000000.0
+ok   (7) (F+3/16)-S>0 [k<6 (outside the note's domain, info only)] min slack >= 0.154012 at (5, 5)
+ok   (7) (F+3/16)-S>0 [k>=6]                                    min slack >= 0.151626 at (4979, 5)
+ok   (7) S-(F-4/15)>0 [k<6 (outside the note's domain, info only)] min slack >= 0.249612 at (1, 6)
+ok   (7) S-(F-4/15)>0 [k>=6]                                    min slack >= 0.293564 at (6, 5)
+ok   (9) 12X+9-(L-1)^2>0 [k<6 (outside the note's domain, info only)] min slack >= 73.895 at (1, 5)
+ok   (9) 12X+9-(L-1)^2>0 [k>=6]                                 min slack >= 321.686 at (6, 5)
+ok   -D_5>0 [k>=6]                                              min slack >= 0.58125 at (6, 5)
+ok   D_6>0 [k>=6]                                               min slack >= 24.8497 at (6, 6)
+
+ALL IN-DOMAIN CHECKS CERTIFIED

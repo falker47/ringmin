@@ -1,0 +1,33 @@
+own T = 2138057168129933495719360746323741566602
+n= 3 L=0.38338703613 U=0.38338703614 table=True UP ok strict=True min d-(a+b)=1.91e-38 | LOW d=0 k=3 cores=1 K=0 P=2 E=0 unexcl=0 min margin=3.240e-11 rad complete=True cert-counts=True brute=True alt=[] ctrl@U fails=True VERIFIED=True [0.01s]
+      alt depth d=1 k=3: cores=1 K=1 E=3 unexcl=0 complete=True
+n= 4 L=1.49562841187 U=1.49562841188 table=True UP ok strict=True min d-(a+b)=3.75e-38 | LOW d=0 k=4 cores=3 K=0 P=6 E=0 unexcl=0 min margin=7.004e-12 rad complete=True cert-counts=True brute=True alt=[True] ctrl@U fails=True VERIFIED=True [0.0s]
+      alt depth d=0 k=5: cores=12 K=6 E=6 unexcl=0 complete=True
+      alt depth d=2 k=3: cores=1 K=1 E=12 unexcl=0 complete=True
+n= 5 L=3.93432771714 U=3.93432771715 table=True UP ok strict=True min d-(a+b)=7.43e-38 | LOW d=1 k=4 cores=3 K=0 P=6 E=0 unexcl=0 min margin=3.287e-12 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [0.0s]
+      alt depth d=0 k=6: cores=60 K=44 E=44 unexcl=0 complete=True
+      alt depth d=2 k=4: cores=3 K=3 E=60 unexcl=0 complete=True
+n= 6 L=8.46793507608 U=8.46793507609 table=True UP ok strict=True min d-(a+b)=1.04e-37 | LOW d=1 k=5 cores=12 K=0 P=24 E=0 unexcl=0 min margin=2.756e-12 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [0.0s]
+      alt depth d=1 k=6: cores=60 K=2 E=12 unexcl=0 complete=True
+      alt depth d=3 k=4: cores=3 K=3 E=360 unexcl=0 complete=True
+n= 7 L=15.00637525781 U=15.00637525782 table=True UP ok strict=True min d-(a+b)=1.36e-37 | LOW d=2 k=5 cores=12 K=4 P=16 E=120 unexcl=0 min margin=1.169e-12 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [0.01s]
+      alt depth d=1 k=7: cores=360 K=61 E=427 unexcl=0 complete=True
+      alt depth d=3 k=5: cores=12 K=12 E=2520 unexcl=0 complete=True
+n= 8 L=24.81845494656 U=24.81845494657 table=True UP ok strict=True min d-(a+b)=1.88e-37 | LOW d=2 k=6 cores=60 K=0 P=120 E=0 unexcl=0 min margin=1.244e-13 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [0.02s]
+      alt depth d=1 k=8: cores=2520 K=687 E=5496 unexcl=0 complete=True
+      alt depth d=3 k=6: cores=60 K=28 E=9408 unexcl=0 complete=True
+n= 9 L=37.92684891176 U=37.92684891177 table=True UP ok strict=True min d-(a+b)=2.60e-37 | LOW d=2 k=7 cores=360 K=0 P=720 E=0 unexcl=0 min margin=7.151e-13 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [0.14s]
+      alt depth d=2 k=8: cores=2520 K=46 E=3312 unexcl=0 complete=True
+      alt depth d=4 k=6: cores=60 K=60 E=181440 unexcl=0 complete=True
+n=10 L=54.90598352079 U=54.90598352080 table=True UP ok strict=True min d-(a+b)=6.33e-37 | LOW d=3 k=7 cores=360 K=2 P=716 E=1008 unexcl=0 min margin=4.437e-13 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [1.46s]
+      alt depth d=2 k=9: cores=20160 K=1084 E=97560 unexcl=0 complete=True
+      alt depth d=4 k=7: cores=360 K=157 E=791280 unexcl=0 complete=True
+n=11 L=76.60997082351 U=76.60997082352 table=True UP ok strict=True min d-(a+b)=7.64e-37 | LOW d=3 k=8 cores=2520 K=0 P=5040 E=0 unexcl=0 min margin=4.444e-13 rad complete=True cert-counts=True brute=True alt=[True, True] ctrl@U fails=True VERIFIED=True [11.31s]
+      alt depth d=2 k=10: cores=181440 K=18664 E=2053040 unexcl=0 complete=True
+      alt depth d=4 k=8: cores=2520 K=53 E=419760 unexcl=0 complete=True
+n=12 L=103.29187664743 U=103.29187664744 table=True UP ok strict=True min d-(a+b)=4.51e-37 | LOW d=3 k=9 cores=20160 K=32 P=40256 E=31680 unexcl=0 min margin=1.839e-13 rad complete=True cert-counts=True brute=- alt=[True, True] ctrl@U fails=True VERIFIED=True [15.29s]
+ALL_OK True
+
+real	0m28.467s
+user	0m0.015s
+sys	0m0.015s

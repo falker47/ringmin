@@ -1,0 +1,21 @@
+schema: ringmin-seam-certificate/1 kmax: 5000 k_window: 60 window_extra: 60 records: 18910 other keys: []
+{
+ "records_checked": 18910,
+ "duplicates": 0,
+ "bad_order": [],
+ "bracket_not_certified": [],
+ "sign_not_certified_or_mismatch": [],
+ "compared_with_referee_run": 18910,
+ "disagreements_with_referee_run": [],
+ "expected_minus_present": 0,
+ "present_minus_expected": 0,
+ "k_without_certified_onset_pair": [],
+ "window_sign_violations(k<=k_window)": [],
+ "min_abs_delta_lower_bound": [
+  5000,
+  20006,
+  2.372414624224169e-09
+ ],
+ "max_rel_bracket_width": 2.0000010230044525e-09,
+ "seconds": 61.3
+}

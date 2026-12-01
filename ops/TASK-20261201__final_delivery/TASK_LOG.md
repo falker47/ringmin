@@ -48,3 +48,19 @@ Append-only. Times are UTC.
   state: the two reviews of gate 2, the two from-scratch rechecks, the two
   bibliography checks. The two editor-facing agents are resumed after the
   mathematical gates return, to keep the usage below the limit.
+- 2026-12-01T12:25Z. Gate 3c closed: both bibliography reports delivered.
+- 2026-12-01T12:30Z. Gate 3b closed for Paper II; gate 2a closed, rate
+  theorem ACCEPT with four required changes to the LaTeX section.
+- 2026-12-01T12:40Z. Gate 2b closed: finite seam certificate ACCEPT, all-`k`
+  proof note ACCEPT. Decision: remark in Paper I, no new theorem.
+- 2026-12-01T12:45Z. The public arXiv versions (Paper I v4, Paper II v3)
+  were built on `codex/arxiv-editorial-replacements` (`0d08e13`), which is
+  on neither line; arXiv v3 names commit `4b3721d`. Trial merge into the
+  trial tree: one conflict (`CURRENT_STATUS.md`), suites pass, and
+  `source_bundle.zip` becomes the build that arXiv v3 names. It will be
+  merged into the integration branch.
+- 2026-12-01T12:55Z. `fable/final-p2`: merged `ea59847` (PR #25) with a
+  merge commit; wrote `sections/rate.tex` and
+  `independent_check/p2_rate/check.py` (exit 0, 9 s).
+- 2026-12-01T13:05Z. Gate 3b closed for Paper I. Reports and reviewers'
+  scripts copied to `reviews/`, machine paths removed.

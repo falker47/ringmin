@@ -1,0 +1,7 @@
+own T = 2138057168129933495719360746323741566602
+n=12 L=103.29187664743 U=103.29187664744 table=True UP ok strict=True min d-(a+b)=4.51e-37 | LOW d=3 k=9 cores=20160 K=32 P=40256 E=31680 unexcl=0 min margin=1.839e-13 rad complete=True cert-counts=True brute=True alt=[] ctrl@U fails=True VERIFIED=True [115.09s]
+ALL_OK True
+
+real	1m55.554s
+user	0m0.031s
+sys	0m0.015s

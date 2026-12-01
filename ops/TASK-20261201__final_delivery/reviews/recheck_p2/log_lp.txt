@@ -1,0 +1,53 @@
+1. printed example k=r=6
+     word 511135: 36*l = 30 (printed 30), p = 1/6
+     word 612326: 36*l = 36 (printed 36), p = 1/2
+     word 534445: 36*l = 79 (printed 79), p = 1/3
+  [ok] probabilities sum to one
+  [ok] mean count of each index is one (balance r/k = 1)
+  [ok] primal feasible with printed spans; objective = 37/162
+  [ok] batch of 1,3,2 copies is balanced (each index exactly 6 times in 6 words)
+  [ok] 'path through 5,3,5 already costs 30/36' and equals the span of 511135; adjacent-only chain would give 25
+  [ok] dual feasible on all 46656 = 6^6 words (tight on 65); value = 37/162
+  [ok] printed integer check sum(648 y_j) c_j(w) <= 3 (36 l(w)) on all words
+  [ok] primal support words are dual-tight (complementary slackness)
+  [ok] primal value = dual value = 37/162  => lambda_{6,6} = 37/162 certified optimal
+  [ok] bracket [lambda-1/k, lambda+1/r] = [5/81, 32/81]
+2. negative controls (each must be rejected)
+  [ok] dual with 648*y_6 = 61: infeasible
+  [ok] dual with 648*y_1 = -8: infeasible
+  [ok] dual with y_0 = +1/6480: infeasible
+  [ok] primal with a wrong span (29 instead of 30): rejected
+  [ok] primal with probabilities (1/3,1/3,1/3): unbalanced, rejected
+  [ok] primal with a corrupted word: rejected
+  [ok] claim lambda_{6,6} = 37/162 - 1/1000 contradicts the certified dual value
+     [info] words whose span differs from the adjacent-only chain: 26784 of 46656
+  [ok] with adjacent-only spans the printed dual is NOT feasible (control on the span model)
+3. table rows: own LP solution (float proposal) + exact certification
+   k=4, r=4: words 256; float optimum 0.218750000000
+     own primal: [('4124', 16, '1/2'), ('3123', 12, '1/2')] value 7/32
+     own dual (y_0=0): ['-1/64', '3/64', '5/64', '7/64'] value 7/32 (feasible on all 256 words, tight on 31)
+  [ok] exact primal value = exact dual value = printed lambda = 7/32
+  [ok] printed interval -1/32..15/32 = [lambda-1/k, lambda+1/r]
+  [ok] printed pi*width 1/2 = 1/k+1/r
+   k=6, r=4: words 1296; float optimum 0.189814814815
+     own primal: [('5326', 33, '2/3'), ('4114', 16, '1/3')] value 41/216
+     own dual (y_0=0): ['-1/48', '-1/48', '5/144', '11/144', '7/72', '17/144'] value 41/216 (feasible on all 1296 words, tight on 29)
+  [ok] exact primal value = exact dual value = printed lambda = 41/216
+  [ok] printed interval 5/216..95/216 = [lambda-1/k, lambda+1/r]
+  [ok] printed pi*width 5/12 = 1/k+1/r
+   k=6, r=6: words 46656; float optimum 0.228395061728
+     own primal: [('544445', 88, '1/6'), ('534435', 70, '1/6'), ('612326', 36, '1/2'), ('511135', 30, '1/6')] value 37/162
+     own dual (y_0=0): ['-1/72', '-1/81', '13/648', '5/81', '13/162', '5/54'] value 37/162 (feasible on all 46656 words, tight on 65)
+  [ok] exact primal value = exact dual value = printed lambda = 37/162
+  [ok] printed interval 5/81..32/81 = [lambda-1/k, lambda+1/r]
+  [ok] printed pi*width 1/3 = 1/k+1/r
+  [ok] rows without LP values: widths 1/16+1/16 = 1/8, 1/64+1/64 = 1/32; 16^16 = 2^64
+  [ok] word counts 4^4=256, 6^4=1296, 6^6=46656
+  [ok] first lower endpoint -1/32 < 0 (vacuous, as stated)
+  [ok] Corollary profile-powers lower bound 1/6 > 5/81 (stronger, as stated)
+  [ok] Prop cert-upper bound stronger than 32/81: 0.088581212993*pi < 0.0886*3.15 < 32/81
+OVERALL: PASS
+
+real	0m35.005s
+user	0m0.000s
+sys	0m0.031s

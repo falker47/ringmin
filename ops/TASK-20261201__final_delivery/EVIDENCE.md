@@ -46,3 +46,97 @@ Paper II head and then with the Paper I head. Both merges were automatic,
 with no conflict. On the merged tree `python -m pytest` gave
 `152 passed, 1 skipped, 4 subtests passed`, and the verifiers of the table
 above exited 0. The trial commits were never pushed.
+
+## Gate 2a: independent review of the rate theorem (PR #25)
+
+Verdict **ACCEPT**. A fresh agent received the note, the SIDMA draft and the
+repository, wrote its own code, and read the sprint's logs only after its
+verdicts. [Report](reviews/REVIEW_RATE.md), [scripts and logs](reviews/rate).
+
+| Item | Verdict | Class |
+|---|---|---|
+| Theorem 1 (two-parameter bound; `-M <= b_n^Q - nE <= (5/2) M sqrt(n log2 n)`) | ACCEPT | exact theorem for `n >= 2^11` and `n <= 33`; computer-certified finite result for `34 <= n < 2^11` |
+| Corollary 2 and the split of ranges | ACCEPT | the written argument gives `< 2.4326 sqrt(n log2 n)` for `n >= 2^11` and fails at `2^10` |
+| Corollaries 3–5 | ACCEPT | proved corollaries; they inherit the computer-checked range |
+| `rate_theorem_section.tex` | ACCEPT with four required changes | states what the note proves, no strengthening |
+
+The reviewer's exact tests: the rounding lemma run as an algorithm on 4,160
+instances; inequality (3.4) on 3,885 brute-force cases; the finite range by
+the integer inequality `2^(4B^2) <= n^(25n)`; the consecutive-radii
+inequality against the certified `R*(n)`, `3 <= n <= 14`. The reviewer notes
+that no brute force can test the upper bound informatively for small `n`;
+the verdict on Theorem 1 rests on the proof.
+
+Required changes, all applied in `paper_assets/journal_p2_sidma/sections/rate.tex`:
+the finite computation names its script and is bounded (`rho <= 13`,
+`34 <= n < 2^11`, trivial bound for `n <= 33`); the section is input after
+`sections/words`; the two stale sentences of `main.tex` are reworded;
+"by at most" replaces "by less than" (case `M = 0`). Recommended changes
+applied: the monotonicity sentence, the remark on the non-left-continuous
+template, renamed blocks and lists, the completed proof of the type lemma.
+
+Not verified by the reviewer: `prop:cert-upper`, `prop:lower` and the
+brackets for `R*(n)` (imported), `thm:profile-law` beyond estimate
+(`eq:profile-change`).
+
+## Gate 2b: independent review of the seam-onset law
+
+[Report](reviews/REVIEW_SEAM.md), [scripts and logs](reviews/seam).
+
+| Item | Verdict | Class |
+|---|---|---|
+| A. `s_1 = 8`, `s_k = 4k+5` (`2 <= k <= 5`), `s_k = 4k+6` (`6 <= k <= 5000`) | ACCEPT | computer-certified finite result, conditional on `thm:seam` part 2 |
+| B. The law for all `k` (`research/SUPNICK_SEAM_SEQUENCES.md` and the bridge notes for `k = 4, 5, 6`) | ACCEPT | exact theorem; 109 exact gates recomputed; induction on `k` from the bridge at `k = 6` |
+| C. A theorem in the manuscript | ACCEPT only if the proof for `k >= 4` ships with the paper | — |
+
+Own recomputation with Arb at 128 bits for all `k <= 5000`, a pure-integer
+verifier for `k <= 400`, all 18,910 certificate records re-certified. Arb is
+trusted for `400 < k <= 5000`. `EVENTUAL_SUPNICK_SEAM_ONSET.md` was not
+reviewed beyond one identity.
+
+Decision for the manuscript: the proof for `k >= 4` is not transposed into
+Paper I, because that would lengthen it materially. The law enters as a
+remark that points to the archived proof notes and the interval certificate;
+`thm:seam` keeps `k = 1, 2, 3`.
+
+## Gate 3b: from-scratch rechecks
+
+Fresh agents, own code (exact rationals, Arb with certified signs), existing
+checkers run only afterwards for comparison.
+
+- **Paper I.** [Report](reviews/RECHECK_P1.md), [scripts](reviews/recheck_p1).
+  All 47 upper witnesses of the linear family (`n = 3..14`) and the 12
+  `linear_NN.json` witnesses pass the exact all-pairs test and a Cartesian
+  interval test. Table 5 (square radii): all 12 upper witnesses pass; the
+  lower-bound exclusion was re-run completely for every `n = 3..14`, with
+  direct enumeration of all orders for `n <= 12` as a second confirmation.
+  Every printed endpoint equals the artifacts. Not re-run: the linear lower
+  bounds (covered by `P1-V5` of the November proof check) and the direct
+  enumeration for square `n = 13, 14`.
+- **Paper II.** [Report](reviews/RECHECK_P2.md), [scripts](reviews/recheck_p2).
+  `C_* < 0.140958576058` and `C_2 < 0.088581212993`: all 5,118,400 pairs of
+  each certificate in exact integers, strict ceilings with a rational lower
+  bound for `pi`. Square-radius lower bound (SM13): proof re-derived, closed
+  form exact in `Q(sqrt 2)`. Worked LP example: optimal value `37/162` by
+  weak duality on all 46,656 words. 25 consistency checks of printed
+  numbers: no mismatch.
+
+Negative controls of both rechecks rejected every corrupted input.
+
+## Gate 3c: bibliography, URLs, SHAs, tags
+
+- **Paper I.** [Report](reviews/P1_BIBCHECK.md). 16 of 16 entries exist;
+  metadata compared field by field; no false attribution. Fixes needed:
+  `hales`, `klemz`, `szabo-bounds`, `tucker`, `supnick`, `alt`,
+  `ringmin-archive`; `paper-ii` must cite the public version that contains
+  the results it is cited for; `\GeneralRadiiCommit` is a placeholder; the
+  general-radii files are not in the Zenodo record.
+- **Paper II.** [Report](reviews/P2_BIBCHECK.md). 18 of 18 distinct works
+  exist; no over-claim. Fixes needed: three links depend on the missing
+  tag; the frozen archive that arXiv v3 names (`4b3721d`, SHA-256
+  `81923e4e…`) is not on the line; no repository URL is visible in print;
+  supplement entry `paper` has a wrong title; `walters` DOI returns 404 at
+  the publisher; `supnick` lacks pages; Remark 6.2 quotes an Arb interval
+  without citing Arb.
+
+Not read in full by either check: Supnick 1957 (JSTOR challenge page).

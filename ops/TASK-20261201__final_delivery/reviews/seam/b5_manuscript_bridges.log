@@ -1,0 +1,19 @@
+PASS (1,7) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (1,7) chain: 7 edges = 7 entries, all margins > 0, min = (A.19) :: 43/30000
+PASS (1,7) (6/5)sum q = 741/250 < 3, all q<1/2
+PASS (1,8) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (1,8) chain: 8 edges = 8 entries, all margins > 0, min = (A.19) :: 4333/26270000
+PASS (1,8) sum q = 327/100 > 22/7
+PASS (2,12) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (2,12) chain: 11 edges = 11 entries, all margins > 0, min = (A.19) :: 32/359375
+PASS (2,12) sum(q+q^3/5) = displayed < 3, all q<1/3 :: 42479307/500000000
+PASS (2,13) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (2,13) chain: 12 edges = 12 entries, all margins > 0, min = (A.19) :: 3/32500
+PASS (2,13) sum q = 373/100 > 22/7
+PASS (3,16) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (3,16) chain: 14 edges = 14 entries, all margins > 0, min = (A.19) :: 23/70000
+PASS (3,16) sum(q+q^3/5) = displayed < 3, all q<1/3 :: 114867/5000000
+PASS (3,17) threshold: h,v,margin as displayed, h>0, margin>0, n>=4k+1
+PASS (3,17) chain: 15 edges = 15 entries, all margins > 0, min = (A.19) :: 1/5625
+PASS (3,17) sum q = 63/20 > 22/7
+ALL GATES PASS
