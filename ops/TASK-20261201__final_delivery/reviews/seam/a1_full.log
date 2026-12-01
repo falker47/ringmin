@@ -1,0 +1,42 @@
+done 0 tasks 36.6 s
+done 500 tasks 145.9 s
+done 1000 tasks 194.9 s
+done 1500 tasks 236.2 s
+done 2000 tasks 272.4 s
+done 2500 tasks 303.1 s
+done 3000 tasks 327.4 s
+done 3500 tasks 348.6 s
+done 4000 tasks 364.7 s
+done 4500 tasks 376.0 s
+{
+ "prec_bits": 128,
+ "KMAX": 5000,
+ "KFULL": 300,
+ "WIN": 300,
+ "records": 262750,
+ "k_with_onset": 5000,
+ "bad": [],
+ "law_mismatches": [],
+ "min_abs_delta_lower_bound": [
+  5000,
+  20006,
+  2.3738243512071586e-09
+ ],
+ "max_ball_radius_over_abs_delta": 8.769496974155425e-06,
+ "min_bracket_margin_lower_bound": 1.999434083917537e-11,
+ "first_onsets": {
+  "1": 8,
+  "2": 13,
+  "3": 17,
+  "4": 21,
+  "5": 25,
+  "6": 30,
+  "7": 34,
+  "8": 38,
+  "9": 42,
+  "10": 46,
+  "11": 50,
+  "12": 54
+ },
+ "seconds": 385.4
+}

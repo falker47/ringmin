@@ -1,0 +1,92 @@
+linear/A/n3/w0 base True swaps rej 3 / 3 R=L rej True R-margin 5.26e-17 t*1.001 rej {'tried': 2, 'rejected': 2}
+linear/A/n4/w0 base True swaps rej 6 / 6 R=L rej True R-margin 1.45e-16 t*1.001 rej {'tried': 3, 'rejected': 3}
+linear/A/n5/w0 base True swaps rej 10 / 10 R=L rej True R-margin 2.83e-16 t*1.001 rej {'tried': 4, 'rejected': 4}
+linear/A/n6/w0 base True swaps rej 15 / 15 R=L rej True R-margin 4.69e-16 t*1.001 rej {'tried': 5, 'rejected': 5}
+linear/A/n7/w0 base True swaps rej 21 / 21 R=L rej True R-margin 7.12e-16 t*1.001 rej {'tried': 6, 'rejected': 6}
+linear/A/n8/w0 base True swaps rej 28 / 28 R=L rej True R-margin 9.76e-16 t*1.001 rej {'tried': 7, 'rejected': 7}
+linear/A/n9/w0 base True swaps rej 36 / 36 R=L rej True R-margin 1.40e-15 t*1.001 rej {'tried': 8, 'rejected': 8}
+linear/A/n10/w0 base True swaps rej 45 / 45 R=L rej True R-margin 1.92e-15 t*1.001 rej {'tried': 9, 'rejected': 9}
+linear/A/n10/w1 base True swaps rej 45 / 45 R=L rej True R-margin 1.92e-15 t*1.001 rej {'tried': 9, 'rejected': 8}
+linear/A/n10/w2 base True swaps rej 45 / 45 R=L rej True R-margin 1.92e-15 t*1.001 rej {'tried': 9, 'rejected': 9}
+linear/A/n10/w3 base True swaps rej 45 / 45 R=L rej True R-margin 1.92e-15 t*1.001 rej {'tried': 9, 'rejected': 8}
+linear/A/n11/w0 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 10}
+linear/A/n11/w1 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 9}
+linear/A/n11/w2 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 9}
+linear/A/n11/w3 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 10}
+linear/A/n11/w4 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 9}
+linear/A/n11/w5 base True swaps rej 55 / 55 R=L rej True R-margin 2.55e-15 t*1.001 rej {'tried': 10, 'rejected': 10}
+linear/A/n12/w0 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 10}
+linear/A/n12/w1 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/A/n12/w2 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 10}
+linear/A/n12/w3 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/A/n12/w4 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 10}
+linear/A/n12/w5 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/A/n12/w6 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/A/n12/w7 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/A/n12/w8 base True swaps rej 66 / 66 R=L rej True R-margin 3.25e-15 t*1.001 rej {'tried': 11, 'rejected': 10}
+linear/A/n13/w0 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 12}
+linear/A/n13/w1 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/A/n13/w2 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 12}
+linear/A/n13/w3 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/A/n13/w4 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/A/n13/w5 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 12}
+linear/A/n13/w6 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/A/n13/w7 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/A/n13/w8 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 12}
+linear/A/n13/w9 base True swaps rej 78 / 78 R=L rej True R-margin 4.14e-15 t*1.001 rej {'tried': 12, 'rejected': 12}
+linear/A/n14/w0 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 13}
+linear/A/n14/w1 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 13}
+linear/A/n14/w2 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w3 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w4 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 13}
+linear/A/n14/w5 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w6 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w7 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w8 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 12}
+linear/A/n14/w9 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 13}
+linear/A/n14/w10 base True swaps rej 91 / 91 R=L rej True R-margin 4.62e-15 t*1.001 rej {'tried': 13, 'rejected': 13}
+linear/B/n3/w0 base True swaps rej 3 / 3 R=L rej True R-margin 8.04e-39 t*1.001 rej {'tried': 2, 'rejected': 2}
+linear/B/n4/w0 base True swaps rej 6 / 6 R=L rej True R-margin 2.19e-38 t*1.001 rej {'tried': 3, 'rejected': 3}
+linear/B/n5/w0 base True swaps rej 10 / 10 R=L rej True R-margin 4.30e-38 t*1.001 rej {'tried': 4, 'rejected': 4}
+linear/B/n6/w0 base True swaps rej 15 / 15 R=L rej True R-margin 7.14e-38 t*1.001 rej {'tried': 5, 'rejected': 5}
+linear/B/n7/w0 base True swaps rej 21 / 21 R=L rej True R-margin 1.08e-37 t*1.001 rej {'tried': 6, 'rejected': 6}
+linear/B/n8/w0 base True swaps rej 28 / 28 R=L rej True R-margin 1.66e-37 t*1.001 rej {'tried': 7, 'rejected': 7}
+linear/B/n9/w0 base True swaps rej 36 / 36 R=L rej True R-margin 2.29e-37 t*1.001 rej {'tried': 8, 'rejected': 7}
+linear/B/n10/w0 base True swaps rej 45 / 45 R=L rej True R-margin 3.05e-37 t*1.001 rej {'tried': 9, 'rejected': 8}
+linear/B/n11/w0 base True swaps rej 55 / 55 R=L rej True R-margin 4.07e-37 t*1.001 rej {'tried': 10, 'rejected': 9}
+linear/B/n12/w0 base True swaps rej 66 / 66 R=L rej True R-margin 5.27e-37 t*1.001 rej {'tried': 11, 'rejected': 11}
+linear/B/n13/w0 base True swaps rej 78 / 78 R=L rej True R-margin 6.37e-37 t*1.001 rej {'tried': 12, 'rejected': 11}
+linear/B/n14/w0 base True swaps rej 91 / 91 R=L rej True R-margin 7.70e-37 t*1.001 rej {'tried': 13, 'rejected': 11}
+quadratic/B/n3/w0 base True swaps rej 3 / 3 R=L rej True R-margin 1.25e-38 t*1.001 rej {'tried': 2, 'rejected': 2}
+quadratic/B/n4/w0 base True swaps rej 6 / 6 R=L rej True R-margin 4.18e-38 t*1.001 rej {'tried': 3, 'rejected': 3}
+quadratic/B/n5/w0 base True swaps rej 10 / 10 R=L rej True R-margin 1.02e-37 t*1.001 rej {'tried': 4, 'rejected': 4}
+quadratic/B/n6/w0 base True swaps rej 15 / 15 R=L rej True R-margin 2.27e-37 t*1.001 rej {'tried': 5, 'rejected': 4}
+quadratic/B/n7/w0 base True swaps rej 21 / 21 R=L rej True R-margin 3.79e-37 t*1.001 rej {'tried': 6, 'rejected': 5}
+quadratic/B/n8/w0 base True swaps rej 28 / 28 R=L rej True R-margin 6.75e-37 t*1.001 rej {'tried': 7, 'rejected': 5}
+quadratic/B/n9/w0 base True swaps rej 36 / 36 R=L rej True R-margin 1.12e-36 t*1.001 rej {'tried': 8, 'rejected': 6}
+quadratic/B/n10/w0 base True swaps rej 44 / 45 R=L rej True R-margin 1.43e-36 t*1.001 rej {'tried': 9, 'rejected': 7}
+quadratic/B/n11/w0 base True swaps rej 54 / 55 R=L rej True R-margin 2.37e-36 t*1.001 rej {'tried': 10, 'rejected': 8}
+quadratic/B/n12/w0 base True swaps rej 66 / 66 R=L rej True R-margin 2.85e-36 t*1.001 rej {'tried': 11, 'rejected': 7}
+quadratic/B/n13/w0 base True swaps rej 78 / 78 R=L rej True R-margin 3.94e-36 t*1.001 rej {'tried': 12, 'rejected': 9}
+quadratic/B/n14/w0 base True swaps rej 91 / 91 R=L rej True R-margin 5.35e-36 t*1.001 rej {'tried': 13, 'rejected': 9}
+SUMMARY (rejected/total)
+  corrupt:last position += 7 rad (MUST)/angular_arb: 47/47
+  corrupt:leading digit of t_1/exact_cartesian: 65/71
+  corrupt:pos_i+=1e-3 rad/angular_arb: 493/493
+  corrupt:t_1:=t_2 (MUST)/exact_cartesian: 71/71
+  corrupt:t_i*=1.001/exact_cartesian: 626/673
+  malformed:duplicate_radius (MUST): 71/71
+  malformed:foreign_radius (MUST): 71/71
+  malformed:missing_disk (MUST): 71/71
+  malformed:missing_parameter (MUST): 71/71
+  malformed:wrong_radius_family (MUST): 71/71
+  shrink:R=L-(U-L)/angular_arb: 47/47
+  shrink:R=L-(U-L)/exact_cartesian: 71/71
+  shrink:R=L/angular_arb: 47/47
+  shrink:R=L/exact_cartesian: 71/71
+  shrink:R=U-(U-L)/10/angular_arb: 47/47
+  shrink:R=U-(U-L)/10/exact_cartesian: 71/71
+  swap_two_circles/angular_arb: 3004/3004
+  swap_two_circles/exact_cartesian: 3910/3912
+  swap_two_largest/exact_cartesian: 71/71
+ALL_FORCED_CONTROLS_REJECTED True

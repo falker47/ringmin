@@ -1,0 +1,5 @@
+(i)  R_(k,n) < R_(k,n+1): 257750 consecutive pairs, violations: []
+(ii) D_(k,n) < D_(k,n+1) on n>=4k+1: 122600 consecutive pairs, violations: []
+(iii) identity (5): 170 cases (both parities), violations: []
+(iv) rank rule vs (A.5) for all 3 <= N <= 16000: violations: []
+(v) kappa_(k,n) positive and increasing in n for 4k+1 <= n < 4k+40, k < 400: violations []; kappa_(k,4k) < 0 exactly for k < 2000: True

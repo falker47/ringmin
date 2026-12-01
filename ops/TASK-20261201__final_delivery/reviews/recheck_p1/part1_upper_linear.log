@@ -1,0 +1,14 @@
+n= 3 L=  0.26086956521 U=  0.26086956522 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=8.696e-17 min ang slack=1.000e-16 rad B:True (min len 1.328e-38) C at_U:True at_R64:False at_L:False
+n= 4 L=  0.84445358956 U=  0.84445358957 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=1.752e-16 min ang slack=1.000e-16 rad B:True (min len 2.637e-38) C at_U:True at_R64:False at_L:False
+n= 5 L=   1.6954940812 U=  1.69549408121 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=2.692e-16 min ang slack=1.000e-16 rad B:True (min len 4.044e-38) C at_U:True at_R64:False at_L:False
+n= 6 L=  2.79491951889 U=   2.7949195189 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=3.662e-16 min ang slack=1.000e-16 rad B:True (min len 6.174e-38) C at_U:True at_R64:False at_L:False
+n= 7 L=  4.15318955374 U=  4.15318955375 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=4.699e-16 min ang slack=1.000e-16 rad B:True (min len 7.278e-38) C at_U:True at_R64:False at_L:False
+n= 8 L=  5.76779428458 U=  5.76779428459 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=6.006e-16 min ang slack=1.000e-16 rad B:True (min len 9.940e-38) C at_U:False at_R64:False at_L:False
+n= 9 L=  7.72672655261 U=  7.72672655262 U-L=1/100000000000 table(L,U,#)=True,True,True A:1/1 min d-(a+b)=7.676e-16 min ang slack=1.000e-16 rad B:True (min len 1.060e-37) C at_U:False at_R64:False at_L:False
+n=10 L=  9.97990738586 U=  9.97990738587 U-L=1/100000000000 table(L,U,#)=True,True,True A:4/4 min d-(a+b)=8.651e-16 min ang slack=1.000e-16 rad B:True (min len 1.324e-37) C at_U:False at_R64:False at_L:False
+n=11 L= 12.48872048718 U= 12.48872048719 U-L=1/100000000000 table(L,U,#)=True,True,True A:6/6 min d-(a+b)=1.006e-15 min ang slack=1.000e-16 rad B:True (min len 1.637e-37) C at_U:False at_R64:False at_L:False
+n=12 L= 15.25887043044 U= 15.25887043045 U-L=1/100000000000 table(L,U,#)=True,True,True A:9/9 min d-(a+b)=1.151e-15 min ang slack=1.000e-16 rad B:True (min len 1.879e-37) C at_U:False at_R64:False at_L:False
+n=13 L= 18.31756304721 U= 18.31756304722 U-L=1/100000000000 table(L,U,#)=True,True,True A:10/10 min d-(a+b)=1.276e-15 min ang slack=1.000e-16 rad B:True (min len 1.932e-37) C at_U:False at_R64:False at_L:False
+n=14 L= 21.66539518221 U= 21.66539518222 U-L=1/100000000000 table(L,U,#)=True,True,True A:11/11 min d-(a+b)=1.432e-15 min ang slack=1.000e-16 rad B:True (min len 2.742e-37) C at_U:False at_R64:False at_L:False
+TOTALS {'witnesses_A': 47, 'central_tangencies': 540, 'outer_pairs': 3004, 'directed_angular_inequalities': 6008, 'manuscript_counts': {'witnesses': 47, 'central_tangencies': 540, 'outer_pairs': 3004, 'directed_angular_inequalities': 6008}}
+ALL_OK True

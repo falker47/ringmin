@@ -1,0 +1,110 @@
+# Final delivery: log
+
+Append-only. Times are UTC.
+
+- 2026-12-01T10:55Z. Start. Working tree clean on `fable/research-sprint`
+  @ `ea59847`. Read AGENTS.md and the task prompt.
+- 2026-12-01T10:58Z. `gh pr list --state all`: 29 PRs. Chain of bases and
+  heads recorded in [PLAN.md](PLAN.md). `gh pr checks` on #21, #22, #25: all
+  pass.
+- 2026-12-01T11:00Z. The clone was shallow (`git rev-parse
+  --is-shallow-repository` = true), which hid the merge base of the Paper II
+  line. `git fetch --unshallow`. Merge bases: Paper I line `c26400b`
+  (= `main`), Paper II line `75a2f44`.
+- 2026-12-01T11:05Z. Created `integration/final-delivery` from `main`,
+  `fable/final-p1` from `9c973a8`, `fable/final-p2` from `b999f9f`
+  (worktrees outside the repository folder). Nothing pushed yet.
+- 2026-12-01T11:08Z. Started four independent agents: review of the rate
+  theorem (#25), review of the seam certificate and the all-`k` note,
+  bibliography and link check of Paper I, the same for Paper II.
+- 2026-12-01T11:12Z. Started the test suites and every verifier on both
+  heads in the background (`PYTHONPATH=src`, runtime `python.exe`).
+- 2026-12-01T11:16Z. Started two more independent agents: from-scratch
+  recheck of the Paper I upper witnesses `n = 8..14` and Table 5 (square
+  radii); from-scratch recheck of the Paper II upper bounds, the
+  square-radius lower bound (SM13) and the worked LP example.
+- 2026-12-01T11:20Z. Wrote PLAN.md, this log and HANDOFF.md.
+- 2026-12-01T11:22Z. Gate 3a: every suite and verifier exits 0 on both
+  heads. `verify.py --start 3 --stop 14` needs `scripts/frontier_logs.py
+  restore` first, as README.md says; without it the frontier layer reports
+  missing progress logs. Details in [EVIDENCE.md](EVIDENCE.md).
+- 2026-12-01T11:30Z. Trial merge of both lines into `main` in a throwaway
+  checkout: no conflict, `152 passed, 1 skipped`. Not pushed.
+- 2026-12-01T11:35Z. PRs #16 and #17 are not ancestors of the Paper II
+  head. Their files were copied into the line by `e99cbd6`; two files of
+  #16 are absent there (`docs/referee/p2-squared-lower-bound-check.md`,
+  `.github/workflows/p2-squared-lower-bound.yml`). Both heads will be
+  merged into the integration branch so that their SHAs stay reachable.
+- 2026-12-01T11:40Z. Started two editor-facing agents (JOGO, SIDMA), report
+  only. Manuscript edits are applied by the main session after the reviews
+  of gate 2 return, so that reviewers read unmodified checkouts.
+- 2026-12-01T11:50Z. On the trial merge the combined proof check reports
+  `74 items, 0 failures` and
+  `paper_assets/general_radii/verify_radii_certificate.py --all` passes the
+  24 certificates.
+- 2026-12-01T12:00Z (approx.). All eight agents stopped on the account's
+  usage limit before delivering a report. Their scratch files survived.
+- 2026-12-01T12:12Z. Limit reset. Resumed six agents from their saved
+  state: the two reviews of gate 2, the two from-scratch rechecks, the two
+  bibliography checks. The two editor-facing agents are resumed after the
+  mathematical gates return, to keep the usage below the limit.
+- 2026-12-01T12:25Z. Gate 3c closed: both bibliography reports delivered.
+- 2026-12-01T12:30Z. Gate 3b closed for Paper II; gate 2a closed, rate
+  theorem ACCEPT with four required changes to the LaTeX section.
+- 2026-12-01T12:40Z. Gate 2b closed: finite seam certificate ACCEPT, all-`k`
+  proof note ACCEPT. Decision: remark in Paper I, no new theorem.
+- 2026-12-01T12:45Z. The public arXiv versions (Paper I v4, Paper II v3)
+  were built on `codex/arxiv-editorial-replacements` (`0d08e13`), which is
+  on neither line; arXiv v3 names commit `4b3721d`. Trial merge into the
+  trial tree: one conflict (`CURRENT_STATUS.md`), suites pass, and
+  `source_bundle.zip` becomes the build that arXiv v3 names. It will be
+  merged into the integration branch.
+- 2026-12-01T12:55Z. `fable/final-p2`: merged `ea59847` (PR #25) with a
+  merge commit; wrote `sections/rate.tex` and
+  `independent_check/p2_rate/check.py` (exit 0, 9 s).
+- 2026-12-01T13:05Z. Gate 3b closed for Paper I. Reports and reviewers'
+  scripts copied to `reviews/`, machine paths removed.
+- 2026-12-01T12:43:23Z. Correction: the five entries above dated 12:25Z to 13:05Z carry
+  estimated times that run ahead of the clock. Their order is right; all
+  of them happened between 12:12Z and this entry.
+- 2026-12-01T12:43:23Z. Gate 4 reports delivered (JOGO and SIDMA editor-facing passes):
+  desk-reject risk HIGH as the drafts stood, MEDIUM after the proposed
+  edits; 33 and 25 edits proposed. New references proposed by both passes
+  go through a separate source check before they enter a manuscript
+  (`reviews/P1_NEWREFS.md` delivered; the Paper II check is running).
+- 2026-12-01T12:43:23Z. `fable/final-p1` @ `1fe5651`: seam remark (Remark 5.3, after
+  Corollary 5.2), positioning, citation order, bibliography corrections,
+  13 verified new references, declarations, release tag in place of the
+  commit placeholder. `python -m pytest` on the line: exit 0. PDF 29 pages.
+- 2026-12-01T12:43:23Z. `fable/final-p2` (uncommitted): rate section after
+  `sections/words`, `independent_check/p2_rate/check.py`, bibliography
+  corrections, abstract, keywords, MSC, footnote, acknowledgment, supplement
+  abstract. PDFs build: main 13 pages, supplement 15 pages.
+- 2026-12-01T12:43:23Z. `submission/build_packages.py` written and tried on the Paper II
+  line: the arXiv tarball compiles alone in an empty directory and gives
+  the same extracted text as the linked build.
+- 2026-12-01T12:55:31Z. Gate 4 closed. `fable/final-p2` @ `11f8703` and
+  `fable/final-p1` @ `1fe5651` pushed. The source check of the references
+  proposed for Paper II dropped two entries and reworded two clauses
+  (`reviews/P2_NEWREFS.md`).
+- 2026-12-01T12:55:31Z. Integration branch: merge commits for `fable/final-p2`,
+  `fable/final-p1`, `codex/arxiv-editorial-replacements` (one conflict,
+  `CURRENT_STATUS.md`, integration side kept), PR #16 head and PR #17 head
+  (two add/add conflicts in `independent_check/p2_lp_example`, Paper II
+  line kept; no difference from the line remains).
+  `source_bundle.zip` is now the build that arXiv v3 names (SHA-256
+  `81923e4e...`).
+- 2026-12-01T12:55:31Z. Every suite and verifier on the integrated tree: exit 0.
+  `python -m pytest`: 153 passed, 1 skipped, 4 subtests passed.
+- 2026-12-01T12:55:31Z. Ledgers updated (asymptotics, certification, fixed-order theory,
+  publication history); review notes appended to three research notes;
+  two certificate checks added to CI; `CURRENT_STATUS.md` rewritten;
+  texts of the four packages, `AUTHOR_ACTIONS_IT.md` and `VOICE_NOTES.md`
+  written.
+- 2026-12-01T12:59:04Z. PR #30 opened. Hosted checks on `d2f4c09`, inspected with
+  `gh pr checks 30`: `test` (push), `test` (pull request),
+  `referee-check`, `quadratic-lower-bound`, `reproduce`, GitGuardian:
+  all pass.
+- 2026-12-01T12:59:04Z. Package builder: text members of every archive now get LF line
+  endings on every platform (this checkout has `core.autocrlf=true`).
+  Two builds from two checkouts of `d2f4c09` gave 20 identical files.

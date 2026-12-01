@@ -1,0 +1,3 @@
+instances: 4160  (mode thm: 2080, mode gen: 2080), support reductions performed: 9617
+largest observed (pieces - |d|/r) / ((k-1) rho): 1 = 1.0000
+ALL PASS: every asserted step of Lemma 3 and inequality (3.4) held exactly on all instances

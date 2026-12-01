@@ -1,0 +1,56 @@
+PASS (13) U^2-4Z = tH (symbolic in c,t)
+PASS G = A+B+1
+PASS kappa = t[1+1/A+1/B-2sqrt(G/(AB))] (both parts)
+PASS 1+1/A+1/B = U/(AB)
+PASS (15) 2f - t f' = (num_r + num_s sqrt Z)/den  (mod s^2=Z)
+PASS f(0) = 24/(2c-1) (leading coefficient a_c)
+PASS c=5: H coefficients :: [288, 969, 1080, 400]
+PASS c=5 den: degree 9, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 Z: degree 3, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 num_s: degree 8, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 M_-1: degree 10, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 W_-1: degree 20, zero-multiplicity at t=0: 1, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 M_+1: degree 10, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 W_+1: degree 20, zero-multiplicity at t=0: 1, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=5 (17) table row num_s: degree 8, positive 9, zero idx [], negative 0
+PASS c=5 (17) table row M_-1: degree 10, positive 11, zero idx [], negative 0
+PASS c=5 (17) table row W_-1: degree 20, positive 20, zero idx [0], negative 0
+PASS c=5 (17) table row M_+1: degree 10, positive 11, zero idx [], negative 0
+PASS c=5 (17) table row W_+1: degree 20, positive 20, zero idx [0], negative 0
+PASS c=6: H coefficients :: [352, 1449, 1980, 900]
+PASS c=6 den: degree 9, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 Z: degree 3, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 num_s: degree 8, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 M_-1: degree 10, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 W_-1: degree 20, zero-multiplicity at t=0: 1, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 M_+1: degree 10, zero-multiplicity at t=0: 0, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 W_+1: degree 20, zero-multiplicity at t=0: 1, Sturm roots of cofactor on [0,1/6] = 0, positive
+PASS c=6 (17) table row num_s: degree 8, positive 9, zero idx [], negative 0
+PASS c=6 (17) table row M_-1: degree 10, positive 11, zero idx [], negative 0
+PASS c=6 (17) table row W_-1: degree 20, positive 20, zero idx [0], negative 0
+PASS c=6 (17) table row M_+1: degree 10, positive 11, zero idx [], negative 0
+PASS c=6 (17) table row W_+1: degree 20, positive 20, zero idx [0], negative 0
+PASS P = d(2k+c/5+L/2)/2
+PASS (9) coefficient identity
+PASS kn-(2k+c/5)^2 = c(5k-c)/25
+PASS R0(R0+L-1) - X^2 = (12X+9-(L-1)^2)/4
+PASS (11) 5/2+109/720 = 1909/720 < 8/3 :: 8/3-1909/720 = 11/720
+PASS 3/16+4/15 = 109/240
+PASS A0'' = x/(2(5+x)(4+x)^(3/2))  [checked at 40 rational points to 50 digits + simplify]
+PASS B0' = x/(4(4+x)^(3/2))
+PASS A0'(0) = 2+(5/2)asin(3/5), B0(0)=2, A0(0)=6+(25/2)asin(3/5)
+PASS (18) dF/dk formula [60 rational points, 40 digits]
+PASS primitive of sqrt(x(L-x)) [numeric derivative identity at rational points]
+PASS Machin tangent identities
+PASS 3 < pi_lo < pi_hi < 22/7, u_lo<u_hi :: pi_hi-pi_lo ~ 1.03e-12, u_hi-u_lo ~ 1.54e-08
+PASS (20) 447/100 < alpha < 4471/1000 :: (4.470268836029248, 4.470268897345602)
+PASS (20) 287/250 < beta < 1149/1000 :: (1.148701676152799, 1.1487016884161532)
+PASS (20) 159/250 < gamma < 637/1000 :: (0.6366197723673734, 0.6366197723675816)
+PASS (19) [c^3/480+c^2/64]/(3 k^2) <= 3/320 at c=6,k=6 (equality with pi->3; strict since pi>3) :: 3/320
+PASS (21) value and margin :: -205349/72000
+PASS (22) value and margin :: 1398247/363000
+PASS slopes: 2a_5=16/3, 2a_6=48/11
+PASS T_{6,29} > 211/2  (kappa < 2/211) and kappa_{6,29} > 0
+PASS T_{6,30} < 211/2  (kappa > 2/211)
+
+ALL GATES PASS

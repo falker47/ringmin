@@ -1,0 +1,22 @@
+{
+ "P_bits": 192,
+ "KMAX": 400,
+ "KFULL": 40,
+ "pairs": 7980,
+ "pi_enclosure_width": 1.1533985436598954e-55,
+ "k_violating_law_or_single_change": [],
+ "min_abs_delta_lower_bound": 4.1681315524227635e-07,
+ "onsets_first": {
+  "1": 8,
+  "2": 13,
+  "3": 17,
+  "4": 21,
+  "5": 25,
+  "6": 30,
+  "7": 34,
+  "8": 38,
+  "9": 42,
+  "10": 46
+ },
+ "seconds": 33.0
+}

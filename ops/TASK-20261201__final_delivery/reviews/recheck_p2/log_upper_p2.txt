@@ -1,0 +1,17 @@
+certificate: ../wt/p2/paper_assets/line_upper/certificates/p2_n03200.json
+  H: 9108638531
+  order_is_permutation: True
+  order_matches_positions: True
+  distinct_positions: True
+  npairs: 5118400
+  ntight: 3199
+  violation: None
+  min_rel_slack: (0.0, 1, 3198)
+  strict_ceiling: True
+  B_minus_ulp_fails: True
+  artifact_B_matches_printed: True
+  value_arb: [0.0885812129921393516505072343538 +/- 3.39e-32]
+  margin_arb: [8.6064835e-13 +/- 5.08e-22]
+  pi_bounds_vs_arb: True
+  pi_bounds_width: 2.904847974819186e-114
+VERDICT: PASS

@@ -83,6 +83,32 @@ and [merge](../ops/TASK-20260919__merge_global_bracket_verifier/EVIDENCE.md)
 dossiers retain their original local-command and then-pending-review context;
 the proof note retains its derivation and verifier-specific provenance limits.
 
+## General-radii certificates: linear and square radii, `n=3,...,14`
+
+**Recorded:** 2026-12-01. **Status:** computer-certified finite results.
+The second implementation in
+[`paper_assets/general_radii/`](../paper_assets/general_radii/README.md)
+certifies, for any finite list of at least three distinct positive integer
+radii, a bracket `L < R^* <= U`. Its 24 certificates give, for every
+`n=3,...,14`, the twelve linear brackets again (same endpoints as above)
+and twelve brackets `L_n^(2) < R_2^*(n) <= U_n^(2)` of exact width `10^-11`
+for radii `1^2,...,n^2` (Table 5 of the JOGO draft of Paper I). Run
+`python -I -S paper_assets/general_radii/verify_radii_certificate.py --all`.
+
+**Independent recheck, 2026-12-01**
+(`ops/TASK-20261201__final_delivery/reviews/RECHECK_P1.md`): a fresh agent,
+with its own exact code, verified all 47 upper witnesses of the original
+linear certificate and the 24 witnesses of the general-radii certificates
+(every pair, exact rationals, plus a Cartesian interval test), and re-ran
+the complete lower-bound exclusion for square radii for every
+`n=3,...,14`. Not re-run in that recheck: the linear lower bounds, which
+the proof check of November 2026 covers (`P1-V5`), and the direct
+enumeration of all orders for square `n=13,14`, where two complete
+deletion-and-lift runs stand instead.
+
+The scope is `n<=14` for both families. The brackets do not classify
+optimal orders or contact graphs.
+
 ## Non-implications owned by this module
 
 - Local `R* +/- eta` behavior is not a global certificate.

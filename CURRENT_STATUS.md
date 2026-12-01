@@ -1,52 +1,68 @@
-# Current Status
+# Current status
 
 ```text
 repository=falker47/ringmin
-task=TASK-20261023__proposition7_supplement
-phase=independent_review_handoff
-observed_on=2026-10-23
+task=TASK-20261201__final_delivery
 mode=STRICT
 state=READY_FOR_REVIEW
-base_head=6167e36cf6f80a6a7a7a6b41518a6b3f7155295d
-scientific_snapshot=3beb8d70c5b3748d370a92855847bdf574e5a14f
+integration_branch=integration/final-delivery
+release_tags=paper-ii-sidma-r1, paper-i-jogo-r1
+observed_on=2026-12-01
 ```
 
 ## Current task and scope
 
-The [standalone Proposition 7 supplement](paper_assets/asymptotic_sequel/proposition7_supplement/README.md)
-contains a 14-page PDF, complete LaTeX proof of L1--L8 and global-limit
-existence, dependency matrix, exact arithmetic checkers/certificate,
-manifest and [technical report](paper_assets/asymptotic_sequel/proposition7_supplement/VERIFICATION.md).
-It reconstructs the fixed lower endpoint in Paper II (arXiv:2609.13630).
-The [STRICT dossier](ops/TASK-20261023__proposition7_supplement/TASK_STATUS.md)
-and [evidence](ops/TASK-20261023__proposition7_supplement/EVIDENCE.md) record
-the checks and scope. No new mathematical coefficient or published-paper
-revision is introduced, and no Review State baseline is advanced.
+Final delivery of both papers: two journal-ready manuscripts with their
+submission packages and two arXiv replacement packages. The
+[dossier](ops/TASK-20261201__final_delivery/PLAN.md) holds the plan, the
+[log](ops/TASK-20261201__final_delivery/TASK_LOG.md), the
+[evidence](ops/TASK-20261201__final_delivery/EVIDENCE.md) of every gate and
+the [reports](ops/TASK-20261201__final_delivery/reviews) of the independent
+agents.
+
+- **Paper I**, for the Journal of Global Optimization:
+  [`paper_assets/journal_p1_jogo/`](paper_assets/journal_p1_jogo/MATH_DIFF.md).
+- **Paper II**, for the SIAM Journal on Discrete Mathematics:
+  [`paper_assets/journal_p2_sidma/`](paper_assets/journal_p2_sidma/MATH_DIFF.md).
+  Its Section 5 is new: an explicit convergence rate for quantile
+  templates.
+- **Packages and the author's remaining actions:**
+  [`submission/`](submission/AUTHOR_ACTIONS_IT.md).
+
+Both paper lines, the public arXiv sources and the research sprint of
+November 2026 are merged into the integration branch with merge commits.
 
 ## Verification gates and blockers
 
-Exact rational checks reproduce the literal strict enclosure
-`0.14056946887766098063257 < C_term+eta_width < 0.14056946887766098063392`.
-All 144 new directed-rational deletion fixtures, inherited crossing checks,
-certificate equality, 12 output hashes, seven source-input hashes and
-standalone/tampering controls passed. A separate internal technical reviewer
-found no actionable mathematical/verifier gap; external acceptance remains
-separate. Full universal quantifiers are supported by the written proofs.
+Done in this task, with evidence in the dossier:
 
-The standalone outside-repository three-pass TeX build passed without
-warnings or bad boxes and reproduced the delivered PDF byte for byte.
-All 14 pages were visually checked. The 759 pre-existing tracked files
-outside CURRENT_STATUS.md retain their preflight hashes; published sources,
-research, production code and result artifacts are protected. The original
-untracked ZIP remains untouched in the original checkout.
+- independent review of the rate theorem: accepted, four required changes
+  applied;
+- independent review of the seam-onset law: finite certificate for
+  `k<=5000` and proof for every `k` accepted; it enters Paper I as a remark,
+  not as a theorem;
+- from-scratch rechecks of the upper witnesses for `n=3,...,14`, of the
+  square-radius brackets, of the two upper bounds of Paper II and of the
+  square-radius lower bound;
+- every bibliography entry of both manuscripts against its source, and the
+  21 references added in this task clause by clause;
+- every test suite and verifier on the integrated tree.
 
-No mathematical or packaging blocker remains. Scoped commit/push is
-authorized; the final chat handoff identifies the exact persisted SHA and
-remote result. Hosted CI for that SHA is not asserted. The original local
-main checkout remains at its starting commit; work is integrated from the
-isolated detached worktree without altering those original working files.
+Not verified: the proof of the rate theorem by a human referee; the
+builds of arXiv and of Editorial Manager; the submission forms behind the
+logins; SIAM's AI policy page, which could not be read; other builds of the
+Windows Python alias. Supnick's 1957 paper was not read in full.
+
+No blocker inside the repository. The uploads need the author's accounts.
+The statements on the use of AI in both manuscripts are drafts for the
+author to approve.
+
+Commit and push do not imply mathematical acceptance. The reviews named
+above were made by independent agents, not by a human referee.
 
 ## Exactly one next atomic task
 
-Independent review of the exact committed Proposition 7 supplement,
-including the complete proof, rational certificate, PDF and package hashes.
+After the author has replaced arXiv:2609.13630 with the package in
+`submission/arxiv_p2_v4/` and the new version is public, confirm that it is
+numbered v4, that reference [28] of Paper I resolves, and record the public
+version in `knowledge/PUBLICATION_HISTORY.md`.
