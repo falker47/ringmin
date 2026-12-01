@@ -80,11 +80,13 @@ Independent researcher, Parma, Italy
 
 Notes for the author, not part of the letter.
 
-- “Version 4 of the preprint is the present manuscript” is true only after
-  the arXiv replacement in `../arxiv_p2_v4/` is public. If you submit to
-  SIDMA first, delete that sentence.
+- “Version 4 of the preprint is the present manuscript” is true only once
+  arXiv has announced the replacement in `../arxiv_p2_v4/`, which takes a
+  working day or more after the upload. If you submit to SIDMA before
+  <https://arxiv.org/abs/2609.13630v4> opens, delete that sentence.
 - The sentence on the companion paper says “unpublished preprint”. If
   Paper I is under review at a journal when you send this letter, say so.
-- Remove this block of notes before making the PDF.
+- Before you make the PDF, remove the heading “Cover letter: DRAFT…” and
+  this block of notes.
 - The letter says “I take full responsibility for every statement, proof,
   computation and reference.” Sign it only if that is so.

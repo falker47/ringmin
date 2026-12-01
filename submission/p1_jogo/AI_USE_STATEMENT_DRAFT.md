@@ -35,8 +35,13 @@ publisher's request for a description of the use and of the validation.
   and <https://www.springernature.com/gp/policies/editorial-policies/ai-manuscript-preparation>.
   As read on 1 December 2026: AI that contributes to reasoning or drafts
   sections is permitted with disclosure, a description of the method and of
-  the validation steps, and the author's accountability; undisclosed use
-  for core reasoning is not permitted; an LLM is not an author.
+  the validation steps, and the author's accountability. Not permitted:
+  “Generating hypotheses, analyses, or conclusions without human
+  oversight”, and using an LLM for core research reasoning without
+  disclosure. The policy also says that “all AI-generated or assisted
+  content must be clearly labelled”. An LLM is not an author. Read both
+  pages yourself: the printed statement describes the use and the
+  validation, and it does not label individual passages.
 - That every clause is true as you know it, in particular “The proofs are
   written out in full in this paper”. Remark 5.3 is the one statement whose
   proof is not in the paper, and the remark says so.

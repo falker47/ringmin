@@ -268,7 +268,7 @@ def test_submission_metadata_and_bibliographies():
     assert r"\url{https://github.com/falker47/ringmin} at tag" in main
 
 
-RELEASE_TAG = "paper-ii-sidma-r1"
+RELEASE_TAG = "paper-ii-sidma-r2"
 
 
 def test_repository_links_use_the_release_tag():

@@ -197,7 +197,8 @@ def package_p2(out):
         with tempfile.TemporaryDirectory(prefix="ringmin-p2-arxiv-src-") as source_folder:
             src = Path(source_folder)
             write_text(src / "main.tex", main)
-            for name in ("shared.tex", "numbers.tex", "main.bbl", "siamart251216.cls", "siamplain.bst"):
+            # arXiv compiles from main.bbl and does not run BibTeX: no .bib, no .bst.
+            for name in ("shared.tex", "numbers.tex", "main.bbl", "siamart251216.cls"):
                 shutil.copyfile(stage / name, src / name)
             shutil.copytree(stage / "sections", src / "sections")
             # Only the supplement inputs this file; its PDF is an ancillary file.
@@ -237,7 +238,7 @@ s1_support.zip   Arithmetic scripts, certificate and manifest for the lower boun
 
 The line certificates, the word-LP example and the rate check named in the
 section "Data and code availability" are in the repository
-https://github.com/falker47/ringmin at tag paper-ii-sidma-r1.
+https://github.com/falker47/ringmin at tag paper-ii-sidma-r2.
 """
 
 
@@ -253,10 +254,11 @@ def package_p1(out):
         everything = [(name, archive.read(name)) for name in archive.namelist()]
     # Same members, LF line endings in the text files on every platform.
     deterministic_zip(target / "latex_source.zip", everything)
-    members = [(name, data) for name, data in everything if name != "main.pdf"]
+    # arXiv compiles the same flat source from main.bbl and does not run
+    # BibTeX, so its tarball leaves out the PDF, the .bib and the .bst.
+    unused = ("main.pdf", "references.bib", "sn-mathphys-num.bst")
+    members = [(name, data) for name, data in everything if name not in unused]
     names = sorted(name for name, _ in members)
-    # arXiv compiles the same flat source from its .bbl; the .bib and .bst stay
-    # in the tarball as unused files so that the two uploads hold one source.
     sources = [{"usage": "toplevel", "filename": "main.tex"}]
     readme = json.dumps({"sources": sources, **ARXIV_README}, indent=3) + "\n"
     target = out / "arxiv_p1_v5"

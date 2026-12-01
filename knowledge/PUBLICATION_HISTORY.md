@@ -53,14 +53,18 @@ version or a journal submission until the author uploads it.
 
 | Paper | Public arXiv record on 2026-12-01 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
-| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r1` |
-| II | [arXiv:2609.13630v3](https://arxiv.org/abs/2609.13630v3), *Minimum central circles: an effective characterization of the global asymptotic constant* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r1` |
+| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r2` |
+| II | [arXiv:2609.13630v3](https://arxiv.org/abs/2609.13630v3), *Minimum central circles: an effective characterization of the global asymptotic constant* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r2` |
 
 The sources of the two public versions are in
 [`paper_assets/arxiv_replacements/`](../paper_assets/arxiv_replacements/README.md).
 The four upload packages and the author's remaining actions are in
 [`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cites Paper II
 as arXiv:2609.13630v4, so the Paper II replacement goes first.
+
+The tags `paper-i-jogo-r1` and `paper-ii-sidma-r1` mark an earlier state of
+the same day and are superseded by the `-r2` tags; the packages are built
+from `-r2`.
 
 The public versions are not rewritten by this. Each `MATH_DIFF.md` lists
 what the prepared manuscript changes; the
