@@ -4,11 +4,11 @@ The mathematical text, table contents, figure captions and plotted data agree wi
 
 ## Normalized source comparison
 
-The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 57,763 characters after the [final delivery](#final-delivery-december-2026). The UTF-8 SHA-256 digests are:
+The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 57,770 characters after the [final delivery](#final-delivery-december-2026). The UTF-8 SHA-256 digests are:
 
 ~~~text
 reviewed  2d6c96dd7319ea76b820c9968746c4a3a60284c343761631fd6eb2829569cd7a
-JOGO      93b048b0b46f3fca693139201f7e9a58df9e90bf36c8483c8a631142a92f9e98
+JOGO      badabfd1e9757ed2f8ae0cc22fe0018595db54853b3abec3e9ad2b2c6d540ba8
 ~~~
 
 | Material compared | Result |
@@ -82,7 +82,18 @@ Outside the scientific body:
 - **Abstract.** One sentence names the problem class and one clause names the branch-and-bound; the results passage beginning with “For radii” is otherwise the reviewed one.
 - **Keywords and MSC.** `global optimization, circle packing, computer-assisted proof, branch and bound, exact rational arithmetic, Monge matrices`; 90C26, 90C57, 52C15, 52C26, 65G30, 68V05.
 - **Date.** December 1, 2026.
-- **Data and code availability.** The repository URL is printed; the general-radii files are located by path and by the release tag `paper-i-jogo-r1`, which replaces the placeholder of `\GeneralRadiiCommit`; the name of an earlier release tag is no longer printed (the DOI identifies the archive).
+- **Data and code availability.** The repository URL is printed; the general-radii files are located by path and by the release tag `paper-i-jogo-r2`, which replaces the placeholder of `\GeneralRadiiCommit`; the name of an earlier release tag is no longer printed (the DOI identifies the archive).
 - **Declarations.** The journal's headings are used. The statement on artificial intelligence names OpenAI ChatGPT and Codex and Anthropic Claude and says how the results are validated. The author approves this wording before submission.
 - **Bibliography.** Corrections from the [bibliography check](../../ops/TASK-20261201__final_delivery/reviews/P1_BIBCHECK.md): `alt`, `hales`, `klemz`, `supnick`, `szabo-bounds`, `tucker`. The companion is cited as arXiv:2609.13630v4 under its new title; that version must be public before this manuscript is submitted. 29 entries, all cited.
 - **Statement numbers.** Unchanged, except that Remark 5.3 is new.
+
+## Revision 2 of the release tag, December 2026
+
+After the [final check](../../ops/TASK-20261201__final_delivery/reviews/FINAL_CHECK.md)
+Remark 5.3 locates the proof notes and the interval certificate “at tag
+`paper-i-jogo-r2`” instead of “the repository revision cited in
+Section 10”. Section 10 names an older commit first, where the certificate
+folder does not exist, so the earlier wording could send a reader to the
+wrong revision. `\GeneralRadiiCommit` is `paper-i-jogo-r2`. Nothing else in
+the manuscript changes; the JOGO digest of the normalized text is
+recomputed by the regression test.

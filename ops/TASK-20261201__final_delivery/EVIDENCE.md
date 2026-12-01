@@ -140,3 +140,121 @@ Negative controls of both rechecks rejected every corrupted input.
   without citing Arb.
 
 Not read in full by either check: Supnick 1957 (JSTOR challenge page).
+
+## Gate 2c: accepted material in the manuscripts
+
+- **Paper II.** `paper_assets/journal_p2_sidma/sections/rate.tex` is the
+  new Section 5 (Theorem 5.1, Corollary 5.2, Lemmas 5.3 and 5.4,
+  Remark 5.5), with the four required and the recommended changes of the
+  review. [`MATH_DIFF.md`](../../paper_assets/journal_p2_sidma/MATH_DIFF.md)
+  lists every change. `independent_check/p2_rate/check.py` (standard
+  library, 9 s): exit 0, R1–R4 and three controls. The regression test
+  `test_rate_theorem_statement_and_its_arithmetic` pins the statement, the
+  ranges and the imported labels and replays the checker.
+- **Paper I.** Remark 5.3 after Corollary 5.2, as decided under gate 2b.
+  [`MATH_DIFF.md`](../../paper_assets/journal_p1_jogo/MATH_DIFF.md). The
+  regression test lists the 21 replacements of this delivery and proves
+  that the JOGO text equals the reviewed text with exactly those applied.
+
+## Gate 4: editor-facing pass
+
+Two agents read the drafts as handling editors and fetched the journals'
+pages on 2026-12-01: [JOGO](reviews/EDITOR_P1.md), [SIDMA](reviews/EDITOR_P2.md).
+Both judged the desk-reject risk HIGH as the drafts stood and MEDIUM after
+their edits, for reasons of positioning and finish, not of mathematics.
+
+| | Proposed | Applied | Not applied |
+|---|---|---|---|
+| Paper I | 33 edits | all but the renaming of the figure files (the citation order was fixed by moving two citations instead); the date was updated, not removed | title, heading, a concluding section and the other items of [`VOICE_NOTES.md`](../../submission/VOICE_NOTES.md) |
+| Paper II | 25 edits | all but those in the next column, several in a shorter or source-corrected form | rewriting the provenance paragraph of the supplement and dropping its four note entries (they now carry URLs); the pointer to two named lemmas of the supplement (replaced by “the supplement”); a text index inside `s1_support.zip`, whose bytes a test pins |
+
+New references went through a separate source check before entering a
+manuscript: [Paper I](reviews/P1_NEWREFS.md), 13 entries, three clauses
+reworded; [Paper II](reviews/P2_NEWREFS.md), 10 proposed, 8 entered, two
+clauses reworded, two entries left out because the clause about them could
+be confirmed only in a secondary source.
+
+Recorded and not done, because it needs new mathematics, computation or a
+deposit: listed at the end of `VOICE_NOTES.md`.
+
+## Gate 5: integration
+
+| Step | Evidence |
+|---|---|
+| Merge commits into `integration/final-delivery` | `0c92faa` (Paper II line), `d775453` (Paper I line), `f64e492` (public arXiv versions), `d628cbe` (PR #16 head), `5d07d5f` (PR #17 head) |
+| Conflicts | `CURRENT_STATUS.md` (integration side kept, then rewritten); two add/add conflicts in `independent_check/p2_lp_example` (Paper II line kept; `git diff fable/final-p2 HEAD` on that folder is empty) |
+| Local run on the integrated tree, 2026-12-01 | `python -m pytest`: 153 passed, 1 skipped, 4 subtests passed. Exit 0 for `verify.py --start 3 --stop 14` (after the restore step), `verify_global_brackets.py`, `verify_package.py`, `verify_math.py --with-lp`, `independent_check/p2` (130 passed), both `unittest` discoveries, `p2_squared/check.py`, `p2_rate/check.py`, `fable_proofcheck` (74 items, 0 failures), `verify_radii_certificate.py --all`, both line certificates, `check_reproducibility.py` |
+| Hosted CI, PR #30, head `5597837` | inspected with `gh pr checks 30`: `test` (push), `test` (pull request), `referee-check`, `quadratic-lower-bound`, GitGuardian pass. On the previous head `d2f4c09` the same and `reproduce` (Paper II LaTeX) passed |
+| Merge into `main` | `gh pr merge 30 --merge`: `main` = `4f4ed03`, parents `c26400b` and `5597837` |
+| Tags | annotated `paper-ii-sidma-r1` and `paper-i-jogo-r1`, both on `4f4ed03`, pushed |
+| Cited commits | `git merge-base --is-ancestor <sha> origin/main` true for `6c16af4`, `d93fca9`, `6157a64`, `e99cbd6`, `b70e280`, `7dcad4f`, `4b3721d`, `0d08e13`, `3beb8d7`, `201164c`, `b9b4b49`, `ea59847`, `11f8703`, `1fe5651`, `040d301`, `91ce1cb`, `51dfc1b` |
+| Links of the manuscripts | nine repository links fetched after the tags existed: HTTP 200. The archive served at `raw/paper-ii-sidma-r1/.../source_bundle.zip` has SHA-256 `81923e4e…`, the one arXiv v3 names |
+| Superseded PRs | #6, #8, #10, #11, #13, #14, #15, #16, #17, #18, #21, #22 closed with a comment that links #30. #4, #7, #9, #12, #25 were marked merged by GitHub when their heads reached `main` |
+
+The manuscripts name the tags, not a commit, so the tags sit on the commit
+that contains them. `\GeneralRadiiCommit` is the tag `paper-i-jogo-r1`.
+
+## Gate 6: packages
+
+Built in a clean checkout of the tag with
+`python submission/build_packages.py --output-dir <empty directory>` and
+copied to `submission/`. `submission/SHA256SUMS` lists the 20 built files.
+
+| Package | Contents built | Check made by the builder |
+|---|---|---|
+| `p2_sidma/` | `main.pdf` (14 pages, line numbers), `supplement.pdf` (15 pages), `s1_support.zip`, `SMindex.html`, `latex_source.zip`, `figures/` | three linked passes of both documents, BibTeX, clean logs |
+| `arxiv_p2_v4/` | `arxiv_p2_v4_source.tar.gz`, `main.pdf` (14 pages, no line numbers), `supplement.pdf` | the tarball is extracted into an empty directory and compiled alone, three passes; its extracted text equals that of the linked build |
+| `p1_jogo/` | `main.pdf` (29 pages), `latex_source.zip` (flat), `Fig1.pdf`–`Fig6.pdf` | the journal folder's own `build.py` gates |
+| `arxiv_p1_v5/` | `arxiv_p1_v5_source.tar.gz`, `main.pdf` | the tarball is compiled alone from its `.bbl`; its extracted text equals that of the JOGO PDF |
+
+Two builds from two checkouts of the same commit gave identical files.
+The texts of each package (form fields, cover letter, declarations, AI-use
+statement draft, suggested reviewers, replacement note) are tracked at the
+tag.
+
+Local TeX is TeX Live 2025, the version arXiv names. This is not arXiv's
+build. Editorial Manager compiles with TeX Live 2018, which was not
+available.
+
+## Gate 7: final check by a fresh agent, and revision 2
+
+[Report](reviews/FINAL_CHECK.md). The agent had not seen how the packages
+were made.
+
+Passed: a fresh clone of the tag rebuilt all 20 package files
+byte-identical to `submission/`; both arXiv tarballs compile as arXiv
+would (pdfLaTeX, `main.tex` only, three passes, no BibTeX), with clean
+logs, 14 and 29 pages, text equal to the shipped PDFs; no placeholder and
+no unresolved reference in any PDF, fonts embedded; titles, abstracts,
+keywords, MSC codes, theorem numbers and page counts agree with the package
+texts; 79 URLs fetched, the only dead one being
+`https://arxiv.org/abs/2609.13630v4`, which does not exist until the author
+uploads it; the four e-mail addresses in the reviewer lists are printed on
+their source pages; hosted CI green on `4f4ed03`.
+
+Defects found, and what was done:
+
+| Defect | Action |
+|---|---|
+| Remark 5.3 of Paper I pointed to “the repository revision cited in Section 10”, which names an older commit first; the certificate folder does not exist there | fixed: “at tag `paper-i-jogo-r2`” |
+| The tag cited by the manuscripts carried notes meant for the author only, including lines on the earlier editorial history of the manuscripts, which this task had written into `PLAN.md`, two cover-letter drafts and two stored reports | removed from the current tree; revision-2 tags are cut from a tree without them. The lines remain in the history of `main` and under the `-r1` tags. Removing them from history needs a rewrite of `main`, which this task may not do; it is reported to the author |
+| SIDMA asks for journal names abbreviated as in Mathematical Reviews | fixed in `references.bib` |
+| `s1_support.zip` carries the PDF and vocabulary of the earlier version | disclosed in `SMindex.html`; the archive is not changed, because its manifest and a test pin its bytes |
+| The paraphrase of Springer Nature's AI policy in the JOGO draft statement was too lenient | corrected with the policy's own words |
+| The JOGO upload table listed `main.bbl` and the PDF twice | corrected |
+| SIDMA wording on the day of submission and the “version 4” sentence of the cover letter | corrected in the cover letter notes and in `AUTHOR_ACTIONS_IT.md` |
+| Unused `.bib` and `.bst` files in the arXiv tarballs | removed by the builder |
+| The Zenodo record cited by Paper I names another journal in its version string and lacks the general-radii certificates | not fixable here (needs the author's accounts); moved from optional to recommended in `AUTHOR_ACTIONS_IT.md` |
+| “Ringmin-squared” as a project name in Paper II; full stop in captions; Fig. 4 caption cites Table 4 early | left; listed in `VOICE_NOTES.md` or cosmetic |
+
+Because the manuscripts print the tag name, the corrected manuscripts
+carry `paper-ii-sidma-r2` and `paper-i-jogo-r2`. The `-r1` tags stay where
+they are and are superseded.
+
+Not verifiable by the final check: SIAM's pages behind a bot check
+(editorial policy, instructions, AI policy, masthead), hence the 250-word
+and 50-character limits, the earlier-version rule and the name of the
+Editor-in-Chief as read there by the earlier agent; arXiv's own
+compilation; Editorial Manager's build with TeX Live 2018 and every field
+behind both logins; whether the local Springer class files equal the
+package of December 2024; the mathematics.

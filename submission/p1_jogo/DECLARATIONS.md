@@ -34,7 +34,7 @@
 
 ## Where the data and code are
 
-Repository <https://github.com/falker47/ringmin>, tag `paper-i-jogo-r1`.
+Repository <https://github.com/falker47/ringmin>, tag `paper-i-jogo-r2`.
 
 | Item | Location at the tag |
 |---|---|

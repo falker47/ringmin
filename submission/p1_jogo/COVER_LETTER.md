@@ -38,12 +38,13 @@ interval-based proofs for circle packing and covering that the journal has
 published, and it does so with a combinatorial bound and exact arithmetic.
 
 The manuscript has not been published and is not under consideration
-elsewhere. A preprint is available as arXiv:2607.28654 [licence: as shown
-on the arXiv record]. Its earlier versions carried the title “Minimum
+elsewhere. A preprint is available as arXiv:2607.28654 (DOI
+10.48550/arXiv.2607.28654), under the arXiv.org perpetual, non-exclusive
+license 1.0. Its earlier versions carried the title “Minimum
 central circles: chain order, seam obstructions, and exact finite
 certification”. The paper cites a separate companion manuscript on the
 asymptotic behaviour, arXiv:2609.13630 [status: preprint / under review at
-...; licence: as shown on the arXiv record]. The two do not overlap in
+...], under the same arXiv license. The two do not overlap in
 results. Certificates and verifiers are public; Section 10 gives the
 repository revision and the archive DOI.
 
@@ -65,7 +66,7 @@ Notes for the author, not part of the letter.
   public, so that the preprint and the submission carry the same title.
 - If Paper II is under review at SIDMA when you send this letter, say so in
   the bracket on the companion manuscript.
-- The earlier rejections are not mentioned. The journal asks only that the
-  work is unpublished and not under consideration elsewhere.
+- Before you paste or attach the letter, remove the heading “Cover letter:
+  DRAFT…” and this block of notes.
 - If you suggest reviewers, the guidelines want their identification in the
   submission letter: append the list from `SUGGESTED_REVIEWERS.md`.
