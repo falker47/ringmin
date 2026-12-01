@@ -30,9 +30,14 @@ own PDF from the source.
 | Manuscript | `main.tex` (one file; the numerical macros are inlined) |
 | Manuscript | `sn-jnl.cls` |
 | Manuscript | `sn-mathphys-num.bst` |
-| Manuscript | `references.bib` and `main.bbl` |
+| Manuscript | `references.bib` |
 | Figure | `Fig1.pdf` … `Fig6.pdf` |
-| Manuscript (compiled PDF) | [`main.pdf`](main.pdf) — 29 pages |
+| Manuscript (compiled PDF) | `main.pdf` — 29 pages; the copy in the archive and [`main.pdf`](main.pdf) beside it are the same file, upload it once |
+
+Do not upload `main.bbl`. Springer's guidance is that a `.bbl` file is
+uploaded only when the source imports it; this source uses `references.bib`
+with `sn-mathphys-num.bst`. The file is in the archive only as a fallback
+if the system cannot run BibTeX.
 
 At the end Editorial Manager shows the PDF it built. Compare it with
 `main.pdf` before you approve it. Editorial Manager compiles with TeX Live
@@ -57,7 +62,7 @@ the guidelines list; paste each where the form asks for it.
 | MSC 2020 (printed in the manuscript) | `90C26, 90C57, 52C15, 52C26, 65G30, 68V05` |
 | Funding | `No funding was received for conducting this study.` |
 | Competing interests | `The author has no relevant financial or non-financial interests to disclose.` |
-| Data availability | `The certificates and verifiers are in the repository https://github.com/falker47/ringmin at tag paper-i-jogo-r1; the original linear certificate is archived at https://doi.org/10.5281/zenodo.22849826. Section 10 of the manuscript gives the commands.` |
+| Data availability | `The certificates and verifiers are in the repository https://github.com/falker47/ringmin at tag paper-i-jogo-r2; the original linear certificate is archived at https://doi.org/10.5281/zenodo.22849826. Section 10 of the manuscript gives the commands.` |
 | Preprint | `arXiv:2607.28654 (DOI 10.48550/arXiv.2607.28654)`, with the licence shown on the arXiv record |
 | Suggested reviewers | optional; see [`SUGGESTED_REVIEWERS.md`](SUGGESTED_REVIEWERS.md). The guidelines ask for an institutional e-mail or a link that identifies each person. |
 | Cover letter | [`COVER_LETTER.md`](COVER_LETTER.md) |

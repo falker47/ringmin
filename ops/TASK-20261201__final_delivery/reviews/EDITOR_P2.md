@@ -47,7 +47,7 @@ Limits of this report, stated once: `epubs.siam.org` served a bot check (HTTP 40
 - To gather before submitting: for all authors first and last names, postal addresses, work telephone numbers, e-mail addresses; title and running title; abstract; "Manuscript file in PDF format" with figures embedded inline; "Contact information (e-mail address and institution) of suggested editors and/or peer reviewers, if any".
 - After upload: review the files, then click "Approve Files" (pending items carry a red arrow). Status: log in, "Live Manuscripts", "Check Status".
 - Resubmission, verbatim: "A resubmission of a manuscript previously rejected by this journal will generally not be considered for publication. If the author seeks an exception to this policy, or if the manuscript was previously rejected by another SIAM journal, the history of the manuscript will be available to the handling editor and possibly to referees."
-  - [line removed: author-private context]
+[line removed on 2026-12-01: author-private context, not part of the check]
 - References: alphabetical or citation order; journal titles abbreviated as in Mathematical Reviews. Illustrations: professional quality, "lines one point or thicker", readable in black and white.
 - "Original Scholarship": large duplication "of another author's or one's own work is a sign of poor scholarship".
 
@@ -827,7 +827,7 @@ Every statement about the paper is taken from the manuscript. Brackets are for y
 > Independent researcher, Parma, Italy
 > [email]
 
-[line removed: author-private context]
+[line removed on 2026-12-01: author-private context, not part of the check]
 
 ### D2. Keywords
 `packing of unequal disks, optimal ordering, combinatorial optimization, linear programming, limit law, convergence rate, computer-assisted bounds`

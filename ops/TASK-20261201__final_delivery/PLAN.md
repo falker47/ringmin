@@ -29,7 +29,8 @@ other account setup, any arXiv or journal upload, any contact with editors
 or other people, signing declarations, changing what the public arXiv
 versions claim other than by preparing replacement packages.
 
-Venues, as chosen by the author: see the task prompt.
+Venues, as chosen by the author: Journal of Global Optimization (Paper I),
+SIAM Journal on Discrete Mathematics (Paper II).
 
 ## State found on 2026-12-01
 
