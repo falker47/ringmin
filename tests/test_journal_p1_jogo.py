@@ -16,6 +16,7 @@ REVIEWED = ASSETS / "journal_p1_v5"
 JOGO = ASSETS / "journal_p1_jogo"
 FIGURES = ("01_kernel", "02_necklace", "03_seam", "04_witness", "05_ratios", "06_deficits")
 BUILD = runpy.run_path(str(JOGO / "build.py"))
+RELEASE_TAG = "paper-i-jogo-r1"
 
 
 def tex(folder, name="main.tex"):
@@ -98,8 +99,154 @@ EDITORIAL = (
 )
 
 
+# Changes of the final delivery (ops/TASK-20261201__final_delivery). They are
+# applied after EDITORIAL, in whitespace-collapsed form. None changes a
+# theorem, a proof step, a table body or a number.
+SEAM_REMARK = (
+    r"\begin{remark}[Onsets for every $k$]\label{rem:allk} The following law is not used "
+    r"in this paper and is not proved here: $s_1=8$, $s_k=4k+5$ for $2\le k\le5$ and "
+    r"$s_k=4k+6$ for every $k\ge6$, with no integer equality case. Its proof uses exact "
+    r"rational bridges for $k=4,5,6$ of the kind given in Appendix~\ref{app:seam}, followed "
+    r"by an induction on $k\ge6$. It is recorded in the notes "
+    r"\path{research/SUPNICK_SEAM_SEQUENCES.md} and \path{research/RADIUS4_SEAM_ONSET.md} to "
+    r"\path{research/RADIUS6_SEAM_ONSET.md} of the repository revision cited in "
+    r"Section~\ref{sec:repro}. An independent interval-arithmetic certificate in "
+    r"\path{research/fable_sprint_2026-11/seam} of the same revision confirms these values "
+    r"for all $k\le5000$. \end{remark}"
+)
+DELIVERY = (
+    # Tables and figures are cited in numerical order (journal guideline).
+    (r"Table~\ref{tab:brackets} gives these endpoints.", r"Section~\ref{sec:results} gives these endpoints."),
+    (r"(Table~\ref{tab:quadratic}). We use", r"(Section~\ref{sec:quadratic}). We use"),
+    (
+        r"$C_2$ with $\CtwoLower\le C_2<\CtwoUpper$. Figure~\ref{fig:ratios} places "
+        r"the bounds on $C_*$ and the upper bound on $C_2$ alongside the finite brackets.",
+        r"$C_2$ with $\CtwoLower\le C_2<\CtwoUpper$.",
+    ),
+    (
+        r"checks every pair of disks in its rational upper witness.",
+        r"checks every pair of disks in its rational upper witness. Figure~\ref{fig:ratios} "
+        r"places the bounds on $C_*$ and the upper bound on $C_2$ from the companion "
+        r"paper~\cite{paper-ii} alongside the finite brackets.",
+    ),
+    (
+        r"(\cos\phi_a,\sin\phi_a)$. For $R,a,b>0$ put",
+        r"(\cos\phi_a,\sin\phi_a)$ (Figure~\ref{fig:kernel}). For $R,a,b>0$ put",
+    ),
+    (
+        r"$\sigma^*_7=(1,6,3,4,5,2,7)$.",
+        r"$\sigma^*_7=(1,6,3,4,5,2,7)$; Figure~\ref{fig:seven} shows the latter for radii $1,\ldots,7$.",
+    ),
+    # The all-k seam law enters as a remark only. Its proof for k >= 4 is in the
+    # repository notes, accepted by the independent review of 2026-12-01
+    # (reviews/REVIEW_SEAM.md); Theorem 5.1 keeps k = 1, 2, 3.
+    (
+        r"Its first failures for $k=1,2,3$ occur at $8,13,17$, respectively. \item At each",
+        r"Its first failures for $k=1,2,3$ occur at $8,13,17$, respectively; "
+        r"Remark~\ref{rem:allk} records the pattern for every $k$. \item At each",
+    ),
+    (
+        r"Six rational bridges settle the three strict onsets. Figures \ref{fig:eight} "
+        r"and~\ref{fig:deficits} illustrate the obstruction.",
+        r"Six rational bridges settle the three strict onsets. Figure~\ref{fig:eight} "
+        r"illustrates the obstruction.",
+    ),
+    # The remark follows Corollary 5.2, so that no earlier statement is renumbered.
+    (
+        r"Apply Theorems~\ref{thm:chain} and~\ref{thm:seam}. \end{proof}",
+        r"Apply Theorems~\ref{thm:chain} and~\ref{thm:seam}. \end{proof} " + SEAM_REMARK,
+    ),
+    (
+        r"The proof does not assert the absence of equality for every $k\ge4$, nor give an "
+        r"explicit formula for their onsets. It establishes the weak criterion in part 1 even "
+        r"when equality is not excluded.",
+        r"The proof given here does not assert the absence of equality for every $k\ge4$, nor "
+        r"give an explicit formula for their onsets; see Remark~\ref{rem:allk}. It establishes "
+        r"the weak criterion in part 1 even when equality is not excluded. "
+        r"Figure~\ref{fig:deficits} plots computed deficits.",
+    ),
+    # Version talk and internal vocabulary.
+    (r"The revised companion paper~\cite{paper-ii} proves", r"The companion paper~\cite{paper-ii} proves"),
+    (
+        r"bound on $C_2$ from revised Paper~II~\cite{paper-ii}.}",
+        r"bound on $C_2$ from the companion paper~\cite{paper-ii}.}",
+    ),
+    (
+        r"the published endpoint pairs and one witness order",
+        r"the endpoint pairs of Table~\ref{tab:brackets} and one witness order",
+    ),
+    (
+        r"records the numerical reconstructions in the finite preprint. For",
+        r"records the numerical reconstructions reported in the preprint version of this paper "
+        r"(arXiv:2607.28654v2). For",
+    ),
+    (
+        r"\caption{Finite geometric interpretation of the historical reconstructed solutions "
+        r"(public finite preprint, arXiv:2607.28654v2).",
+        r"\caption{Geometric interpretation of the numerically reconstructed placements "
+        r"reported in the preprint version of this paper (arXiv:2607.28654v2).",
+    ),
+    (r"% Transposed from accepted baseline 6c16af4; proof is included in full. ", ""),
+    # Tucker's book is a textbook presentation (bibliography check, P1_BIBCHECK.md).
+    (r"and developed by Tucker~\cite{tucker}.", r"and presented by Tucker~\cite{tucker}."),
+    # Name the algorithm class of Section 6.3.
+    (
+        r"visited without a candidate cap. The dynamic program (DP) has",
+        r"visited without a candidate cap, so the traversal is a depth-first branch-and-bound "
+        r"over skeleton orders with an exact integer bound. The dynamic program (DP) has",
+    ),
+    (
+        r"Compute the forward dynamic program \begin{align}",
+        r"Compute the forward dynamic program over subsets and endpoints~\cite{held-karp,bellman} \begin{align}",
+    ),
+    # Positioning for readers of the Journal of Global Optimization. Every clause
+    # about a cited work was checked against the source (reviews/P1_NEWREFS.md);
+    # every clause about this paper restates Section 6.
+    (
+        r"For radii $1,\ldots,n$, Dan posed the problem and proposed a pyramid order on "
+        r"\href{https://math.stackexchange.com/q/4619480}{Mathematics Stack Exchange} in January 2023. Write",
+        r"This is a nonconvex global optimization problem: the non-overlap conditions are reverse "
+        r"convex in the center coordinates~\cite{wang-gounaris}, and the cyclic order is a "
+        r"combinatorial choice among $(n-1)!/2$ classes. For radii $1,\ldots,n$, Dan posed the "
+        r"problem and proposed a pyramid order on Mathematics Stack Exchange in January "
+        r"2023~\cite{mse-question}. Packing disks of radii $1,\ldots,n$ into a smallest containing "
+        r"circle is a known test problem in global optimization~\cite{addis,packomania}. Write",
+    ),
+    (
+        r"into angular inequalities indexed by a cyclic permutation.",
+        r"into angular inequalities indexed by a cyclic permutation. Circle packing problems are "
+        r"nonconvex and are widely studied in global optimization~\cite{castillo,hifi}. For unequal "
+        r"circles in a smallest containing circle, heuristic searches~\cite{addis,grosso} and tables "
+        r"of best-known packings~\cite{packomania} coexist with spatial branch-and-bound methods "
+        r"that prove optimality within a numerical tolerance, using tailored "
+        r"relaxations~\cite{wang-gounaris} and symmetry-breaking constraints~\cite{fischer-symmetry}. "
+        r"Interval-based global optimization gives computer-assisted proofs for equal "
+        r"circles~\cite{markot05,markot21} and for a covering problem~\cite{cafieri-messine}. Our "
+        r"lower bound is instead a combinatorial branch-and-bound over cyclic orders, pruned by a "
+        r"dynamic program over subsets and endpoints~\cite{held-karp,bellman}. Its certificate is "
+        r"replayed in integer and rational arithmetic, in the spirit of exact rational mixed-integer "
+        r"programming~\cite{cook-exact} and of independently verifiable certificates for integer "
+        r"programming~\cite{vipr}.",
+    ),
+)
+NEW_REFERENCES = {
+    "wang-gounaris": "10.1007/s10898-020-00976-y",
+    "fischer-symmetry": "10.1007/s10898-025-01584-4",
+    "cafieri-messine": "10.1007/s10898-025-01557-7",
+    "grosso": "10.1007/s10898-009-9458-3",
+    "addis": "10.1016/j.orl.2007.03.001",
+    "castillo": "10.1016/j.ejor.2007.01.054",
+    "hifi": "10.1155/2009/150624",
+    "held-karp": "10.1137/0110015",
+    "bellman": "10.1145/321105.321111",
+    "cook-exact": "10.1007/s12532-013-0055-6",
+    "vipr": "10.1007/978-3-319-59250-3_13",
+}
+WEB_REFERENCES = ("mse-question", "packomania")
+
+
 def edited(text):
-    for old, new in EDITORIAL:
+    for old, new in EDITORIAL + DELIVERY:
         assert text.count(old) == 1, old
         text = text.replace(old, new)
     return text
@@ -145,35 +292,100 @@ def test_editorial_fixes_declarations_and_front_matter():
     abstract = new.split(r"\abstract{", 1)[1].split("}\n\n" + r"\keywords", 1)[0]
     assert 150 <= len(abstract.split()) <= 250
     assert "any finite list of at least three distinct positive integer radii" in " ".join(abstract.split())
+    # The abstract names the problem class and the algorithm class of Section 6.3.
+    # Everything from the first result sentence on is the reviewed abstract with
+    # that one clause added.
+    flat = " ".join(abstract.split())
+    assert "We treat this nonconvex global optimization problem by a certification method" in flat
     start = r"For radii $1,\ldots,n$"
-    assert abstract.split(start)[1] == old.split(start, 1)[1].split(r"\end{abstract}", 1)[0].rstrip()
-    assert r"\date{September 19, 2026}" in new
-    assert r"\pacs[Mathematics Subject Classification (2020)]{52C26,52C15,05C85,90C27}" in new
+    reviewed_tail = " ".join(old.split(start, 1)[1].split(r"\end{abstract}", 1)[0].split())
+    clause = "enclosed angles and integer dynamic programming on induced cycles exclude every cyclic order."
+    assert reviewed_tail.count(clause) == 1
+    assert " ".join(abstract.split(start)[1].split()) == reviewed_tail.replace(
+        clause,
+        "enclosed angles and a branch-and-bound over cyclic orders, pruned by integer "
+        "dynamic programming on induced cycles, exclude every cyclic order.",
+    )
+    assert r"\date{December 1, 2026}" in new
+    assert r"\pacs[Mathematics Subject Classification (2020)]{90C26,90C57,52C15,52C26,65G30,68V05}" in new
+    assert r"\keywords{global optimization, circle packing, computer-assisted proof, " in new
+    # numbers.tex: the reviewed constants, the lower bound on C_2, and the release
+    # tag in place of the merge placeholder. The reminder comment is gone because
+    # build.py inlines this file into the submitted source.
     upper = "\\newcommand{\\CtwoUpper}"
     lower = "\\newcommand{\\CtwoLower}{(434+4\\sqrt{2})/(1587\\pi)}\n"
-    assert tex(REVIEWED, "numbers.tex").count(upper) == 1
-    assert tex(JOGO, "numbers.tex") == tex(REVIEWED, "numbers.tex").replace(upper, lower + upper) + (
-        "\\newcommand{\\GeneralRadiiCommit}{[commit after merge]}\n"
+    reminder = "% requires the revised Paper II on arXiv before submission\n"
+    reviewed_numbers = tex(REVIEWED, "numbers.tex")
+    assert reviewed_numbers.count(upper) == 1 and reviewed_numbers.startswith(reminder)
+    assert tex(JOGO, "numbers.tex") == reviewed_numbers[len(reminder):].replace(upper, lower + upper) + (
+        "\\newcommand{\\GeneralRadiiCommit}{\\texttt{" + RELEASE_TAG + "}}\n"
     )
+    # Data and code availability: the reviewed text with the repository URL in
+    # print, without the name of an earlier release, and with the general-radii
+    # files located by path and release tag instead of a branch commit.
     marker = r"\section{Data and code availability}"
     expected = old.split(marker)[1].split(r"\section*{Statements and Declarations}")[0]
-    expected = expected.replace("the linked revision", r"revision \GeneralRadiiCommit")
+    for before, after in (
+        (r"The \href{https://github.com/falker47/ringmin}{Ringmin repository} contains",
+         r"The Ringmin repository (\url{https://github.com/falker47/ringmin}) contains"),
+        ("The manifest lists the original files. Zenodo~\\cite{ringmin-archive}\n"
+         "archives release \\texttt{v1.1.0-dcg-}\\allowbreak\\texttt{presubmission}\n",
+         "The manifest lists the certificate files. Zenodo~\\cite{ringmin-archive}\n"
+         "archives the release that contains this certificate\n"),
+        ("The \\href{https://github.com/falker47/ringmin/tree/d93fca92714fc9e59e69ed036fab734c9c5edb2d/"
+         "paper_assets/general_radii}{general-radii implementation}\n",
+         "The general-radii implementation, in \\path{paper_assets/general_radii} of\n"
+         "the same repository at tag \\GeneralRadiiCommit,\n"),
+        ("From the root of the linked revision, run", "From the root of that revision, run"),
+    ):
+        assert expected.count(before) == 1, before
+        expected = expected.replace(before, after)
     assert new.split(marker)[1].split(r"\backmatter")[0] == expected
+    assert (ASSETS / "general_radii" / "verify_radii_certificate.py").is_file()
+    assert len(list((ASSETS / "general_radii" / "certificates").glob("*.json"))) == 24
+    # Declarations use the journal's headings. The statement on AI names every
+    # tool family used and says how the results are validated; the author
+    # approves its wording before submission.
     heading = r"\section*{Statements and Declarations}"
-    declarations = old.split(heading)[1].split(r"\input{references.tex}")[0].strip()
-    note = "% author: add Claude (Anthropic) to this statement"
-    assert new.split(heading)[1].split(r"\bibliography{references}")[0].strip() == declarations + "\n" + note
+    declarations = " ".join(new.split(heading)[1].split(r"\bibliography{references}")[0].split())
+    for paragraph in ("Funding.", "Competing interests.", "Author contributions.", "Data availability.",
+                      "Code availability.", "Ethics approval.", "Use of artificial intelligence."):
+        assert declarations.count(r"\paragraph{" + paragraph + "}") == 1, paragraph
+    assert "OpenAI ChatGPT and Codex and Anthropic Claude assisted with" in declarations
+    assert "These tools are not authors." in declarations
+    assert declarations.endswith("The author takes responsibility for the research, text, proofs and code.")
+    assert "% author:" not in new and "[commit after merge]" not in new + tex(JOGO, "numbers.tex")
+    assert "dcg" not in new and "Transposed from accepted baseline" not in new
+    # The notes and the certificate named in the seam remark exist in this tree.
+    root = ASSETS.parent
+    for path in ("research/SUPNICK_SEAM_SEQUENCES.md", "research/RADIUS4_SEAM_ONSET.md",
+                 "research/RADIUS5_SEAM_ONSET.md", "research/RADIUS6_SEAM_ONSET.md",
+                 "research/fable_sprint_2026-11/seam/seam_certificate.json",
+                 "research/fable_sprint_2026-11/seam/seam_verify.py"):
+        assert (root / path).is_file(), path
 
 
 def test_bibliography_keeps_all_cited_keys_and_dois():
     original = dict(re.findall(
         r"\\bibitem\{([^}]+)\}\s*\\href\{https://doi\.org/([^}]+)\}", tex(REVIEWED, "references.tex")
     ))
-    records = re.findall(r"^@\w+\{([^,]+),(.*?)^}", tex(JOGO, "references.bib"), re.M | re.S)
-    actual = {key: re.search(r"\bdoi\s*=\s*\{([^}]+)\}", fields)[1] for key, fields in records}
-    assert len(records) == len(original) == 16
-    assert actual == original
-    assert set(re.findall(r"\\cite\{([^}]+)\}", tex(JOGO))) == set(original)
+    records = dict(re.findall(r"^@\w+\{([^,]+),(.*?)^}", tex(JOGO, "references.bib"), re.M | re.S))
+    assert len(original) == 16
+    # The 16 reviewed entries keep their DOIs. The final delivery adds 11
+    # entries with DOIs and two web sources, all verified on 2026-12-01.
+    assert set(records) == set(original) | set(NEW_REFERENCES) | set(WEB_REFERENCES)
+    actual = {key: re.search(r"\bdoi\s*=\s*\{([^}]+)\}", records[key])[1]
+              for key in records if key not in WEB_REFERENCES}
+    assert actual == {**original, **NEW_REFERENCES}
+    for key in WEB_REFERENCES:
+        assert "doi" not in records[key] and r"\url{https://" in records[key]
+    cited = {key for group in re.findall(r"\\cite\{([^}]+)\}", tex(JOGO)) for key in group.split(",")}
+    assert cited == set(records)
+    # The companion is cited in the public version that contains the results
+    # quoted from it, under that version's title.
+    assert r"\url{https://arxiv.org/abs/2609.13630v4}" in records["paper-ii"]
+    assert "The minimum central circle for prescribed radius profiles" in records["paper-ii"]
+    assert r"\href" not in tex(JOGO, "references.bib")
 
 
 def test_build_rejects_unresolved_citations_and_boxes_over_one_point():
@@ -210,7 +422,7 @@ def test_three_pass_build_and_single_source_upload(tmp_path):
                 expected = expected.replace(b"\r\n", b"\n")
             assert archive.read(filename) == expected
         bibliography = archive.read("main.bbl")
-        assert len(re.findall(rb"\\bibitem(?:\[|\{)", bibliography)) == 16
+        assert len(re.findall(rb"\\bibitem(?:\[|\{)", bibliography)) == 29
         assert b"???" not in bibliography
-        assert b"arXiv:2609.13630v3" in bibliography
-        assert b"6157a64f7628e327b390d9ddd21dd3507d6035a2" in bibliography
+        assert b"arxiv.org/abs/2609.13630v4" in bibliography
+        assert b"6157a64f7628e327b390d9ddd21dd3507d6035a2" not in bibliography

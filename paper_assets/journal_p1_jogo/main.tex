@@ -21,7 +21,7 @@
 \setlength{\emergencystretch}{2em}
 
 % sn-jnl stores the manuscript date but omits it from the title block.
-\date{September 19, 2026}
+\date{December 1, 2026}
 \makeatletter
 \let\originalprintabstract\printabstract
 \renewcommand{\printabstract}{{\normalfont\small\@date\par}\originalprintabstract}
@@ -33,12 +33,14 @@
 \affil{\orgname{Independent researcher}, \orgaddress{\city{Parma}, \country{Italy}}}
 
 \abstract{How small can a central circle be if a prescribed collection of disks must
-touch it externally and have pairwise disjoint interiors? Our exact certification method
-applies to any finite list of at least three distinct positive integer radii.
+touch it externally and have pairwise disjoint interiors? We treat this nonconvex
+global optimization problem by a certification method that
+applies to any finite list of at least three distinct positive integer radii
+and is checked in integer and rational arithmetic.
 For radii $1,\ldots,n$ and $1^2,\ldots,n^2$, it certifies brackets of
 width $10^{-11}$ for each $3\le n\le14$. At the lower endpoint, rigorously
-enclosed angles and integer dynamic programming on induced cycles exclude
-every cyclic order. A rational buffer preserves these exclusions above
+enclosed angles and a branch-and-bound over cyclic orders, pruned by integer
+dynamic programming on induced cycles, exclude every cyclic order. A rational buffer preserves these exclusions above
 the endpoint. At the upper endpoint, rational Cartesian coordinates give
 a feasible placement. A second implementation reproduces all twelve linear
 brackets. For arbitrary distinct positive radii, the strictly anti-Monge
@@ -49,8 +51,8 @@ persists. The first failures for $k=1,2,3$ occur at $n=8,13,17$,
 respectively. For $1,\ldots,n$ the canonical necklace is globally optimal
 through $n=7$.}
 
-\keywords{circle packing, discrete geometry, computational geometry, traveling salesman problem, Monge matrices, certified computation}
-\pacs[Mathematics Subject Classification (2020)]{52C26,52C15,05C85,90C27}
+\keywords{global optimization, circle packing, computer-assisted proof, branch and bound, exact rational arithmetic, Monge matrices}
+\pacs[Mathematics Subject Classification (2020)]{90C26,90C57,52C15,52C26,65G30,68V05}
 \maketitle
 
 \section{The packing problem and its global bounds}
@@ -58,19 +60,24 @@ Prescribe $n\ge3$ distinct positive integer radii and place one disk of
 each radius around a central circle. Every disk must touch that circle
 externally and all disk interiors must be disjoint. How small can the
 central radius be when the cyclic order and placement are both free?
+This is a nonconvex global optimization problem: the non-overlap conditions
+are reverse convex in the center coordinates~\cite{wang-gounaris}, and the
+cyclic order is a combinatorial choice among $(n-1)!/2$ classes.
 For radii $1,\ldots,n$, Dan posed the problem and proposed
-a pyramid order on \href{https://math.stackexchange.com/q/4619480}{Mathematics Stack Exchange}
-in January 2023. Write $\Rstar(n)$ for the infimum in this linear family
+a pyramid order on Mathematics Stack Exchange
+in January 2023~\cite{mse-question}. Packing disks of radii $1,\ldots,n$
+into a smallest containing circle is a known test problem in global
+optimization~\cite{addis,packomania}. Write $\Rstar(n)$ for the infimum in this linear family
 and $R_2^*(n)$ for the corresponding infimum with radii $1^2,\ldots,n^2$.
 For the linear family we certify
 \begin{equation}\label{eq:mainclaim}
  L_n<\Rstar(n)\le U_n,\qquad U_n-L_n=\frac1{10^{11}},
  \qquad n=3,\ldots,14.
 \end{equation}
-Table~\ref{tab:brackets} gives these endpoints. The same method applies to
+Section~\ref{sec:results} gives these endpoints. The same method applies to
 any finite list of distinct positive integer radii of size at least three.
 For square radii it gives twelve brackets of the same exact width
-(Table~\ref{tab:quadratic}). We use three properties of the geometry.
+(Section~\ref{sec:quadratic}). We use three properties of the geometry.
 \begin{itemize}
 \item For arbitrary distinct positive radii, the angular kernel is strictly
 anti-Monge. Supnick's tour minimizes the adjacent-angle sum at every fixed
@@ -78,7 +85,8 @@ radius. Comparing the closure roots transfers this ordering to the
 adjacent-chain problem.
 \item At its chain root the canonical necklace on $k,\ldots,n$ has forced
 adjacent gaps. A single seam deficit decides all-pairs feasibility there.
-Its first failures for $k=1,2,3$ occur at $8,13,17$, respectively.
+Its first failures for $k=1,2,3$ occur at $8,13,17$, respectively;
+Remark~\ref{rem:allk} records the pattern for every $k$.
 \item At each $L_n$, induced-cycle inequalities exclude every cyclic order.
 A rational buffer keeps each exclusion strict above $L_n$. At $U_n$,
 rational coordinates witness existence. An independent verifier performs
@@ -92,10 +100,25 @@ Interval methods certified the unit-square packings for 28--30 equal
 circles~\cite{markot05} and subsequently for 31--33~\cite{markot21}. Montanher and
 coauthors~\cite{markot19} treat unit squares in a circle. Verification
 methods for rigorous numerical bounds are surveyed by Rump~\cite{rump}
-and developed by Tucker~\cite{tucker}. Hales and
+and presented by Tucker~\cite{tucker}. Hales and
 coauthors~\cite{hales} give a formal proof for the three-dimensional
 Kepler packing problem. Here tangency to a common central circle turns the
 coordinates into angular inequalities indexed by a cyclic permutation.
+
+Circle packing problems are nonconvex and are widely studied in global
+optimization~\cite{castillo,hifi}. For unequal circles in a smallest
+containing circle, heuristic searches~\cite{addis,grosso} and tables of
+best-known packings~\cite{packomania} coexist with spatial branch-and-bound
+methods that prove optimality within a numerical tolerance, using tailored
+relaxations~\cite{wang-gounaris} and symmetry-breaking
+constraints~\cite{fischer-symmetry}. Interval-based global optimization
+gives computer-assisted proofs for equal circles~\cite{markot05,markot21}
+and for a covering problem~\cite{cafieri-messine}. Our lower bound is
+instead a combinatorial branch-and-bound over cyclic orders, pruned by a
+dynamic program over subsets and endpoints~\cite{held-karp,bellman}. Its
+certificate is replayed in integer and rational arithmetic, in the spirit
+of exact rational mixed-integer programming~\cite{cook-exact} and of
+independently verifiable certificates for integer programming~\cite{vipr}.
 
 Collins and Stephenson~\cite{collins-stephenson} compute circle packings
 with prescribed tangencies, Mathews and Zymaris~\cite{mathews-zymaris}
@@ -108,17 +131,15 @@ salesman problems by Burkard and coauthors~\cite{survey} supply the tour
 ordering used below. Dechter and coauthors~\cite{stn} provide the
 difference-constraint framework for testing a fixed order.
 
-The revised companion paper~\cite{paper-ii} proves
+The companion paper~\cite{paper-ii} proves
 $\Rstar(n)=C_*n^2+o(n^2)$ with $\CstarLower<C_*<\CstarUpper$.
 For square radii it proves that $R_2^*(n)/n^3$ converges to a constant
-$C_2$ with $\CtwoLower\le C_2<\CtwoUpper$. Figure~\ref{fig:ratios} places
-the bounds on $C_*$ and the upper bound on $C_2$ alongside the finite
-brackets.
+$C_2$ with $\CtwoLower\le C_2<\CtwoUpper$.
 
 \section{Geometric angular reformulation}\label{sec:geometry}
 Place the center of the central circle at the origin. An outer circle
 of radius $a>0$
-has center $(R+a)(\cos\phi_a,\sin\phi_a)$. For $R,a,b>0$ put
+has center $(R+a)(\cos\phi_a,\sin\phi_a)$ (Figure~\ref{fig:kernel}). For $R,a,b>0$ put
 \begin{equation}\label{eq:kernel}
  \theta_R(a,b)=2\arcsin\sqrt{\frac{ab}{(R+a)(R+b)}}\in(0,\pi).
 \end{equation}
@@ -197,7 +218,8 @@ $2+2j$ when it is at most $H$, followed by $N-2-2j$ when it is greater
 than $H$. Stop each list when neither entry qualifies. Concatenate
 $A$, the reverse of $B$, and $N$, and close the cycle. Every rank occurs
 once. Denote this rank cycle by $\sigma^*_N$. For example,
-$\sigma^*_4=(1,3,2,4)$ and $\sigma^*_7=(1,6,3,4,5,2,7)$.
+$\sigma^*_4=(1,3,2,4)$ and $\sigma^*_7=(1,6,3,4,5,2,7)$;
+Figure~\ref{fig:seven} shows the latter for radii $1,\ldots,7$.
 
 For a symmetric Monge cost matrix, Supnick's extreme-tour theorem
 identifies this rank cycle as a maximum-cost tour; see the maximum-tour
@@ -290,8 +312,8 @@ $\delta_R=\theta_R(n,k)+\theta_R(k,n-1)-\theta_R(n,n-1)$, and a fan
 decomposition writes each path slack as a sum of such defects.
 The two paths around the necklace total $2\pi$ at the root. For persistence
 the proof compares an increasing chain root with a decreasing algebraic
-threshold. Six rational bridges settle the three strict onsets. Figures
-\ref{fig:eight} and~\ref{fig:deficits} illustrate the obstruction.
+threshold. Six rational bridges settle the three strict onsets.
+Figure~\ref{fig:eight} illustrates the obstruction.
 
 \begin{corollary}\label{cor:small}
 For $3\le n\le7$, $\Rstar(n)=R_{1,n}$ and the complete canonical
@@ -301,6 +323,20 @@ placement at $R_{1,n}$ is infeasible.
 \begin{proof}
 Apply Theorems~\ref{thm:chain} and~\ref{thm:seam}.
 \end{proof}
+
+\begin{remark}[Onsets for every $k$]\label{rem:allk}
+The following law is not used in this paper and is not proved here:
+$s_1=8$, $s_k=4k+5$ for $2\le k\le5$ and $s_k=4k+6$ for every $k\ge6$,
+with no integer equality case. Its proof uses exact rational bridges for
+$k=4,5,6$ of the kind given in Appendix~\ref{app:seam}, followed by an
+induction on $k\ge6$. It is recorded in the notes
+\path{research/SUPNICK_SEAM_SEQUENCES.md} and
+\path{research/RADIUS4_SEAM_ONSET.md} to \path{research/RADIUS6_SEAM_ONSET.md}
+of the repository revision cited in Section~\ref{sec:repro}. An independent
+interval-arithmetic certificate in
+\path{research/fable_sprint_2026-11/seam} of the same revision confirms
+these values for all $k\le5000$.
+\end{remark}
 
 \begin{figure}[htbp]
 \centering
@@ -319,7 +355,7 @@ For radii $1,\ldots,n$, the original certificate excludes every order at
 and slightly above $L_n$ and supplies a placement at $U_n$. We describe
 its verification below. A second, independent implementation for
 prescribed integer radii reproduces all twelve linear brackets. It takes
-the published endpoint pairs and one witness order per size as inputs,
+the endpoint pairs of Table~\ref{tab:brackets} and one witness order per size as inputs,
 recomputes the full lower coverage and constructs fresh rational witnesses.
 Its standalone verifier checks each resulting certificate independently.
 Section~\ref{sec:repro} identifies both sets of inputs and commands.
@@ -372,7 +408,7 @@ between full classes and canonical skeletons with a chosen gap. With at
 least three distinct skeleton labels, reflection fixes no oriented cycle.
 
 Put $V=\{2,\ldots,n-1\}$ and anchor the skeleton at $n$. Compute the
-forward dynamic program
+forward dynamic program over subsets and endpoints~\cite{held-karp,bellman}
 \begin{align}
  D[\{j\},j]&=w_{nj},\nonumber\\
  D[M,j]&=\min_{i\in M\setminus\{j\}}
@@ -390,7 +426,9 @@ completion cost $D[M\cup\{j\},j]$. Prune precisely when
 Every true angular completion then violates the skeleton's necessary cycle
 inequality. Equality is retained. At the root use the root cycle cost.
 At a leaf the completion is the closing edge. All remaining choices are
-visited without a candidate cap. The dynamic program (DP) has
+visited without a candidate cap, so the traversal is a depth-first
+branch-and-bound over skeleton orders with an exact integer bound.
+The dynamic program (DP) has
 $O(n2^n)$ states and
 $O(n^2 2^n)$ arithmetic operations; traversal can still be factorial.
 
@@ -516,12 +554,13 @@ $n$ & Full classes covered & Explicit full classes & Retained skeletons\\\midrul
 At a specified placement call a disk \emph{strictly floating} if every
 outer pair containing it is strictly separated. It still touches the
 central circle. Table~\ref{tab:regimes} records the numerical reconstructions
-in the finite preprint. For $3\le n\le7$ the displayed canonical global
+reported in the preprint version of this paper (arXiv:2607.28654v2). For $3\le n\le7$ the displayed canonical global
 optimum instead has a tangent neighbor at every disk (Figure~\ref{fig:seven}).
 
 \begin{table}[htbp]\centering\small
-\caption{Finite geometric interpretation of the historical reconstructed
-solutions (public finite preprint, arXiv:2607.28654v2). ``Paid'' and ``free''
+\caption{Geometric interpretation of the numerically reconstructed
+placements reported in the preprint version of this paper
+(arXiv:2607.28654v2). ``Paid'' and ``free''
 describe comparison with a reduced-chain value. Except for the exhibited
 necklace in the first row, these are numerical descriptions.}
 \label{tab:regimes}
@@ -556,6 +595,8 @@ $L_n^{(2)}<R_2^*(n)\le U_n^{(2)}$ with $U_n^{(2)}-L_n^{(2)}=10^{-11}$
 for every $3\le n\le14$. Both families use the same general-radii
 certificate format. Its independent verifier proves the lower exclusion
 for each row and checks every pair of disks in its rational upper witness.
+Figure~\ref{fig:ratios} places the bounds on $C_*$ and the upper bound on
+$C_2$ from the companion paper~\cite{paper-ii} alongside the finite brackets.
 
 For the lower exclusion we may delete the $d$ smallest radii, leaving
 $k=n-d\ge3$ disks. A violating cycle on these retained disks excludes
@@ -593,7 +634,7 @@ $n$ & $L_n^{(2)}$ & $U_n^{(2)}$ & Witnesses\\\midrule
 \includegraphics[width=.80\linewidth]{Fig5.pdf}
 \caption{Normalized brackets for linear and square radii. Each interval is narrower
 than its marker. The band bounds $C_*$ and the dotted line is the upper
-bound on $C_2$ from revised Paper~II~\cite{paper-ii}.}\label{fig:ratios}
+bound on $C_2$ from the companion paper~\cite{paper-ii}.}\label{fig:ratios}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -603,7 +644,7 @@ bound on $C_2$ from revised Paper~II~\cite{paper-ii}.}\label{fig:ratios}
 \end{figure}
 
 \section{Data and code availability}\label{sec:repro}
-The \href{https://github.com/falker47/ringmin}{Ringmin repository} contains
+The Ringmin repository (\url{https://github.com/falker47/ringmin}) contains
 the original linear certificate and its independent verifier at commit
 \begin{center}\small\texttt{\snapshot}\end{center}
 From its root, run \texttt{python -I -S verify\_global\_brackets.py} with
@@ -617,13 +658,14 @@ inequalities. The canonical SHA-256 of the certificate field is
 6f6c15e1db037a3faadadc52893a9a90\\
 ae7b59d6d5b42e934c81c1a0abd21cc0
 \end{center}
-The manifest lists the original files. Zenodo~\cite{ringmin-archive}
-archives release \texttt{v1.1.0-dcg-}\allowbreak\texttt{presubmission}
+The manifest lists the certificate files. Zenodo~\cite{ringmin-archive}
+archives the release that contains this certificate
 under DOI \href{https://doi.org/10.5281/zenodo.22849826}{10.5281/\allowbreak zenodo.22849826}.
 
-The \href{https://github.com/falker47/ringmin/tree/d93fca92714fc9e59e69ed036fab734c9c5edb2d/paper_assets/general_radii}{general-radii implementation}
+The general-radii implementation, in \path{paper_assets/general_radii} of
+the same repository at tag \GeneralRadiiCommit,
 includes the generator, the standalone verifier and the 24 certificates.
-From the root of revision \GeneralRadiiCommit, run
+From the root of that revision, run
 \begin{center}\footnotesize
 \verb|python -I -S paper_assets/general_radii/verify_radii_certificate.py --all|
 \end{center}
@@ -633,22 +675,28 @@ where \texttt{NN} runs from \texttt{03} to \texttt{14}.
 
 \backmatter
 \section*{Statements and Declarations}
-\paragraph{Funding and competing interests.} The author received no
-specific funding for this work and declares no relevant financial or
-non-financial competing interests.
-\paragraph{Author contribution.} Maurizio Falconi is the sole author.
-\paragraph{Data and code availability.} Section~\ref{sec:repro} identifies
-the certificate inputs, the verifier and the archived software release.
-\paragraph{Use of artificial intelligence.} OpenAI ChatGPT/Codex assisted
-with mathematical exploration, software development, computational
-experiments, manuscript drafting and repository organization. The author
-takes responsibility for the research, text, proofs and code.
-% author: add Claude (Anthropic) to this statement
+\paragraph{Funding.} No funding was received for conducting this study.
+\paragraph{Competing interests.} The author has no relevant financial or
+non-financial interests to disclose.
+\paragraph{Author contributions.} Maurizio Falconi is the sole author.
+\paragraph{Data availability.} Section~\ref{sec:repro} identifies the
+certificate inputs and the archived release.
+\paragraph{Code availability.} Section~\ref{sec:repro} identifies the
+generators and the standalone verifiers.
+\paragraph{Ethics approval.} Not applicable.
+\paragraph{Use of artificial intelligence.} OpenAI ChatGPT and Codex and
+Anthropic Claude assisted with mathematical exploration, software
+development, computational experiments, adversarial checking, manuscript
+drafting and repository organization. These tools are not authors. The
+proofs are written out in full in this paper, and the computational claims
+are established by the standard-library verifiers of
+Section~\ref{sec:repro}, which use integer and rational arithmetic only and
+can be rerun by any reader. The author takes responsibility for the
+research, text, proofs and code.
 
 \bibliography{references}
 \clearpage
 \appendix
-% Transposed from accepted baseline 6c16af4; proof is included in full.
 \section{Self-contained seam theorem and proof}\label{app:seam}
 \subsection{Definitions and statement}
 
@@ -743,9 +791,11 @@ In particular $s_1=8,s_2=13,s_3=17$, with no integer equality
 case for these three values of $k$.
 \end{enumerate}
 
-The proof does not assert the absence of equality for every $k\ge4$,
-nor give an explicit formula for their onsets. It establishes the weak
+The proof given here does not assert the absence of equality for every
+$k\ge4$, nor give an explicit formula for their onsets; see
+Remark~\ref{rem:allk}. It establishes the weak
 criterion in part 1 even when equality is not excluded.
+Figure~\ref{fig:deficits} plots computed deficits.
 
 \subsection{Exact edges, both parities, and growth of the chain root}
 

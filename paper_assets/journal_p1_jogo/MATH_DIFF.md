@@ -1,14 +1,14 @@
 # Mathematical comparison with the integrated draft
 
-The mathematical text, table contents, figure captions and plotted data agree with the integrated Paper I at commit `040d301e600acc12430f76333ec3243268dd3d3e`, apart from the wording changes listed under [Editorial and typesetting changes](#editorial-and-typesetting-changes). The comparison covers all nine scientific sections and all three appendices, including ordinary prose between displays. [Reviewed source](https://github.com/falker47/ringmin/tree/040d301e600acc12430f76333ec3243268dd3d3e/paper_assets/journal_p1_v5) · [Executable comparison](../../tests/test_journal_p1_jogo.py)
+The mathematical text, table contents, figure captions and plotted data agree with the integrated Paper I at commit `040d301e600acc12430f76333ec3243268dd3d3e`, apart from the wording changes listed under [Editorial and typesetting changes](#editorial-and-typesetting-changes). The comparison covers all nine scientific sections and all three appendices, including ordinary prose between displays. The section [Final delivery, December 2026](#final-delivery-december-2026) lists the later changes; where it differs from a statement below about the abstract, the declarations, the date or the bibliography, it is the current one. [Reviewed source](https://github.com/falker47/ringmin/tree/040d301e600acc12430f76333ec3243268dd3d3e/paper_assets/journal_p1_v5) · [Executable comparison](../../tests/test_journal_p1_jogo.py)
 
 ## Normalized source comparison
 
-The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 55,282 characters. The UTF-8 SHA-256 digests are:
+The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 57,763 characters after the [final delivery](#final-delivery-december-2026). The UTF-8 SHA-256 digests are:
 
 ~~~text
 reviewed  2d6c96dd7319ea76b820c9968746c4a3a60284c343761631fd6eb2829569cd7a
-JOGO      44f819695a43b7586ad1e024d08a05d9fda7bdbec089b4c9387192f6d440992a
+JOGO      93b048b0b46f3fca693139201f7e9a58df9e90bf36c8483c8a631142a92f9e98
 ~~~
 
 | Material compared | Result |
@@ -65,3 +65,24 @@ Run the comparisons from the repository root.
 ~~~console
 python -m pytest tests/test_journal_p1_jogo.py
 ~~~
+
+## Final delivery, December 2026
+
+No theorem, lemma, corollary, proof step, table body, figure file or number changed. The regression applies the 21 replacements of `DELIVERY` after the 11 of `EDITORIAL`; each reviewed phrase occurs exactly once. [Executable comparison](../../tests/test_journal_p1_jogo.py) · [Task evidence](../../ops/TASK-20261201__final_delivery/EVIDENCE.md)
+
+| Group | Change | Basis |
+| --- | --- | --- |
+| New remark | Remark 5.3 states the seam onsets for every $k$: $s_1=8$, $s_k=4k+5$ for $2\le k\le5$, $s_k=4k+6$ for $k\ge6$. It says that the law is not used and not proved in the paper, and names the proof notes and the interval certificate in the repository. It follows Corollary 5.2, so no earlier statement is renumbered. §1 and Appendix A point to it. Theorem 5.1 keeps $k=1,2,3$. | [Independent review](../../ops/TASK-20261201__final_delivery/reviews/REVIEW_SEAM.md): finite certificate accepted for $k\le5000$; proof for all $k$ accepted. The reviewer required the proof for $k\ge4$ to ship with the paper before the law is stated as a theorem; it is therefore a remark. |
+| Positioning | §1 names the problem class (nonconvex global optimization, reverse convex non-overlap conditions, $(n-1)!/2$ cyclic classes) and the related test problem with the same radii. A related-work paragraph places the method among heuristic, spatial branch-and-bound, interval and exact-certificate approaches. §6.3 names the dynamic program and the traversal as a branch-and-bound. Thirteen references are added. | [Editor-facing pass](../../ops/TASK-20261201__final_delivery/reviews/EDITOR_P1.md). Every clause about a cited work was checked against the source; three were reworded because the sources did not support them as first drafted ([check](../../ops/TASK-20261201__final_delivery/reviews/P1_NEWREFS.md)). |
+| Citation order | Tables and figures are first cited in numerical order: two forward table citations in §1 became section references; Figures 1 and 2 are cited where they appear; the sentence on Figure 5 moved from §1 to §9; Figure 6 is cited in Appendix A. | Journal guideline. |
+| Wording | "revised companion paper", "revised Paper II", "published endpoint pairs", "finite preprint", "historical reconstructed solutions" are replaced by neutral wording; "developed by Tucker" became "presented by Tucker"; an internal provenance comment at the head of Appendix A is removed. | Editor-facing pass; bibliography check. |
+
+Outside the scientific body:
+
+- **Abstract.** One sentence names the problem class and one clause names the branch-and-bound; the results passage beginning with “For radii” is otherwise the reviewed one.
+- **Keywords and MSC.** `global optimization, circle packing, computer-assisted proof, branch and bound, exact rational arithmetic, Monge matrices`; 90C26, 90C57, 52C15, 52C26, 65G30, 68V05.
+- **Date.** December 1, 2026.
+- **Data and code availability.** The repository URL is printed; the general-radii files are located by path and by the release tag `paper-i-jogo-r1`, which replaces the placeholder of `\GeneralRadiiCommit`; the name of an earlier release tag is no longer printed (the DOI identifies the archive).
+- **Declarations.** The journal's headings are used. The statement on artificial intelligence names OpenAI ChatGPT and Codex and Anthropic Claude and says how the results are validated. The author approves this wording before submission.
+- **Bibliography.** Corrections from the [bibliography check](../../ops/TASK-20261201__final_delivery/reviews/P1_BIBCHECK.md): `alt`, `hales`, `klemz`, `supnick`, `szabo-bounds`, `tucker`. The companion is cited as arXiv:2609.13630v4 under its new title; that version must be public before this manuscript is submitted. 29 entries, all cited.
+- **Statement numbers.** Unchanged, except that Remark 5.3 is new.
