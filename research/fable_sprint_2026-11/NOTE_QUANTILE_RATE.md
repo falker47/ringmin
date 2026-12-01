@@ -477,3 +477,23 @@ of error" could then quote (1.7) instead of stating that the quantile-grid
 step has no rate. The referee report
 (`docs/referee/p2-sidma-referee-2026-11.md`, major issue 5 and decision 3)
 asks for exactly this separation and for the scope of any finite-size rate.
+
+## Independent review, 2026-12-01
+
+Theorem 1 and Corollaries 2–5 were accepted by a fresh agent that wrote its
+own exact tests ([report](../../ops/TASK-20261201__final_delivery/reviews/REVIEW_RATE.md)).
+The result is now Section 5 of the SIDMA draft of Paper II
+(`paper_assets/journal_p2_sidma/sections/rate.tex`), with the four changes
+the review required. That section is the current statement; this note is
+its source. Remarks on this note, whose text above is unchanged:
+
+- The statements also hold for `M=0`, trivially.
+- Section 5.1: the “ratio” column and the value `5.3333` at `n=3` are valid
+  upper bounds computed with a coarse rational lower bound for `log2 n`.
+  The true values are smaller, for example `1.9398` at `n=100` and `5.2577`
+  at `n=3`.
+- Section 7: the template with `Q=0` on `(0,1/2)`, `M/4` on `[1/2,1)` and
+  `Q(1)=M` is nondecreasing but not left-continuous, so it is not the
+  quantile function of a law. The theorem covers it as stated.
+- The computer-checked range is `34<=n<2^11`; for `n<=33` the bound
+  `b_n^Q<=(n-1)M` suffices. `independent_check/p2_rate/check.py` checks it.

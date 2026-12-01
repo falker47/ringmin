@@ -40,3 +40,11 @@ jobs:
 
       - name: Verify the arithmetic of the rate theorem of Paper II
         run: python -I -S -B independent_check/p2_rate/check.py
+
+      - name: Verify the 24 general-radii certificates of Paper I
+        run: python -I -S paper_assets/general_radii/verify_radii_certificate.py --all
+
+      - name: Verify the two line certificates of Paper II
+        run: |
+          python -I -S paper_assets/line_upper/verify_line_certificate.py paper_assets/line_upper/certificates/p1_n03200.json
+          python -I -S paper_assets/line_upper/verify_line_certificate.py paper_assets/line_upper/certificates/p2_n03200.json

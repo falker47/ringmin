@@ -1298,6 +1298,37 @@ circles, or finite certification.
 symbolic rank/identity checks and finite diagnostics are recorded in
 `ops/TASK-20260904__one_gap_terminal_subset_variation/`.
 
+### Radius-profile limit, certified endpoints and explicit rate (Paper II journal draft)
+
+**Recorded:** 2026-12-01. **Source of every statement below:**
+`paper_assets/journal_p2_sidma/` (`main.tex`, `sections/`, `supplement.tex`)
+at tag `paper-ii-sidma-r1`. Statement numbers are those of that PDF. This
+entry indexes the results; the manuscript holds the proofs.
+
+| Claim | Class | Evidence |
+|---|---|---|
+| Theorem 3.2: for bounded marks whose empirical laws converge weakly to `mu`, `b(a_n)/n -> E(mu)` and `R_n/(N_n n) -> E(mu)/pi` | exact theorem | written proof, Sections 2–3 |
+| Theorem 4.1: with `k` quantile types and words of length `r`, a finite LP encloses `E(mu)/pi` within `M(1/k+1/r)/pi` | exact theorem | written proof, Section 4; worked LP example replayed by `independent_check/p2_lp_example` |
+| Theorem 5.1: for nondecreasing `Q:(0,1]->[0,M]` and `n>=2`, `-M <= b_n^Q - nE <= (5/2) M sqrt(n log2 n)` | exact theorem for `n>=2^11` and `n<=33`; computer-certified finite result for `34<=n<2^11` | written proof, Section 5; `independent_check/p2_rate/check.py`; independent review accepted on 2026-12-01 (`ops/TASK-20261201__final_delivery/reviews/REVIEW_RATE.md`) |
+| Corollary 5.2: `R_p^*(n) = C_p n^(p+1) + O(n^(p+1/2) sqrt(log n))` for fixed `p>0`, with `-(1+1/pi) n^p <= R_p^*(n) - C_p n^(p+1) <= ((5/2) sqrt(n log2 n)+1) n^p/pi`, `n>=3` | proved corollary; inherits the computer-checked range | same |
+| Proposition 6.1: `C_* < 0.140958576058` and `C_2 < 0.088581212993` | computer-certified finite results turned into bounds on the limits by the infimum formula of Lemma 3.1 | `paper_assets/line_upper/` (all 5,118,400 pairs of each certificate in integers); re-verified from scratch on 2026-12-01 (`reviews/RECHECK_P2.md`) |
+| Proposition 7.1: `C_* >= C_term + eta_width`, enclosed in `(0.14056946887766098063257, 0.14056946887766098063392)` | exact theorem with exact directed arithmetic | supplement, Theorem SM1.1; independent proof check of November 2026 (`docs/referee/proofcheck-2026-11.md`) |
+| Supplement, Theorem SM13.1: `C_2 >= (434+4 sqrt 2)/(1587 pi)` | exact theorem | written proof; re-derived on 2026-12-01 (`reviews/RECHECK_P2.md`) |
+
+Consequences: `0.1405694688 < C_* < 0.140958576058` and
+`(434+4 sqrt 2)/(1587 pi) <= C_2 < 0.088581212993`. The upper endpoint for
+`C_*` supersedes `U_4` of the reflected-block entries above as the best
+proved upper bound; those entries stay true.
+
+Not implied: sharpness of either endpoint; sharpness of the exponent or of
+the logarithm in Theorem 5.1; boundedness of `b_n^Q - nE` from above, which
+is open; any rate for arbitrary arrays, which is impossible in general; any
+statement about optimizing orders or contact structure at finite `n`.
+
+The proof of Theorem 5.1 has been checked by one independent agent review
+and by exact finite tests of each step. It has not been read by a human
+referee.
+
 ## Heuristic, conjectural, and disproved global claims
 
 ### Larger-`n` arrangements

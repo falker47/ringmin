@@ -123,3 +123,19 @@ check for `k <= 5000`. Table `tab:onsets` would gain the rows
 Appendix A, "The proof does not assert the absence of equality for every
 `k >= 4`, nor give an explicit formula for their onsets", would then be
 superseded.
+
+## Independent review, 2026-12-01
+
+The finite claim for `1<=k<=5000` was accepted: the reviewer recomputed
+the onsets with its own Arb code for every `k<=5000` and with a
+pure-integer verifier for `k<=400`, and re-certified all 18,910 records
+([report](../../ops/TASK-20261201__final_delivery/reviews/REVIEW_SEAM.md)).
+Two points on this note:
+
+- Its header names the JOGO draft at `91ce1cb`. The draft it is cited from
+  is the one at tag `paper-i-jogo-r1`; the definitions used here (`s_k`,
+  the seam deficit, part 2 of the seam theorem) are the same in both.
+- Its Corollary C relies on `EVENTUAL_SUPNICK_SEAM_ONSET.md`, which was not
+  reviewed beyond one identity. The law for every `k` rests on
+  `SUPNICK_SEAM_SEQUENCES.md` and the bridge notes for `k=4,5,6`, which the
+  same review accepted.

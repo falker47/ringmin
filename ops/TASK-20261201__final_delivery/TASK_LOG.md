@@ -83,3 +83,21 @@ Append-only. Times are UTC.
 - 2026-12-01T12:43:23Z. `submission/build_packages.py` written and tried on the Paper II
   line: the arXiv tarball compiles alone in an empty directory and gives
   the same extracted text as the linked build.
+- 2026-12-01T12:55:31Z. Gate 4 closed. `fable/final-p2` @ `11f8703` and
+  `fable/final-p1` @ `1fe5651` pushed. The source check of the references
+  proposed for Paper II dropped two entries and reworded two clauses
+  (`reviews/P2_NEWREFS.md`).
+- 2026-12-01T12:55:31Z. Integration branch: merge commits for `fable/final-p2`,
+  `fable/final-p1`, `codex/arxiv-editorial-replacements` (one conflict,
+  `CURRENT_STATUS.md`, integration side kept), PR #16 head and PR #17 head
+  (two add/add conflicts in `independent_check/p2_lp_example`, Paper II
+  line kept; no difference from the line remains).
+  `source_bundle.zip` is now the build that arXiv v3 names (SHA-256
+  `81923e4e...`).
+- 2026-12-01T12:55:31Z. Every suite and verifier on the integrated tree: exit 0.
+  `python -m pytest`: 153 passed, 1 skipped, 4 subtests passed.
+- 2026-12-01T12:55:31Z. Ledgers updated (asymptotics, certification, fixed-order theory,
+  publication history); review notes appended to three research notes;
+  two certificate checks added to CI; `CURRENT_STATUS.md` rewritten;
+  texts of the four packages, `AUTHOR_ACTIONS_IT.md` and `VOICE_NOTES.md`
+  written.

@@ -1,0 +1,38 @@
+# AI-use statement: DRAFT — AUTHOR TO APPROVE
+
+Nothing here is a declaration until you approve it. The first block is the
+text printed in the Acknowledgment of `main.pdf`. If you change it, the
+manuscript has to be rebuilt and the tag moved to a new revision.
+
+## Printed in the manuscript
+
+> AI tools (OpenAI ChatGPT and Codex; Anthropic Claude) were used for proof
+> exploration, software, drafting and adversarial checks. Responsibility
+> for the mathematical statements and presentation rests with the author.
+
+## Tools actually used, as the repository records them
+
+| Tool | Use recorded in the repository |
+|---|---|
+| OpenAI ChatGPT and Codex | proof exploration, software, drafting, repository organization, adversarial review of the SIDMA draft (November 2026) |
+| Anthropic Claude, including Claude Fable | independent proof check of lemmas L1–L8 of the supplement (November 2026); the research sprint that produced the rate theorem; its independent review; the bibliography check, the editor-facing pass and the assembly of this package (December 2026) |
+
+The rate theorem of Section 5 was first drafted by Claude. An independent
+Claude agent then reviewed the proof and recomputed the finite range with
+its own code. No human other than you has checked that proof. Whether the
+printed statement should say more about this is your decision, and SIAM's
+policy is the text to compare it with.
+
+## What to check before approving
+
+- SIAM's policy page: <https://epubs.siam.org/artificial-intelligence>
+  (“Version 2.0 — Effective May 2026”). It could not be read here.
+- SIAM News, 1 May 2026, “A Contract of Trust: Artificial Intelligence
+  Usage for SIAM Journal Submissions”:
+  <https://www.siam.org/publications/siam-news/articles/a-contract-of-trust-artificial-intelligence-usage-for-siam-journal-submissions/>.
+  It says that authors must be human, that AI use must be disclosed under
+  the policy, and that fabricated references lead to a submission ban.
+  Every reference of this manuscript was checked against its source on
+  1 December 2026 ([reports](../../ops/TASK-20261201__final_delivery/reviews)).
+- Whether “adversarial checks” is the term you want; the editor-facing
+  report calls it a house term.
