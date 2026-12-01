@@ -24,3 +24,17 @@ Append-only. Times are UTC.
   radii); from-scratch recheck of the Paper II upper bounds, the
   square-radius lower bound (SM13) and the worked LP example.
 - 2026-12-01T11:20Z. Wrote PLAN.md, this log and HANDOFF.md.
+- 2026-12-01T11:22Z. Gate 3a: every suite and verifier exits 0 on both
+  heads. `verify.py --start 3 --stop 14` needs `scripts/frontier_logs.py
+  restore` first, as README.md says; without it the frontier layer reports
+  missing progress logs. Details in [EVIDENCE.md](EVIDENCE.md).
+- 2026-12-01T11:30Z. Trial merge of both lines into `main` in a throwaway
+  checkout: no conflict, `152 passed, 1 skipped`. Not pushed.
+- 2026-12-01T11:35Z. PRs #16 and #17 are not ancestors of the Paper II
+  head. Their files were copied into the line by `e99cbd6`; two files of
+  #16 are absent there (`docs/referee/p2-squared-lower-bound-check.md`,
+  `.github/workflows/p2-squared-lower-bound.yml`). Both heads will be
+  merged into the integration branch so that their SHAs stay reachable.
+- 2026-12-01T11:40Z. Started two editor-facing agents (JOGO, SIDMA), report
+  only. Manuscript edits are applied by the main session after the reviews
+  of gate 2 return, so that reviewers read unmodified checkouts.
