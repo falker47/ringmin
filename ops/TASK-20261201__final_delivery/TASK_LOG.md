@@ -108,6 +108,17 @@ Append-only. Times are UTC.
 - 2026-12-01T12:59:04Z. Package builder: text members of every archive now get LF line
   endings on every platform (this checkout has `core.autocrlf=true`).
   Two builds from two checkouts of `d2f4c09` gave 20 identical files.
+- 2026-12-01T13:03:07Z. Hosted checks on `5597837` (PR #30): all pass. PR #30 merged with
+  a merge commit: `main` = `4f4ed03`. Every commit cited by the
+  manuscripts, by the public arXiv versions and by the dossier is an
+  ancestor of `main` (`git merge-base --is-ancestor`, 17 commits).
+- 2026-12-01T13:03:07Z. Annotated tags `paper-ii-sidma-r1` and `paper-i-jogo-r1` created
+  on `4f4ed03` and pushed. Nine repository links of the manuscripts
+  return HTTP 200; the frozen archive served under the tag has SHA-256
+  `81923e4e...`, the one arXiv v3 names.
+- 2026-12-01T13:03:07Z. Packages built in a clean checkout of the tag with
+  `python submission/build_packages.py` and copied to `submission/` on
+  `delivery/packages`; `submission/SHA256SUMS` lists 20 files.
 - 2026-12-01T13:31:16Z. Gate 7: final check delivered (`reviews/FINAL_CHECK.md`). All 20
   package files rebuilt byte-identical from a fresh clone of the tag. Ten
   defects, one of them a wrong revision pointer in Remark 5.3 of Paper I.
@@ -122,3 +133,11 @@ Append-only. Times are UTC.
   package texts; MR journal abbreviations in the SIDMA bibliography;
   `SMindex.html` disclosure; package texts corrected; builder leaves unused
   bibliography files out of the arXiv tarballs. PDFs rebuilt.
+- 2026-12-01T13:36:32Z. PR #32 (revision 2): hosted checks pass; merged with a merge
+  commit, `main` = `f369c5a`. Annotated tags `paper-ii-sidma-r2` and
+  `paper-i-jogo-r2` created on `f369c5a` and pushed. Six of seven tagged
+  links fetched return HTTP 200; one `blob` page answered 503 twice
+  (GitHub side), its `tree` neighbours answer 200 and the file exists at
+  the tag (`git cat-file -e`).
+- 2026-12-01T13:36:32Z. Packages rebuilt in a clean checkout of `paper-i-jogo-r2` and
+  copied to `submission/`; `SHA256SUMS` regenerated, 20 of 20 OK.
