@@ -133,7 +133,7 @@ pure-integer verifier for `k<=400`, and re-certified all 18,910 records
 Two points on this note:
 
 - Its header names the JOGO draft at `91ce1cb`. The draft it is cited from
-  is the one at tag `paper-i-jogo-r1`; the definitions used here (`s_k`,
+  is the one at tag `paper-i-jogo-r2`; the definitions used here (`s_k`,
   the seam deficit, part 2 of the seam theorem) are the same in both.
 - Its Corollary C relies on `EVENTUAL_SUPNICK_SEAM_ONSET.md`, which was not
   reviewed beyond one identity. The law for every `k` rests on

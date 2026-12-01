@@ -45,7 +45,7 @@ Everything in 1–3 is fixable without new mathematics (33 proposed edits, Part 
 | Supplementary | Allowed, including `.zip`; cite as "Online Resource n", name files `ESM_n`; each file must carry title, journal, author, affiliation and e-mail. | same |
 | Reviewers | "Authors are welcome to suggest suitable reviewers and/or request the exclusion of certain individuals." Each suggestion needs "an institutional email address … or … a link to a personal homepage, a link to the publication record or a researcher or author ID in the submission letter". Mix of countries and institutions. | same |
 | Cover letter | Not listed as mandatory. The corresponding author must provide "transparency on re-use of material and mention any unpublished material … included in the manuscript in a cover letter to the Editor". | same (Role of the Corresponding Author) |
-| [line removed: author-private context] | | |
+| [line removed on 2026-12-01: author-private context, not part of the check] | | |
 | Unaffiliated author | "For authors that are (temporarily) unaffiliated we will only capture their city and country of residence, not their e-mail address unless specifically requested." ORCID "if available". | same (Title Page) |
 | APC | Open access optional: £2190 / $3090 / €2490. Subscription route has no charge. | https://link.springer.com/journal/10898/how-to-publish-with-us |
 
@@ -611,7 +611,7 @@ Optional, verified, not cited by any edit above (add only if a sentence needs th
 - Compare `sn-jnl.cls` and `sn-mathphys-num.bst` with the December 2024 package.
 - Upload: `main.tex` (with `numbers.tex` inlined, as `build.py` does), `sn-jnl.cls`, `sn-mathphys-num.bst`, `references.bib` (or the `.bbl`), `Fig1.pdf`–`Fig6.pdf`, compiled PDF. No subfolders.
 - Have ready: arXiv identifiers and the licence under which each preprint was posted (the policy asks for "DOI and licensing terms").
-- [line removed: author-private context]
+[line removed on 2026-12-01: author-private context, not part of the check]
 
 ### D.2 Cover letter (draft, from the manuscript only)
 

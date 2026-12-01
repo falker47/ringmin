@@ -25,8 +25,10 @@ policy is the text to compare it with.
 
 ## What to check before approving
 
-- SIAM's policy page: <https://epubs.siam.org/artificial-intelligence>
-  (“Version 2.0 — Effective May 2026”). It could not be read here.
+- SIAM's policy page: <https://epubs.siam.org/artificial-intelligence>.
+  It could not be read here: the site answered with a bot check. A search
+  summary describes it as version 2.0, effective May 2026; that is not a
+  reading of the page.
 - SIAM News, 1 May 2026, “A Contract of Trust: Artificial Intelligence
   Usage for SIAM Journal Submissions”:
   <https://www.siam.org/publications/siam-news/articles/a-contract-of-trust-artificial-intelligence-usage-for-siam-journal-submissions/>.

@@ -12,7 +12,9 @@ is already listed there, continue that draft. Help page:
 and nothing else. Remove the files of the previous version if the form
 lists them. The tarball holds `00README.json`, which tells arXiv to compile
 `main.tex` alone with pdfLaTeX on TeX Live 2025, and the supplement as
-ancillary files under `anc/`.
+ancillary files under `anc/`. arXiv does not ask for a hand-written
+`00README.json`; this one follows the form of the public versions of this
+record.
 
 **After arXiv compiles.** Compare its PDF with [`main.pdf`](main.pdf):
 14 pages, no line numbers, the title below, the supplement listed under

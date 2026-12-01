@@ -11,9 +11,12 @@ package rebuilt.
 <https://info.arxiv.org/help/replace.html>.
 
 **File to upload.** [`arxiv_p1_v5_source.tar.gz`](arxiv_p1_v5_source.tar.gz),
-and nothing else. It holds `00README.json` (pdfLaTeX, TeX Live 2025,
+and nothing else. Remove the files of the previous version if the form
+lists them. It holds `00README.json` (pdfLaTeX, TeX Live 2025,
 `main.tex` as the only top-level file), the Springer class, the compiled
-bibliography `main.bbl` and the six figures.
+bibliography `main.bbl` and the six figures. arXiv does not ask for a
+hand-written `00README.json`; this one repeats the settings of the public
+versions of this record.
 
 **After arXiv compiles.** Compare its PDF with [`main.pdf`](main.pdf):
 29 pages, the title below, date “December 1, 2026” on the first page.
