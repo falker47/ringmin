@@ -62,9 +62,8 @@ The four upload packages and the author's remaining actions are in
 [`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cites Paper II
 as arXiv:2609.13630v4, so the Paper II replacement goes first.
 
-The tags `paper-i-jogo-r1` and `paper-ii-sidma-r1` mark an earlier state of
-the same day and are superseded by the `-r2` tags; the packages are built
-from `-r2`.
+The packages are built from the `-r2` tags. Tags named `-r1` existed for a
+few hours on the same day and were deleted.
 
 The public versions are not rewritten by this. Each `MATH_DIFF.md` lists
 what the prepared manuscript changes; the

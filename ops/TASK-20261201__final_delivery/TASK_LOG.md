@@ -146,3 +146,8 @@ Append-only. Times are UTC.
   pass on `9ec5aa2`; merged with a merge commit, `main` = `4461214`.
 - 2026-12-01T13:39:39Z. Task closed in state READY_FOR_REVIEW. The remaining actions are
   the author's: `submission/AUTHOR_ACTIONS_IT.md`.
+- 2026-12-01T14:50:32Z. History rewrite authorized by the author. Details and checks in
+  EVIDENCE.md. `main` and the `-r2` tags now point to rewritten commits
+  with the same trees; the `-r1` tags and three working branches are
+  deleted. Earlier entries of this log quote hashes from before the
+  rewrite.

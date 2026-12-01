@@ -274,3 +274,31 @@ package of December 2024; the mathematics.
 The final-check agent examined the `-r1` packages. The `-r2` packages
 differ from them by the changes listed under gate 7; they were rebuilt and
 compared by this session, not re-examined by a fresh agent.
+
+## History rewrite, authorized by the author on 2026-12-01
+
+The author authorized a force-push of `main`, the deletion of tags and the
+deletion of the three working branches, to remove the author-only lines
+from the public history.
+
+| Step | Evidence |
+|---|---|
+| Backup | full mirror clone made before any change, outside the repository |
+| First attempt | `git filter-repo --replace-text` on a fresh clone changed the hashes of old commits as well, including commits cited by the manuscripts. It was discarded before any push |
+| Rewrite | a script rebuilt only the 19 first-parent commits that descend from the commit that opened this dossier; 14 trees changed; every other commit keeps its hash |
+| Final trees | the tree of `main` and the tree of the `-r2` tags are identical before and after (`git rev-parse <rev>^{tree}`) |
+| Cited commits | `6c16af4`, `d93fca9`, `6157a64`, `e99cbd6`, `b70e280`, `7dcad4f`, `4b3721d`, `0d08e13`, `3beb8d7`, `201164c`, `b9b4b49`, `ea59847`, `11f8703`, `1fe5651`, `040d301`, `91ce1cb`, `51dfc1b` are ancestors of the new `main` |
+| Search | the removed lines occur in 0 files of the new history and in 42 of the old one (same `git grep` on both) |
+| Published | `main` force-pushed with a lease; the four release tags deleted; `paper-ii-sidma-r2` and `paper-i-jogo-r2` recreated on the rewritten commit with their messages; branches `integration/final-delivery`, `delivery/r2`, `delivery/packages` deleted |
+| Links | four tagged links of the manuscripts fetched afterwards: HTTP 200 |
+
+Commit hashes of this task's own integration commits quoted earlier in
+this file and in the log are those from before the rewrite. On `main` now:
+PR #30 is `6c95f29`, PR #32 is `368d173` (both `-r2` tags), PR #31 is
+`131413f`. The `-r1` tags no longer exist. The packages are unchanged:
+their files do not depend on a commit hash.
+
+Not done, and not possible from here: GitHub still serves the old commits
+by their hash and on the pages of PRs #30, #31 and #32, because it keeps
+the references of pull requests. Removing them needs a request to GitHub
+Support from the author's account.

@@ -9,11 +9,11 @@ says when this was last true.
 | Item | State |
 |---|---|
 | `main` | contains PR #30 (integration), PR #32 (revision 2) and PR #31 (packages), each merged with a merge commit |
-| Tags `paper-ii-sidma-r2`, `paper-i-jogo-r2` | on `f369c5a`; the manuscripts and the packages name them |
-| Tags `paper-ii-sidma-r1`, `paper-i-jogo-r1` | on `4f4ed03`; superseded, kept |
+| Tags `paper-ii-sidma-r2`, `paper-i-jogo-r2` | on `368d173`; the manuscripts and the packages name them |
+| Tags `paper-ii-sidma-r1`, `paper-i-jogo-r1` | deleted in the history rewrite that the author authorized |
 | Packages | `submission/`, built from the `-r2` tags; `submission/SHA256SUMS` |
 | Superseded PRs | #6, #8, #10, #11, #13–#18, #21, #22 closed with a pointer to #30; #4, #7, #9, #12, #25 marked merged by GitHub |
-| Branches | none deleted |
+| Branches | `integration/final-delivery`, `delivery/r2`, `delivery/packages` deleted in the same rewrite; no other branch deleted |
 
 All gates of [PLAN.md](PLAN.md) have evidence in [EVIDENCE.md](EVIDENCE.md).
 
@@ -24,13 +24,12 @@ approve the two AI-use statements; replace Paper II on arXiv; submit Paper
 II to SIDMA; when arXiv:2609.13630v4 is public, replace Paper I on arXiv
 and submit it to JOGO.
 
-One thing the author has to know. This task wrote lines about the earlier
-editorial history of the manuscripts into this public repository (the
-plan, two cover-letter drafts, two stored reports). They are removed from
-the current tree and are absent under the `-r2` tags. They remain in the
-history of `main` and under the `-r1` tags. Removing them needs a history
-rewrite and the deletion of the `-r1` tags, which only the author can
-decide.
+One thing the author has to know. Notes meant only for the author were
+written into this public repository by this task and later removed, first
+from the tree and then from the history of `main` (see EVIDENCE.md).
+GitHub still serves the old commits by hash and on the pages of PRs #30,
+#31 and #32. Removing those needs a request to GitHub Support from the
+author's account.
 
 ## If something has to change
 
@@ -58,7 +57,7 @@ atomic task" named there, or the change the author asks for, following "If
 something has to change". Fetch with explicit refspecs:
 git fetch origin '+refs/heads/*:refs/remotes/origin/*' --tags. Merge
 commits only, no squash, no force-push, no tag deletion, no history
-rewrite, no upload to arXiv or a journal, no contact with anyone, no
+rewrite unless the author authorizes it again, no upload to arXiv or a journal, no contact with anyone, no
 signing of declarations. Do not write anything about earlier journal
 decisions on these manuscripts into the repository.
 ```
