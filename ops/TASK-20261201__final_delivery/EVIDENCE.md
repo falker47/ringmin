@@ -258,3 +258,19 @@ Editor-in-Chief as read there by the earlier agent; arXiv's own
 compilation; Editorial Manager's build with TeX Live 2018 and every field
 behind both logins; whether the local Springer class files equal the
 package of December 2024; the mathematics.
+
+## Revision 2: tags, packages and closing state
+
+| Step | Evidence |
+|---|---|
+| PR #32, branch `delivery/r2` | hosted checks pass (`test` twice, `referee-check`, `quadratic-lower-bound`, GitGuardian); merged with a merge commit, `main` = `f369c5a` |
+| Tags | annotated `paper-ii-sidma-r2` and `paper-i-jogo-r2`, both on `f369c5a`, pushed |
+| Links | six of seven tagged links fetched return HTTP 200; one `blob` page answered 503 twice, and the file exists at the tag (`git cat-file -e`) |
+| Packages | rebuilt in a clean checkout of the tag; `submission/SHA256SUMS`, 20 of 20 OK |
+| Fresh clone | `git clone --depth 1 --branch paper-ii-sidma-r2` from GitHub, then `python submission/build_packages.py`: exit 0, and all 20 files match `submission/SHA256SUMS` |
+| Printed tag names | `pdftotext` on the four manuscript PDFs of the packages finds only `-r2` names and no placeholder |
+| PR #31 | hosted checks pass on `9ec5aa2`; merged with a merge commit, `main` = `4461214` |
+
+The final-check agent examined the `-r1` packages. The `-r2` packages
+differ from them by the changes listed under gate 7; they were rebuilt and
+compared by this session, not re-examined by a fresh agent.

@@ -5,7 +5,7 @@ repository=falker47/ringmin
 task=TASK-20261201__final_delivery
 mode=STRICT
 state=READY_FOR_REVIEW
-integration_branch=integration/final-delivery
+integration=PR #30, PR #32, PR #31 merged into main
 release_tags=paper-ii-sidma-r2, paper-i-jogo-r2
 observed_on=2026-12-01
 ```

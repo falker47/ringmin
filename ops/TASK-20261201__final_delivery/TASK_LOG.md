@@ -141,3 +141,8 @@ Append-only. Times are UTC.
   the tag (`git cat-file -e`).
 - 2026-12-01T13:36:32Z. Packages rebuilt in a clean checkout of `paper-i-jogo-r2` and
   copied to `submission/`; `SHA256SUMS` regenerated, 20 of 20 OK.
+- 2026-12-01T13:39:39Z. A fresh clone of `paper-ii-sidma-r2` rebuilt all 20 package files
+  with the checksums of `submission/SHA256SUMS`. PR #31: hosted checks
+  pass on `9ec5aa2`; merged with a merge commit, `main` = `4461214`.
+- 2026-12-01T13:39:39Z. Task closed in state READY_FOR_REVIEW. The remaining actions are
+  the author's: `submission/AUTHOR_ACTIONS_IT.md`.
