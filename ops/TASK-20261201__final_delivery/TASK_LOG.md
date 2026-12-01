@@ -38,3 +38,13 @@ Append-only. Times are UTC.
 - 2026-12-01T11:40Z. Started two editor-facing agents (JOGO, SIDMA), report
   only. Manuscript edits are applied by the main session after the reviews
   of gate 2 return, so that reviewers read unmodified checkouts.
+- 2026-12-01T11:50Z. On the trial merge the combined proof check reports
+  `74 items, 0 failures` and
+  `paper_assets/general_radii/verify_radii_certificate.py --all` passes the
+  24 certificates.
+- 2026-12-01T12:00Z (approx.). All eight agents stopped on the account's
+  usage limit before delivering a report. Their scratch files survived.
+- 2026-12-01T12:12Z. Limit reset. Resumed six agents from their saved
+  state: the two reviews of gate 2, the two from-scratch rechecks, the two
+  bibliography checks. The two editor-facing agents are resumed after the
+  mathematical gates return, to keep the usage below the limit.

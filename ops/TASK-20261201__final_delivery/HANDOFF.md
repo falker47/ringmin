@@ -1,6 +1,6 @@
 # Final delivery: handoff
 
-Updated 2026-12-01T11:20Z. A new session continues from this file alone.
+Updated 2026-12-01T12:12Z. A new session continues from this file alone.
 
 ## Exact state
 
@@ -14,8 +14,11 @@ Updated 2026-12-01T11:20Z. A new session continues from this file alone.
 | Tags | none created |
 | Manuscripts | untouched |
 
-Gates (see [PLAN.md](PLAN.md)): 1 done. 2a, 2b, 3a, 3b, 3c running, no
-result recorded yet. 2c, 4, 5, 6, 7 not started.
+Gates (see [PLAN.md](PLAN.md)): 1 and 3a done, evidence in
+[EVIDENCE.md](EVIDENCE.md). 2a, 2b, 3b, 3c running (agents resumed after a
+usage-limit stop), no verdict recorded yet. 4 started (report-only agents,
+paused). 2c, 5, 6, 7 not started. A trial merge of both lines into `main`
+had no conflict and passed every suite; it was not pushed.
 
 Reports of the agents are written outside the repository, in the session's
 scratch folder, and are copied into `reviews/` of this dossier when each
