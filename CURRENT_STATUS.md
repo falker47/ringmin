@@ -2,57 +2,67 @@
 
 ```text
 repository=falker47/ringmin
-tasks=TASK-20261124__fable_proofcheck, TASK-20261124__test_std_handle_inheritance
-mode=STRICT (proof check), STANDARD (test change)
+task=TASK-20261201__final_delivery
+mode=STRICT
 state=READY_FOR_REVIEW
-paper_i_branch=review/p1-square-radii (PRs #23 and #26 merged)
-paper_ii_branch=review/p2-square-radius-project (PRs #24 and #27 merged)
-observed_on=2026-11-29
+integration_branch=integration/final-delivery
+release_tags=paper-ii-sidma-r1, paper-i-jogo-r1
+observed_on=2026-12-01
 ```
 
 ## Current task and scope
 
-Two completed tasks were merged into both review branches at the author's
-request on 2026-11-27.
+Final delivery of both papers: two journal-ready manuscripts with their
+submission packages and two arXiv replacement packages. The
+[dossier](ops/TASK-20261201__final_delivery/PLAN.md) holds the plan, the
+[log](ops/TASK-20261201__final_delivery/TASK_LOG.md), the
+[evidence](ops/TASK-20261201__final_delivery/EVIDENCE.md) of every gate and
+the [reports](ops/TASK-20261201__final_delivery/reviews) of the independent
+agents.
 
-- **Proof check.** An independent check of Paper I (angular reformulation
-  through the seam criterion, with Appendices A–C) and of lemmas L1–L8 in
-  supplement S1 of Paper II. The [report](docs/referee/proofcheck-2026-11.md)
-  lists every statement with its verdict and evidence. The
-  [checks](independent_check/fable_proofcheck/README.md) run with
-  `python -I -B independent_check/fable_proofcheck`. The
-  [dossier](ops/TASK-20261124__fable_proofcheck/TASK_STATUS.md) and its
-  [evidence](ops/TASK-20261124__fable_proofcheck/EVIDENCE.md) record the
-  commands and their limits.
-- **Test isolation.** Three test call sites no longer let a child process
-  inherit standard streams of the pytest process: one in
-  `tests/test_general_radii.py` on the Paper I line, and one each in
-  `tests/test_line_upper.py` and `tests/test_journal_p2_v4.py` on the Paper
-  II line. The [dossier](ops/TASK-20261124__test_std_handle_inheritance/TASK_STATUS.md)
-  and its [evidence](ops/TASK-20261124__test_std_handle_inheritance/EVIDENCE.md)
-  record the cause and the controls.
+- **Paper I**, for the Journal of Global Optimization:
+  [`paper_assets/journal_p1_jogo/`](paper_assets/journal_p1_jogo/MATH_DIFF.md).
+- **Paper II**, for the SIAM Journal on Discrete Mathematics:
+  [`paper_assets/journal_p2_sidma/`](paper_assets/journal_p2_sidma/MATH_DIFF.md).
+  Its Section 5 is new: an explicit convergence rate for quantile
+  templates.
+- **Packages and the author's remaining actions:**
+  [`submission/`](submission/AUTHOR_ACTIONS_IT.md).
+
+Both paper lines, the public arXiv sources and the research sprint of
+November 2026 are merged into the integration branch with merge commits.
 
 ## Verification gates and blockers
 
-The proof check found no error and no gap. With the author's approval on
-2026-11-24 the four imprecisions were reworded in separate commits, each with
-its regression test, `MATH_DIFF.md` and rebuilt PDF; the five style remarks
-were not applied. The test change touched no manuscript, certificate, result
-artifact, generator, verifier or production code. Hosted CI passed on the
-four PR heads `dd2c06e`, `2ec4e9e`, `5a1d8b4` and `3ec3e64` before merging.
-On 2026-11-27 the proof check stopped depending on the Arb precision that
-other code in the same process leaves set; every check still runs at 256
-bits ([log](ops/TASK-20261124__fable_proofcheck/TASK_LOG.md)). That fix,
-from `fable/proofcheck-precision-p1` and `fable/proofcheck-precision-p2`, was
-merged into both review branches at the author's request on 2026-11-29.
+Done in this task, with evidence in the dossier:
 
-Merging is the author's integration decision, not an independent review;
-the test change has not been independently reviewed. Not verified: cited
-sources, certificates, upper witnesses for `n >= 8`, square-radius results,
-other builds of the Windows Python alias. No blocker.
+- independent review of the rate theorem: accepted, four required changes
+  applied;
+- independent review of the seam-onset law: finite certificate for
+  `k<=5000` and proof for every `k` accepted; it enters Paper I as a remark,
+  not as a theorem;
+- from-scratch rechecks of the upper witnesses for `n=3,...,14`, of the
+  square-radius brackets, of the two upper bounds of Paper II and of the
+  square-radius lower bound;
+- every bibliography entry of both manuscripts against its source, and the
+  21 references added in this task clause by clause;
+- every test suite and verifier on the integrated tree.
+
+Not verified: the proof of the rate theorem by a human referee; the
+builds of arXiv and of Editorial Manager; the submission forms behind the
+logins; SIAM's AI policy page, which could not be read; other builds of the
+Windows Python alias. Supnick's 1957 paper was not read in full.
+
+No blocker inside the repository. The uploads need the author's accounts.
+The statements on the use of AI in both manuscripts are drafts for the
+author to approve.
+
+Commit and push do not imply mathematical acceptance. The reviews named
+above were made by independent agents, not by a human referee.
 
 ## Exactly one next atomic task
 
-Independent review of the explicit convergence-rate theorem in Draft PR #25
-(`research/fable_sprint_2026-11/NOTE_QUANTILE_RATE.md`), before it is
-proposed for the SIDMA draft of Paper II.
+After the author has replaced arXiv:2609.13630 with the package in
+`submission/arxiv_p2_v4/` and the new version is public, confirm that it is
+numbered v4, that reference [28] of Paper I resolves, and record the public
+version in `knowledge/PUBLICATION_HISTORY.md`.
