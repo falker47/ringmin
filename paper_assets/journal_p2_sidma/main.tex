@@ -1,0 +1,333 @@
+\documentclass[review,hidelinks,onefignum,onetabnum]{siamart251216}
+\input{shared}
+\input{numbers}
+\hypersetup{pdftitle={The minimum central circle for prescribed radius profiles}}
+\externaldocument[s1-][nocite]{supplement}
+\newcommand{\Rstar}{R^\ast}
+\newcommand{\ch}{R_{\mathrm{chain}}}
+\newcommand{\full}{R_{\mathrm{full}}}
+\newcommand{\CC}{C_\ast}
+\DeclareMathOperator{\atan}{arctan}
+\DeclareMathOperator{\asin}{arcsin}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $R_n$ be the infimum radius of a central circle externally tangent
+to $n$ disks with pairwise disjoint interiors. Write the outer radii as
+$N_n a_{n,i}$, with positive scales $N_n$ and uniformly bounded
+nonnegative marks. If the empirical laws of the marks converge weakly
+to $\mu$, then $R_n/(N_n n)\to E(\mu)/\pi$. Here $E(\mu)$ is the limiting
+mean span of points on a line whose pairwise separations are at least the
+geometric means of their marks. A linear program on $k$ quantile types
+and words of length $r$ encloses the limiting ring coefficient within an
+interval of width $M(k+r)/(\pi kr)$ before numerical evaluation of the
+word costs, where $M$ is the common mark bound.
+For the quantile sample of $\mu$ the minimum span of $n$ points differs
+from $nE(\mu)$ by at least $-M$ and at most $\frac52M\sqrt{n\log_2 n}$,
+uniformly in $\mu$.
+For consecutive integer radii the minimum grows quadratically, with leading
+coefficient $0.1405694688<C_\ast<0.140958576058$. Coupled terminal subsets give
+the lower bound and a rational line placement gives the upper bound. The
+profile theorem also applies to every fixed positive power $p$ of the labels,
+with error term $O(n^{p+1/2}\sqrt{\log n})$.
+For square radii the growth is cubic, with leading coefficient
+$(434+4\sqrt2)/(1587\pi)\le C_2<0.088581212993$.
+\end{abstract}
+\begin{keywords}
+packing of unequal disks, optimal ordering, combinatorial optimization, linear programming,
+limit law, convergence rate, computer-assisted bounds
+\end{keywords}
+\begin{MSCcodes}
+52C15, 52C26, 90C05, 05B40, 90C27
+\end{MSCcodes}
+
+\section{The minimum central circle}
+
+Consider disks of radii $N_n a_{n,1},\ldots,N_n a_{n,n}$, where $N_n>0$
+and every mark belongs to a fixed interval $[0,M]$. Let $R_n$ be the
+infimum radius of a circle to which all the disks can be externally
+tangent with disjoint interiors. Which features of the radii determine
+$R_n$ to leading order? If the empirical law of the marks has a weak
+limit $\mu$, then the limit depends only on that law. More precisely,
+\[
+  \frac1n\sum_{i=1}^n\delta_{a_{n,i}}\xrightarrow{\rm weak}\mu
+  \qquad\Longrightarrow\qquad
+  \frac{R_n}{N_n n}\longrightarrow\frac{E(\mu)}{\pi}.
+\]
+Theorem~\ref{thm:profile-law} applies to every bounded array with that
+weak limit, including arrays with atoms at zero. Here $E(\mu)$ is the
+limiting mean span of points on a line with pairwise separation at least
+the geometric mean of their marks. Matching sorted square roots bounds
+the effect on the span of changing the marks. This estimate gives both
+recovery for every such array and continuity of $E$ as the law varies.
+
+For radii $1,\ldots,n$, the preprint version of this article~\cite{supp}
+proved quadratic growth and a finite-word characterization of its
+coefficient $\CC$. Here the limit and its finite-word characterization hold for every
+bounded limiting distribution, with normalization $N_n n$. With $k$ quantile types
+and words of length $r$, the interval for $E(\mu)/\pi$ has width
+$M(1/k+1/r)/\pi$ before arithmetic error (Theorem~\ref{thm:profile-words}).
+The program balances each type count in expectation. A rational optimal
+mixture can be assembled into a batch containing exactly the prescribed
+counts, at a cost of at most $M$ per join.
+
+For the quantile sample of a law the limit comes with a rate that does
+not depend on the law. By Theorem~\ref{thm:rate} the minimum span of the
+$n$ marks $Q_\mu(i/n)$ differs from $nE(\mu)$ by at least $-M$ and at most
+$\frac52M\sqrt{n\log_2 n}$. Hence for outer radii $i^p$ with fixed $p>0$
+the minimum central radius equals $C_pn^{p+1}+O(n^{p+1/2}\sqrt{\log n})$,
+where $C_p$ is its limiting coefficient. For consecutive integer radii
+this is $\CC n^2+O(n^{3/2}\sqrt{\log n})$. The proof rounds a fractional
+selection of blocks of an optimal placement along a dyadic hierarchy.
+After division by $n$ the bound has the order $((\log n)/n)^{1/2}$ of the
+rate of Rhee and Talagrand for bin packing with random item
+sizes~\cite{rheetalagrand}.
+
+Two finite line placements sharpen the geometric upper bounds. For
+consecutive radii, the inherited terminal-subset lower bound and the new
+upper witness give $\CstarLower<\CC<\CstarUpper$. In particular the
+lower endpoint excludes the coefficient $1/8$ proposed in the first
+version of the companion paper~\cite{paperI}, called Paper~I below. The upper witness
+improves on the explicit four-block construction evaluated in
+Section~\ref{sec:upper}. For square radii the law theorem gives convergence
+of $R_2^*(n)/n^3$ to a coefficient $C_2$. The second witness gives
+$C_2<\CtwoUpper$, improving the previous bound $857/(3000\pi)$ on the
+limsup~\cite{squared}. Section~\ref{sec:upper} compares both sides of
+the square-radius bracket. Search produced the two line orders. All-pairs
+checks on their rational coordinates certify the upper bounds.
+
+\paragraph*{What the finite shelf problem supplies}
+For disks resting on a shelf, Alt et al.~\cite{shelf} approximate the
+minimum horizontal envelope within a factor $4/3$, solve it exactly in
+a class including positive radii with largest-to-smallest ratio below four, and prove NP-hardness
+even at bounded radius ratio. In our line coordinates $2x_i$ is the
+horizontal coordinate of disk $i$ (Figure~\ref{fig:line}). Each disk
+extends at most $M$ beyond its center on either side, so the optimum
+envelope for a given multiset lies between $2b$ and $2b+2M$, where
+$b$ is the minimum line span. Thus the finite shelf geometry already
+determines the separation rule. To pass to a limiting coefficient one
+must also control the cost of closing a line around a circle and of
+replacing its marks as the sample size changes. The finite hardness
+result leaves open the cost of approximating $E(\mu)$ from quantile data.
+
+\paragraph*{Related problems}
+Paper~I~\cite{paperI} treats chains of consecutive integer radii and
+certifies tight global brackets for $3\le n\le14$. Write
+$\full(\sigma)$ for the least feasible central radius in cyclic order
+$\sigma$ and $\Rstar(n)=\min_\sigma\full(\sigma)$ for the integer-radius
+optimum. Angular feasibility at fixed order is a difference-constraint
+problem~\cite{paperI,temporal}. The chain-order theorem uses Supnick's
+traveling-salesman problem~\cite{supnick,burkard}. In weighted contact
+graphs~\cite{contact} the prescribed graph fixes the tangencies. Only the spokes are required
+in the present problem. The tour limits of~\cite{bhh,steele1981,steele,yukich} use random point samples. Here
+each size may have its own deterministic set of marks. The closest
+combinatorial analogue is bin packing with item sizes drawn from a law
+$\mu$, where the expected optimal number of bins per item tends to a
+constant $c(\mu)$~\cite{rheetalagrand}. The program~\eqref{eq:lp} is a
+configuration linear program in the sense of Gilmore and
+Gomory~\cite{gilmoregomory}, with words in place of cutting patterns.
+Packing unequal disks into a container is a widely studied test problem of
+global optimization~\cite{addis,castillo}. Our numerical
+bounds use directed arithmetic in the sense of~\cite{rump,tucker}.
+
+\input{sections/law}
+\input{sections/words}
+\input{sections/rate}
+
+\section{Upper bounds from finite line placements}\label{sec:upper}
+
+\begin{proposition}\label{prop:cert-upper}
+The leading coefficients for consecutive integer radii and for square
+radii satisfy, respectively,
+\[
+ \CC<\CstarUpper,\qquad C_2<\CtwoUpper .
+\]
+\end{proposition}
+\begin{proof}
+Write $Q_p(t)=t^p$ and $C_1=\CC$. Lemma~\ref{lem:profile-copy} and
+Corollary~\ref{cor:profile-powers} give
+$\pi C_p=\inf_{m\ge2}(b_m^{Q_p}+1)/m$ for both profiles.
+Take $m=3200$. For each profile the certificate gives an integer
+coordinate $X_i$ for each label. The following are the denominator $D$,
+the span numerator $H=\max_i X_i-\min_i X_i$, and the strict decimal
+ceiling $B$.
+\[
+\begin{array}{c r r l}
+ p & D & H & B\\ \hline
+ 1 & m\,10^{12} & 4\,531\,424\,532\,506\,678\,377 & \CstarUpper\\
+ 2 & m^2 & 9\,108\,638\,531 & \CtwoUpper
+\end{array}
+\]
+For every $i<j$, integer comparisons give
+$m^2(X_i-X_j)^2\ge ijD^2$ for $p=1$ and
+$m^2|X_i-X_j|\ge ijD$ for $p=2$. Thus $X_i/D$ realizes all required
+separations and $b_m^{Q_p}\le H/D$. Using a rational lower bound for
+$\pi$ from the alternating series in Machin's formula, the verifier checks
+$(H/D+1)/(\pi m)<B$ in each case. The infimum formula gives the two
+strict upper bounds.
+\end{proof}
+
+\begin{remark}
+Reflected-block constructions with full geometric recovery appear in
+arXiv:2609.13630v3 and its supplement S2~\cite{supp}. With the rational
+choice $\alpha=0.1093$ and slab lengths
+$(0.31903,\allowbreak 0.0437,\allowbreak 0.0058,\allowbreak 0.00005)$,
+their cost lies in
+$[0.14191330499527,\allowbreak 0.14191330499528]$, an enclosure computed
+with Arb~\cite{arb}. The finite certificate in
+Proposition~\ref{prop:cert-upper} improves this value.
+\end{remark}
+
+\paragraph*{Square radii}
+Corollary~\ref{cor:profile-powers} and the line witness already give
+$1/(6\pi)\le C_2<\CtwoUpper$. A sharper comparison is available in the
+Ringmin-squared project~\cite[bounds (22)--(23)]{squared}.
+Theorem~\ref{s1-thm:square-lower} in the supplement proves its lower
+bound for the same sequence. Combining it with Proposition~\ref{prop:cert-upper} gives
+\[
+   \frac{434+4\sqrt2}{1587\pi}\ \le\ C_2\ <\ \CtwoUpper .
+\]
+The cited lower endpoint is approximately $0.08818344$. The same source
+bounds the limsup above by $857/(3000\pi)$, approximately $0.09093052$.
+The law theorem identifies the common limit and the new line witness
+improves its upper bound.
+
+\section{An explicit global lower endpoint}
+
+Define $\tau$ as the unique root of $\cos\tau=\tau$ in $(0,1)$, set
+$q=(1-\sin\tau)/(1+\sin\tau)$ and
+$C_{\rm term}=\tau(1+q)/(2\pi)$.
+For the fixed cutoffs
+\[
+ (\beta_1,\beta_2,\beta_3)=(2091/10000,10907/50000,23/100)
+\]
+put
+\[
+ D_i=\int_q^{\beta_i}[1+q-x-2\sqrt{x(1+q-x)}]\,dx,
+ \quad F(h)=\sum_i h_iD_i-8\sum_i h_i^3.
+\]
+Let $a=113/12500$, $b=593/50000$. On
+$h_i\ge0$, $h_1+h_2\le a$, $h_2+h_3\le b$, define
+\[
+ \eta_{\rm width}=\max_h
+ \frac{\max\{F(h),0\}}{\pi(16+432\sum_i h_i)}.
+\]
+This maximum is uniquely attained at $(a-z_*,z_*,b-z_*)$, where $z_*$
+is the unique zero on $[0,a]$ of $G=N'L+432N$,
+$N(z)=F(a-z,z,b-z)$ and $L(z)=16+432(a+b-z)$.
+
+\begin{proposition}[Explicit global lower bound]\label{prop:lower}
+The global constant satisfies $\CC\ge C_{\rm term}+\eta_{\rm width}$,
+with exact directed enclosure
+\[
+ .14056946887766098063257
+ < C_{\rm term}+\eta_{\rm width}
+ < .14056946887766098063392.
+\]
+In particular $\CC>1/8$, ruling out the proposed coefficient
+and the stronger estimate $n^2/8-\Rstar(n)=O(\sqrt n)$.
+\end{proposition}
+\begin{proof}[Proof outline]
+The supplement (Theorem~\ref{s1-thm:main}) gives the complete proof, in eight steps labelled L1--L8 there, and the exact arithmetic
+certificates. The bound first appeared as Proposition~7 of~\cite{supp}.
+The energy denoted by $E$ in the supplement is computed for one finite order. Here
+$E(\mu)$ denotes the limiting mean line span. The essential coupled information there is one shared crossing energy for the
+same order and all three nested terminal restrictions. An explicit assignment
+dual bounds the reflected-grid energy by eight times the excess chain cost.
+The absolute signed deletion discrepancy at cutoff $i$ is at most $54$
+times this energy plus twice its crossing term. Separated strips charge
+the common energy once, yielding
+the scalar gain $\max\{F(h),0\}/(16+432\sum h_i)$.
+The exact angular squeeze transfers each induced chain bound to any original
+full feasible configuration. Uniform finite errors vanish at every fixed
+strictly separated width vector.
+
+For the width optimum, $G'<0$ and rational endpoint bounds isolate its zero.
+Set $u=(a-z_*,z_*,b-z_*)$, $\mathcal L(h)=16+432\sum_i h_i$ and
+$\rho=F(u)/\mathcal L(u)$. The gradient of $F-\rho\mathcal L$ at $u$ is a positive
+combination of the two constraint normals. Its exact remainder is
+$-8\sum_i(h_i-u_i)^2(h_i+2u_i)$, proving global uniqueness on the whole
+closed region. To pass to the geometric limit, first use $tu$ at fixed
+$0<t<1$, take $n\to\infty$, then $t\uparrow1$. The boundary
+widths fail finite floor separation infinitely often; the proof never uses
+them as an eventual finite separation condition. The uniform finite error bounds for this
+limiting argument are supplied in the supplement. The result does not assert
+that this particular lower mechanism reaches $\CC$.
+\end{proof}
+
+\section{Finite values and open questions}
+
+\subsection{Three sources of error}
+The geometric comparison~\eqref{eq:profile-squeeze} is finite and
+uniform over all mark lists in $[0,M]$. Relative to $b(a_n)/(\pi n)$ the normalized
+radius differs by an amount in $[-M/n,M/(\pi n)]$.
+The structural LP width $M(1/k+1/r)/\pi$ concerns the limiting
+coefficient for a specified law. Its two terms pay for quantizing the
+types and joining the words. Numerical enclosure of word costs can
+increase that width.
+
+Sampling enters when the actual marks are matched to the quantile grid
+of the proposed law. By~\eqref{eq:profile-change} the resulting change
+in mean span is at most $2\sqrt M$ times the mean absolute difference of
+the matched square roots. Weak convergence makes this term vanish but
+prescribes no rate in $n$. For example, let all $n$ marks equal
+$\varepsilon_n\downarrow0$. Their empirical laws tend to $\delta_0$,
+yet the mean line span is $(1-1/n)\varepsilon_n$, which can tend to zero
+arbitrarily slowly. For the quantile grid itself,
+Theorem~\ref{thm:rate} bounds the passage from its finite mean span to
+$E(\mu)$ by $\frac52M\sqrt{\log_2n/n}$.
+
+Figure~\ref{fig:finite} illustrates the distinction for consecutive
+integers. Each marker brackets one finite optimum. The band encloses
+the limiting coefficient $\CC$, so the finite brackets can lie outside it.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.95\linewidth]{figures/finite_brackets.pdf}
+\caption{Certified brackets for $\Rstar(n)/n^2$ from Paper~I
+\cite{paperI}. Each interval has width $10^{-11}/n^2$, smaller than
+its marker. The band between $\CstarLower$ and $\CstarUpper$ encloses the
+limiting coefficient $\CC$. The right panel enlarges the band.}
+\label{fig:finite}
+\end{figure}
+
+Sharper endpoint constructions, tractable evaluation of the finite
+linear programs, the structure of optimizing orders and the true order
+of the subleading term remain open. Bounds on the limiting coefficient alone place
+no contact requirements on an individual finite optimizer.\label{page:main-end}
+
+\section*{Data and code availability}
+
+All files named below are in the repository
+\url{https://github.com/falker47/ringmin} at tag
+\texttt{paper-ii-sidma-r1}.
+The supplement gives the proof and exact verifier for
+Proposition~\ref{prop:lower}. In the supplementary file
+\texttt{s1\_support.zip}, also contained in the
+\href{https://github.com/falker47/ringmin/raw/paper-ii-sidma-r1/paper_assets/paper_ii_journal/source_bundle.zip}{frozen archive},
+run \texttt{python -I -S verify.py} from \texttt{lower\_supplement/}.
+The \href{https://github.com/falker47/ringmin/tree/paper-ii-sidma-r1/paper_assets/line_upper}{line-certificate package}
+contains both witnesses and the four-block cost calculation. From
+\texttt{paper\_assets/line\_upper/} run
+{\small
+\begin{verbatim}
+python -I -S verify_line_certificate.py certificates/p1_n03200.json
+python -I -S verify_line_certificate.py certificates/p2_n03200.json
+\end{verbatim}
+}
+Each command checks the permutation, the span, all $5\,118\,400$ pairs and
+the strict ceiling using the Python standard library.
+The \href{https://github.com/falker47/ringmin/tree/paper-ii-sidma-r1/independent_check/p2_lp_example}{word-LP certificates}
+for Table~\ref{tab:worked-lp-example} are replayed by \texttt{check\_example.py}.
+The \href{https://github.com/falker47/ringmin/tree/paper-ii-sidma-r1/independent_check/p2_rate}{rate check}
+\texttt{check.py} verifies the integer inequalities in the proof of
+Theorem~\ref{thm:rate} for $2\le n<2^{11}$.
+
+\section*{Acknowledgment}
+AI tools (OpenAI ChatGPT and Codex; Anthropic Claude) were used for proof
+exploration, software, drafting and adversarial checks. Responsibility for
+the mathematical statements and presentation rests with the author.
+
+\bibliographystyle{siamplain}
+\bibliography{references}
+\end{document}
