@@ -119,3 +119,25 @@ Append-only. Times are UTC.
 - 2026-12-01T13:03:07Z. Packages built in a clean checkout of the tag with
   `python submission/build_packages.py` and copied to `submission/` on
   `delivery/packages`; `submission/SHA256SUMS` lists 20 files.
+- 2026-12-01T13:31:16Z. Gate 7: final check delivered (`reviews/FINAL_CHECK.md`). All 20
+  package files rebuilt byte-identical from a fresh clone of the tag. Ten
+  defects, one of them a wrong revision pointer in Remark 5.3 of Paper I.
+- 2026-12-01T13:31:16Z. Own error found by the final check: this task had written lines
+  about the earlier editorial history of the manuscripts into `PLAN.md`,
+  two cover-letter drafts and two stored reports, in a public repository.
+  They are removed from the current tree. They remain in the history of
+  `main` and under the `-r1` tags; a history rewrite is outside this
+  task's authorization and is left to the author.
+- 2026-12-01T13:31:16Z. Branch `delivery/r2`: Remark 5.3 pointer fixed; tag names
+  `paper-ii-sidma-r2` and `paper-i-jogo-r2` in manuscripts, tests and
+  package texts; MR journal abbreviations in the SIDMA bibliography;
+  `SMindex.html` disclosure; package texts corrected; builder leaves unused
+  bibliography files out of the arXiv tarballs. PDFs rebuilt.
+- 2026-12-01T13:36:32Z. PR #32 (revision 2): hosted checks pass; merged with a merge
+  commit, `main` = `f369c5a`. Annotated tags `paper-ii-sidma-r2` and
+  `paper-i-jogo-r2` created on `f369c5a` and pushed. Six of seven tagged
+  links fetched return HTTP 200; one `blob` page answered 503 twice
+  (GitHub side), its `tree` neighbours answer 200 and the file exists at
+  the tag (`git cat-file -e`).
+- 2026-12-01T13:36:32Z. Packages rebuilt in a clean checkout of `paper-i-jogo-r2` and
+  copied to `submission/`; `SHA256SUMS` regenerated, 20 of 20 OK.

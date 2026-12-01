@@ -29,7 +29,8 @@ other account setup, any arXiv or journal upload, any contact with editors
 or other people, signing declarations, changing what the public arXiv
 versions claim other than by preparing replacement packages.
 
-Venues never to propose again: DCG, CGTA, DAM (Paper I); JoCG (Paper II).
+Venues, as chosen by the author: Journal of Global Optimization (Paper I),
+SIAM Journal on Discrete Mathematics (Paper II).
 
 ## State found on 2026-12-01
 

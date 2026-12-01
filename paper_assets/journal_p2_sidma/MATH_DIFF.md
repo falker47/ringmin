@@ -150,3 +150,13 @@ The reviewed decimal definitions are `0.1405694688`, `0.140958576058` and `0.088
 S1 has no external figures. The 13 entries in its companion ZIP are byte-identical to the corresponding frozen package entries. SIAM BibTeX retains all 12 article references and 5 S1 references, including the original 12 DOI values in the article.
 
 The format-port test at the linked referee baseline reproduces the historical comparisons. The current test protects the retained source, figures, certificate inputs and bibliography through the revision. The analytic results and finite certificate claims retain their classifications from the reviewed sources.
+
+## Revision 2 of the release tag, December 2026
+
+After the [final check](../../ops/TASK-20261201__final_delivery/reviews/FINAL_CHECK.md)
+the repository links and the printed tag name of the article became
+`paper-ii-sidma-r2`; journal names in the bibliography are abbreviated as
+in Mathematical Reviews, as the journal asks; and the index of
+supplementary materials says that `s1_support.zip` is kept byte for byte
+from the earlier version. No sentence of the article or of the supplement
+changes.

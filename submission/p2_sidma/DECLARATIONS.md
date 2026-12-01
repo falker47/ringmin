@@ -28,7 +28,7 @@ rebuild.
   *(SIAM names no place for this; it is in the cover letter.)*
 - **Data and code availability.** Printed in the unnumbered section “Data
   and code availability” of the manuscript. All files are in the repository
-  <https://github.com/falker47/ringmin> at tag `paper-ii-sidma-r1`:
+  <https://github.com/falker47/ringmin> at tag `paper-ii-sidma-r2`:
   the frozen archive `paper_assets/paper_ii_journal/source_bundle.zip`, the
   line certificates under `paper_assets/line_upper/`, the word-LP
   certificates under `independent_check/p2_lp_example/` and the rate check
