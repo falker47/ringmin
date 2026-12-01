@@ -1,0 +1,55 @@
+== verify_radii_certificate.py --all
+PASS linear_03.json n=3 classes=1
+PASS linear_04.json n=4 classes=3
+PASS linear_05.json n=5 classes=12
+PASS linear_06.json n=6 classes=60
+PASS linear_07.json n=7 classes=360
+PASS linear_08.json n=8 classes=2520
+PASS linear_09.json n=9 classes=20160
+PASS linear_10.json n=10 classes=181440
+PASS linear_11.json n=11 classes=1814400
+PASS linear_12.json n=12 classes=19958400
+PASS linear_13.json n=13 classes=239500800
+PASS linear_14.json n=14 classes=3113510400
+PASS quadratic_03.json n=3 classes=1
+PASS quadratic_04.json n=4 classes=3
+PASS quadratic_05.json n=5 classes=12
+PASS quadratic_06.json n=6 classes=60
+PASS quadratic_07.json n=7 classes=360
+PASS quadratic_08.json n=8 classes=2520
+PASS quadratic_09.json n=9 classes=20160
+PASS quadratic_10.json n=10 classes=181440
+PASS quadratic_11.json n=11 classes=1814400
+PASS quadratic_12.json n=12 classes=19958400
+PASS quadratic_13.json n=13 classes=239500800
+PASS quadratic_14.json n=14 classes=3113510400
+
+real	0m7.582s
+user	0m0.000s
+sys	0m0.015s
+== verify_global_brackets.py
+{
+  "status": "PASS_GLOBAL_BRACKETS",
+  "certificate_sha256": "6f6c15e1db037a3faadadc52893a9a90ae7b59d6d5b42e934c81c1a0abd21cc0",
+  "angles_verified_by_cosine": 908,
+  "tau_verified_by_cosine_zero": true,
+  "witnesses": 47,
+  "central_tangencies": 540,
+  "outer_pairs": 3004,
+  "angular_inequalities": 6008,
+  "explicit_order_classes": 268648,
+  "all_order_classes_covered": 3374988556,
+  "preserved_original_files": 13,
+  "pinned_input_verification": "PASS",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seconds": 3.8118207000079565,
+  "verifier_sha256": "4795b18b41d0d5966466d05b2a6b37cb1d269876394a044c81678f5822311cb0",
+  "unchecked_metadata": [
+    "Historical runtime/platform/timestamps, regression labels, input frontier blob provenance and generation-execution authenticity."
+  ]
+}
+
+real	0m4.029s
+user	0m0.030s
+sys	0m0.015s

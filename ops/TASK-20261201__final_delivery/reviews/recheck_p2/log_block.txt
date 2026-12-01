@@ -1,0 +1,28 @@
+piece 0 [0.00000,0.31903]: switch isolated in [0.313682771205729, +2.40e-37]
+     Taylor  [0.403751138873858042481845541978 +/- 4.46e-31]  rad 3.60e-37
+     Petras  [0.403751138873858042481845541978 +/- 4.46e-31]  rad 3.60e-37   overlap: True
+piece 1 [0.31903,0.36273]: switch isolated in [0.362484648255678, +3.29e-38]
+     Taylor  [0.0633705286598966700958087883414 +/- 7.46e-33]  rad 4.93e-38
+     Petras  [0.0633705286598966700958087883414 +/- 7.46e-33]  rad 4.93e-38   overlap: True
+piece 2 [0.36273,0.36853]: branch sqrt(XY) on the whole piece
+     Taylor  [0.00855458848809680393460338084418 +/- 2.47e-33]  rad 2.81e-78
+     Petras  [0.00855458848809680393460338084418 +/- 2.47e-33]  rad 3.36e-60   overlap: True
+piece 3 [0.36853,0.36858]: branch sqrt(XY) on the whole piece
+     Taylor  [7.38927499964757480716600074682e-5 +/- 2.24e-35]  rad 2.32e-80
+     Petras  [7.38927499964757480716600074682e-5 +/- 2.24e-35]  rad 1.10e-52   overlap: True
+piece 4 [0.36858,0.89070]: switch isolated in [0.369766666666667, +3.93e-37]
+     Taylor  [1.08931204588164531941325841561 +/- 1.82e-30]  rad 5.89e-37
+     Petras  [1.08931204588164531941325841561 +/- 1.82e-30]  rad 5.89e-37   overlap: True
+piece 5 [0.89070,1.00000]: branch sqrt(t)(sqrt X+sqrt Y) on the whole piece
+     Taylor  [0.218272991025694950548197185301 +/- 1.37e-31]  rad 3.19e-70
+     Petras  [0.218272991025694950548197185301 +/- 1.37e-31]  rad 1.58e-53   overlap: True
+C(mu) Taylor : [0.14191330499527290491831545869715500 +/- 3.16e-36]
+C(mu) Petras : [0.14191330499527290491831545869715500 +/- 3.16e-36]
+printed interval [0.14191330499527, 0.14191330499528] contains C(mu):  Taylor True | Petras True
+methods overlap: True
+line-witness ceiling 0.140958576058 < C(mu) (the certificate 'improves this value'): True
+gain C(mu) - 0.140958576058 = [0.00095472894 +/- 2.73e-12]
+radii: Taylor 7.95e-38, Petras 7.95e-38
+control: C(mu) in [0.14191330499528, 0.14191330499529]? False (expected False)
+control: C(mu) in [0.14191330499526, 0.14191330499527]? False (expected False)
+OVERALL: PASS

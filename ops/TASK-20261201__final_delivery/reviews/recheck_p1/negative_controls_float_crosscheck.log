@@ -1,0 +1,24 @@
+quadratic n 7 order [49, 1, 9, 36, 16, 25, 4]
+   baseline min dist margin (float) (-7.105427357601002e-15, (9, 36))
+   leading digit of t_1 changed: disk 1 t 0.22412079974105817 -> 0.2668850351025333  min dist margin (float) (-7.105427357601002e-15, (9, 36))
+quadratic n 8 order [64, 1, 9, 49, 4, 25, 36, 16]
+   baseline min dist margin (float) (-1.4210854715202004e-14, (25, 36))
+   leading digit of t_1 changed: disk 1 t 0.1694415151621787 -> 0.19616916226310066  min dist margin (float) (-1.4210854715202004e-14, (25, 36))
+quadratic n 9 order [81, 1, 9, 64, 4, 25, 36, 49, 16]
+   baseline min dist margin (float) (-1.4210854715202004e-14, (36, 49))
+   leading digit of t_1 changed: disk 1 t 0.13344764600231007 -> 0.186902940204154  min dist margin (float) (-1.4210854715202004e-14, (36, 49))
+quadratic n 10 order [100, 4, 1, 16, 81, 9, 49, 36, 64, 25]
+   baseline min dist margin (float) (-1.4210854715202004e-14, (100, 16))
+   swap(1,4) min dist margin (float) (-1.4210854715202004e-14, (100, 16))
+quadratic n 11 order [121, 4, 1, 16, 100, 9, 36, 64, 49, 81, 25]
+   baseline min dist margin (float) (-2.842170943040401e-14, (100, 9))
+   swap(1,4) min dist margin (float) (-2.842170943040401e-14, (100, 9))
+quadratic n 12 order [144, 1, 4, 16, 81, 9, 64, 49, 100, 36, 121, 25]
+   baseline min dist margin (float) (-1.4210854715202004e-14, (64, 49))
+   leading digit of t_1 changed: disk 1 t 0.07493192790290047 -> 0.09631404558363804  min dist margin (float) (-1.4210854715202004e-14, (64, 49))
+quadratic n 13 order [169, 1, 4, 9, 25, 144, 49, 100, 64, 81, 16, 121, 36]
+   baseline min dist margin (float) (-5.684341886080802e-14, (25, 144))
+   leading digit of t_1 changed: disk 1 t 0.06391190955575585 -> 0.0906395566566778  min dist margin (float) (-5.684341886080802e-14, (25, 144))
+quadratic n 14 order [196, 1, 4, 9, 36, 169, 25, 144, 16, 64, 100, 81, 121, 49]
+   baseline min dist margin (float) (-2.842170943040401e-14, (64, 100))
+   leading digit of t_1 changed: disk 1 t 0.055166563687428255 -> 0.06585762252779703  min dist margin (float) (-2.842170943040401e-14, (64, 100))

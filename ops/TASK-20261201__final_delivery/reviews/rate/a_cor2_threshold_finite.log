@@ -1,0 +1,35 @@
+PASS A1 identities for (1.2),(4.1) on 54444 parameter triples (exact rationals)
+PASS A2a 1.0872^2 > 13/11
+PASS A2b 0.30152^2 > 1/11
+PASS A2c 45.25^2 < 2^11
+    rational upper bound for f(11): 2.432653038674033
+PASS A2d f(11) < 5/2 (rational bounds)
+PASS A2e 1.0954^2 < 12/10
+PASS A2f 0.31622^2 < 1/10
+    rational lower bound for f(10): 2.5021125
+PASS A2g f(10) > 5/2 (rational bounds): the written argument does need a threshold above 2^10
+    Arb f(11) = [2.43249441313 +/- 2.35e-12]   f(10) = [2.50220240725 +/- 4.27e-12]
+PASS A2h Arb: f(11) < 5/2
+    [exploration, float] f(L)=5/2 at L ~ 10.028501, i.e. n ~ 1044.4
+PASS A3 for every 2 <= n < 2^11: min B(n,kappa,rho) <= (5/2) sqrt(n log2 n) (exact integer test n^(25n) >= 2^(4B^2)); failures=[]
+    largest B/sqrt(n log2 n) on [2,2^11):  [(2.293, 3, (5, 0, 0)), (2.1627, 13, (15, 1, 1)), (2.1593, 17, (18, 2, 2)), (2.1228, 65, (42, 2, 2)), (2.1182, 81, (48, 2, 3))]
+PASS A4 (n-1) <= (5/2)sqrt(n log2 n) holds exactly for n in [2,33] and for no other n<=4096
+PASS A5 note's recipe (rho=ceil(L/2), k~sqrt(2n/(L+2))) gives B < (5/2)sqrt(n log2 n) and every sub-inequality, for 44863 values of n >= 2^11 (Arb certified); bad=[]
+A6 table of Section 5.1 (recomputed):
+PASS A6a E_UP > pi * 0.140958576058 (Arb)
+    n=           100 mine: Delta_1=50 at (k,r,T)=(8,8,13) ratio=[1.9398131 +/- 2.14e-8] last=[0.1552439905 +/- 2.19e-11] | note: (8, 8, 13) 50 1.9403 0.155243991 -> match
+    n=          1000 mine: Delta_1=193 at (k,r,T)=(16,16,63) ratio=[1.9333103 +/- 1.39e-8] last=[0.05749568703 +/- 4.29e-12] | note: (16, 16, 63) 193 1.9346 0.057495688 -> match
+    n=          3200 mine: Delta_1=329 at (k,r,T)=(16,128,25) ratio=[1.7044038 +/- 5.81e-9] last=[0.03282570701 +/- 2.71e-12] | note: (16, 128, 25) 329 1.7047 0.032825708 -> match
+    n=         10000 mine: Delta_1=704 at (k,r,T)=(32,64,157) ratio=[1.9312903 +/- 4.27e-8] last=[0.02105930135 +/- 3.47e-12] | note: (32, 64, 157) 704 1.9318 0.021059302 -> match
+    n=        100000 mine: Delta_1=2284 at (k,r,T)=(128,256,391) ratio=[1.7722133 +/- 3.24e-8] last=[0.007103123664 +/- 1.16e-13] | note: (128, 256, 391) 2284 1.7723 0.007103124 -> match
+    n=       1000000 mine: Delta_1=7882 at (k,r,T)=(256,1024,977) ratio=[1.7654917 +/- 4.61e-8] last=[0.002429783456 +/- 2.60e-13] | note: (256, 1024, 977) 7882 1.7660 0.002429784 -> match
+    n=      10000000 mine: Delta_1=26285 at (k,r,T)=(1024,2048,4883) ratio=[1.7237086 +/- 3.63e-9] last=[0.0008073921829 +/- 1.14e-14] | note: (1024, 2048, 4883) 26285 1.7239 0.000807393 -> match
+    n=     100000000 mine: Delta_1=90524 at (k,r,T)=(2048,32768,3052) ratio=[1.7559964 +/- 3.00e-8] last=[0.0002740754263 +/- 4.03e-14] | note: (2048, 32768, 3052) 90524 1.7565 0.000274076 -> match
+    n=    1000000000 mine: Delta_1=282210 at (k,r,T)=(8192,65536,15259) ratio=[1.6321348 +/- 2.03e-8] last=[8.737884710e-5 +/- 1.64e-16] | note: (8192, 65536, 15259) 282210 1.6324 0.000087379 -> match
+    n=   10000000000 mine: Delta_1=940296 at (k,r,T)=(32768,262144,38147) ratio=[1.6314339 +/- 2.85e-8] last=[2.980345770e-5 +/- 2.46e-15] | note: (32768, 262144, 38147) 940296 1.6315 0.000029804 -> match
+    n= 1000000000000 mine: Delta_1=10728034 at (k,r,T)=(262144,1048576,953675) ratio=[1.6991605 +/- 3.20e-9] last=[3.287714197e-6 +/- 3.83e-16] | note: (262144, 1048576, 953675) 10728034 1.6993 0.000003288 -> match
+PASS A6b all 11 rows of the Section 5.1 table reproduced: (k,r,T), Delta_1 exact; note's ratio is a valid upper bound within 2e-3; last column an upper bound tight to 1e-9
+A7 max Delta_1^2/(n log2 n) on [2,2^15] = [5.2577479 +/- 4.65e-8] at n=3;  max ratio on [4,2^16] = [2.1626832 +/- 4.70e-8] at n=13; undecided comparisons=0
+PASS A7 note's two descriptive claims (5.3333 at n=3; <= 2.163 at n=13)
+ALL PASS
+exit=0

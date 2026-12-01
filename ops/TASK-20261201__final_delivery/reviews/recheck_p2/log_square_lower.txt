@@ -1,0 +1,58 @@
+A. algebraic identities (sympy exact expand == 0)
+  [ok] A_t = t^2-(u-t)(v-t)
+  [ok] uv = Delta - u^2/2 - v^2/2 + S(u+v) - S^2/2 (edge expansion)
+  [ok] original edge: Delta+lam*A_t-G = lam(u-v)^2/4 + (2-lam)/4 (w-2(S-lam t)/(2-lam))^2
+  [ok] restored edge: lam((S-1)t-n(r-1))-G = lam((n-r)^2+4(n-t)+2lam(r-1-t)(n-t))/(2(2-lam)), S=n+r
+  [ok] worst restored edge: t^2-(r-1-t)(n-t) = (S-1)t-n(r-1), S=n+r
+  [ok] G(t+1)-G(t) = lam(2S-lam(2t+1))/(2-lam)
+  [ok] p(alpha) = int_alpha^1 x(1+alpha-x)dx = (1-alpha)(alpha^2+4alpha+1)/6
+  [ok] p(alpha)+(3alpha-1)^3/24 = (23a^3-39a^2+21a+3)/24
+  [ok] limit of G: s=(4-lam)beta => lam(4 s beta - s^2 - 2 lam beta^2)/(2(2-lam)) = (lam beta)^2/2
+  [ok] sum_{i=1}^k (1/(k+1)) (1-i/(k+1))^2 = k(2k+1)/(6(k+1)^2)
+A'. same identities by exact rational evaluation at random points (no sympy)
+  [ok] 2000 random rational points, four identities
+  [ok] P(D_r) = P_{r,n} + sum Delta_e bookkeeping (S = n+r), 4<=n<40
+B. closed form
+  [ok] (23a^3-39a^2+21a+3)/24 = (434+4sqrt2)/1587 at a=(13-2sqrt2)/23 (exact)
+  [ok] alpha is a critical point: 69a^2-78a+21 = 0 (exact)
+  [ok] 1/3 < alpha < 1/2 (exact squares)
+  [ok] other critical point (13+2sqrt2)/23 > 1/2  (sqrt2 > -3/4)
+C. exhaustive exact test of the finite inequality over all cyclic orders
+  [ok] n=5: 13 (r, chain, weights) instances x all cyclic orders; min slack = 203/258 (0.7868) >= 0
+  [ok] n=6: 20 (r, chain, weights) instances x all cyclic orders; min slack = 1 (1.0000) >= 0
+  [ok] n=7: 23 (r, chain, weights) instances x all cyclic orders; min slack = 93/148 (0.6284) >= 0
+  [ok] n=8: 19 (r, chain, weights) instances x all cyclic orders; min slack = 99/52 (1.9038) >= 0
+  [ok] n=9: 11 (r, chain, weights) instances x all cyclic orders; min slack = 907/186 (4.8763) >= 0
+E. negative controls for the exhaustive tester (each must be REJECTED, i.e. min slack < 0)
+  [ok] G replaced by G + 1/2 per unit: min slack -0.5798 < 0 (rejected)
+  [ok] G with 5St instead of 4St: min slack -17.7778 < 0 (rejected)
+  [ok] G without the -2 lam t^2 term: min slack -3.6174 < 0 (rejected)
+  [info] non-monotone weights (coefficients may be negative; lhs no longer bounded by pi(R+n^2)): min slack 1.4868
+  [ok] P_{r,n} <= min_sigma P(D_r) for n=6,7,8 (base term of the bound is a true lower bound)
+D. Arb enclosures (prec = 300 bits) of printed constants
+   (434+4sqrt2)/(1587 pi) = [0.08818344249280363174952836 +/- 1.48e-27]
+   857/(3000 pi)          = [0.09093052415316953516928892 +/- 3.48e-27]
+   1/(6 pi)               = [0.05305164769729844525629459 +/- 2.21e-27]
+   (434+4sqrt2)/1587      = [0.2770364551036498930026508 +/- 4.08e-26]
+  [ok] printed 'approximately 0.08818344' is the correct 8-decimal rounding of the lower endpoint
+  [ok] 0.08818344 is a truncation: printed 0.08818344 < true lower endpoint (safe direction for a lower endpoint)
+  [ok] 0.09093052 is a truncation: printed value < 857/(3000pi) (nearest rounding; NOT directed upward; quoted external bound, 'approximately')
+  [ok] printed 'approximately 0.09093052' correct to 8 decimals
+  [ok] bracket non-empty: lower endpoint < 0.088581212993
+  [ok] new upper 0.088581212993 improves 857/(3000pi)
+  [ok] lower endpoint improves 1/(6pi)
+   bracket width (upper - lower) = [0.0003977705002 +/- 3.64e-15]
+F. finite bound (eq:square-finite) with the proof's parameters; exact rationals, Arb for 1/pi
+   n=   200, k= 10: certified R_2^*(n)/n^3 >= [0.0838207140362 +/- 4.82e-14]   (limit [0.0881834424928 +/- 3.65e-15])
+  [ok] finite bound below the limit value at n=200
+   n=  2000, k= 40: certified R_2^*(n)/n^3 >= [0.0877371351093 +/- 4.94e-14]   (limit [0.0881834424928 +/- 3.65e-15])
+  [ok] finite bound below the limit value at n=2000
+   n= 20000, k=100: certified R_2^*(n)/n^3 >= [0.0881336411117 +/- 6.10e-15]   (limit [0.0881834424928 +/- 3.65e-15])
+  [ok] finite bound below the limit value at n=20000
+   n=200000, k=300: certified R_2^*(n)/n^3 >= [0.0881768437710 +/- 5.00e-14]   (limit [0.0881834424928 +/- 3.65e-15])
+  [ok] finite bound below the limit value at n=200000
+   n=  3200, k= 60: certified R_2^*(n)/n^3 >= [0.0879035460239 +/- 1.50e-14]   (limit [0.0881834424928 +/- 3.65e-15])
+  [ok] finite bound below the limit value at n=3200
+  [ok] n=3200: finite lower bound on R_2^*(3200) < upper bound from the line witness
+   R_2^*(3200)/3200^3 in [ [0.0879035460239 +/- 1.50e-14] , [0.0885812129921 +/- 3.94e-14] ]
+OVERALL: PASS

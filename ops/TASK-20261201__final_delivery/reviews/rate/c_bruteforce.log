@@ -1,0 +1,22 @@
+PASS C1 Section 7 examples for 2<=n<=16 (exact brute force): ex1 b_n - n/8 = 1/4 (n even), 1/8 (n odd); ex2 b_n - n/16 = 1/8; atom b_n = n-1
+PASS C2 lem:profile-copy finite inequality b_m <= ceil(m/n)(b_n+M)-M, 288 cases, exact
+PASS C3 step 3.1: b(Lambda_q) <= b_kq^Q and b(U_q) <= b_kq^Q + qM, 144 cases, exact; least slack 1
+PASS C4a inequality (3.4) with P minimal: b(V_T) <= (Tr/(kq)) b(U_q) + (T+(k-1)rho-1)M, 3885 cases, exact; least slack 0
+PASS C4b step 3.6: b_n^Q <= b(V_T), 998 cases, exact
+PASS C5 (1.1) both sides on ex1, ex2, atom for 2<=n<=3000 and all kappa<=rho<=13 (944685 cases, exact); least slack upper side 7/4, lower side 0
+PASS C6 (F5) |b(a)-b(c)| <= 2 sqrt(M) sum|sqrt a_i - sqrt c_i| and (F1) monotonicity, 400 random exact cases
+    uniform n=2: b_n in [0.707106781187, 0.707106781187] width 5.0e-13 order [1, 2]
+    uniform n=3: b_n in [1.048754789980, 1.048754789981] width 6.7e-13 order [2, 1, 3]
+    uniform n=4: b_n in [1.465925826289, 1.465925826290] width 5.0e-13 order [3, 2, 1, 4]
+    uniform n=5: b_n in [1.849207130519, 1.849207130520] width 8.0e-13 order [4, 2, 3, 1, 5]
+    uniform n=6: b_n in [2.282907847862, 2.282907847862] width 6.7e-13 order [5, 2, 4, 3, 1, 6]
+    uniform n=7: b_n in [2.726116186314, 2.726116186314] width 7.1e-13 order [6, 1, 3, 4, 5, 2, 7]
+    uniform n=8: b_n in [3.161347012108, 3.161347012109] width 6.2e-13 order [7, 1, 3, 5, 4, 6, 2, 8]
+    uniform n=9: b_n in [3.596309155417, 3.596309155418] width 7.8e-13 order [8, 1, 3, 6, 5, 4, 7, 2, 9]
+    uniform n=10: b_n in [4.030964222772, 4.030964222772] width 8.0e-13 order [9, 2, 7, 1, 5, 6, 4, 8, 3, 10]
+PASS C7a note Section 7 observation b_n - nE < -0.17 for the uniform law, 2<=n<=10 (rigorous given the imported bound E > pi*0.1405694688)
+    uniform: upper bounds for b_n - nE: [-0.1761, -0.2761, -0.3005, -0.3589, -0.3668, -0.3652, -0.3715, -0.3782, -0.3852]
+    uniform: lower bounds for b_n - nE: [-0.1786, -0.2797, -0.3054, -0.365, -0.3741, -0.3737, -0.3813, -0.3892, -0.3974]
+PASS C7b lower side b_n - nE >= -1 for the uniform law, 2<=n<=10 (given the imported bound E < pi*0.140958576058)
+ALL PASS
+exit=0

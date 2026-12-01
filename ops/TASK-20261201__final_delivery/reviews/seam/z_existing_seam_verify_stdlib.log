@@ -1,0 +1,2 @@
+ALL PASS: onsets s_1=8, s_k=4k+5 (2<=k<=5), s_k=4k+6 (6<=k<=100) re-proved in exact rationals; 64376 angle enclosures, 51s
+exit=0

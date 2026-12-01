@@ -1,0 +1,36 @@
+PASS pi/4 > 33976/45045 > 3/4 (even Leibniz partial sum)
+PASS pi > 4(4 S_4(1/5) - 1/239) = 1231847548/392109375 > 333/106
+PASS 76/25 < 333/106
+PASS 22/7 - pi = int_0^1 x^4(1-x)^4/(1+x^2) (sympy exact)
+PASS k=4: two tables found with [17, 18] rows
+PASS k=4 n=20: table rows = sigma_(k,n) in cyclic order (17 edges)
+PASS k=4 n=20: every displayed s_e^2 and margin exact, margin > 0, direction upper :: min margin 1/16275
+PASS k=4: asin(u) < u+1/5u^3 on (0,1/3] (derivative inequality, Sturm)
+PASS k=4 n=20: q_max=1/5 <= 1/3, sum(q+g q^3) = displayed total < 76/25 < pi :: 76/25-total = 6391/15625000
+PASS k=4 n=21: table rows = sigma_(k,n) in cyclic order (18 edges)
+PASS k=4 n=21: every displayed s_e^2 and margin exact, margin > 0, direction lower :: min margin 43/120000
+PASS k=4 n=21: sum(q) = 159/50 > 22/7 > pi
+PASS k=4 n=20: kappa>0 and sign(kappa-1/r) = -1  (T > r) :: h^2-v = -2269/902500
+PASS k=4 n=21: kappa>0 and sign(kappa-1/r) = +1  (T < r) :: h^2-v = 211/1102500
+PASS k=5: two tables found with [20, 21] rows
+PASS k=5 n=24: table rows = sigma_(k,n) in cyclic order (20 edges)
+PASS k=5 n=24: every displayed s_e^2 and margin exact, margin > 0, direction upper :: min margin 1787/66750000
+PASS k=5: asin(u) < u+1/5u^3 on (0,1/3] (derivative inequality, Sturm)
+PASS k=5 n=24: q_max=167/1000 <= 1/3, sum(q+g q^3) = displayed total < 3 < pi :: 3-total = 37352109/5000000000
+PASS k=5 n=25: table rows = sigma_(k,n) in cyclic order (21 edges)
+PASS k=5 n=25: every displayed s_e^2 and margin exact, margin > 0, direction lower :: min margin 3/53200
+PASS k=5 n=25: sum(q) = 63/20 > 22/7 > pi
+PASS k=5 n=24: kappa>0 and sign(kappa-1/r) = -1  (T > r) :: h^2-v = -281999/190440000
+PASS k=5 n=25: kappa>0 and sign(kappa-1/r) = +1  (T < r) :: h^2-v = 1/360000
+PASS k=6: two tables found with [24, 25] rows
+PASS k=6 n=29: table rows = sigma_(k,n) in cyclic order (24 edges)
+PASS k=6 n=29: every displayed s_e^2 and margin exact, margin > 0, direction upper :: min margin 489493/243252000000
+PASS k=6: asin(u) < u+7/40u^3 on (0,3/20] (derivative inequality, Sturm)
+PASS k=6 n=29: q_max=91/625 <= 3/20, sum(q+g q^3) = displayed total < 333/106 < pi :: 333/106-total = 77268886669/212000000000000
+PASS k=6 n=30: table rows = sigma_(k,n) in cyclic order (25 edges)
+PASS k=6 n=30: every displayed s_e^2 and margin exact, margin > 0, direction lower :: min margin 35941/151227500
+PASS k=6 n=30: sum(q) = 159/50 > 22/7 > pi
+PASS k=6 n=29: kappa>0 and sign(kappa-1/r) = -1  (T > r) :: h^2-v = -5332031/264191888016
+PASS k=6 n=30: kappa>0 and sign(kappa-1/r) = +1  (T < r) :: h^2-v = 6894679/8424486225
+
+ALL GATES PASS

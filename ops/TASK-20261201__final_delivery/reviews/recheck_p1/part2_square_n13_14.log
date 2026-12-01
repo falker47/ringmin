@@ -1,0 +1,10 @@
+own T = 2138057168129933495719360746323741566602
+      alt depth d=3 k=10: cores=181440 K=1237 E=1632840 unexcl=0 complete=True
+n=13 L=135.45085966939 U=135.45085966940 table=True UP ok strict=True min d-(a+b)=5.09e-37 | LOW d=4 k=9 cores=20160 K=3 P=40314 E=35640 unexcl=0 min margin=1.212e-13 rad complete=True cert-counts=True brute=- alt=[True] ctrl@U fails=True VERIFIED=True [11.37s]
+      alt depth d=3 k=11: cores=1814400 K=34321 E=58894836 unexcl=0 complete=True
+n=14 L=173.72227944147 U=173.72227944148 table=True UP ok strict=True min d-(a+b)=5.93e-37 | LOW d=4 k=10 cores=181440 K=17 P=362846 E=291720 unexcl=0 min margin=8.330e-14 rad complete=True cert-counts=True brute=- alt=[True] ctrl@U fails=True VERIFIED=True [470.74s]
+ALL_OK True
+
+real	8m3.551s
+user	0m0.031s
+sys	0m0.015s
