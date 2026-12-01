@@ -1,0 +1,4 @@
+# Recorded SHA-256 values must match a fresh checkout on every OS.
+SHA256SUMS text eol=lf
+*.html -text
+*.txt text eol=lf
