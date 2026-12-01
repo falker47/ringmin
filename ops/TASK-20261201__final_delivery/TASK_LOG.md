@@ -64,3 +64,22 @@ Append-only. Times are UTC.
   `independent_check/p2_rate/check.py` (exit 0, 9 s).
 - 2026-12-01T13:05Z. Gate 3b closed for Paper I. Reports and reviewers'
   scripts copied to `reviews/`, machine paths removed.
+- 2026-12-01T12:43:23Z. Correction: the five entries above dated 12:25Z to 13:05Z carry
+  estimated times that run ahead of the clock. Their order is right; all
+  of them happened between 12:12Z and this entry.
+- 2026-12-01T12:43:23Z. Gate 4 reports delivered (JOGO and SIDMA editor-facing passes):
+  desk-reject risk HIGH as the drafts stood, MEDIUM after the proposed
+  edits; 33 and 25 edits proposed. New references proposed by both passes
+  go through a separate source check before they enter a manuscript
+  (`reviews/P1_NEWREFS.md` delivered; the Paper II check is running).
+- 2026-12-01T12:43:23Z. `fable/final-p1` @ `1fe5651`: seam remark (Remark 5.3, after
+  Corollary 5.2), positioning, citation order, bibliography corrections,
+  13 verified new references, declarations, release tag in place of the
+  commit placeholder. `python -m pytest` on the line: exit 0. PDF 29 pages.
+- 2026-12-01T12:43:23Z. `fable/final-p2` (uncommitted): rate section after
+  `sections/words`, `independent_check/p2_rate/check.py`, bibliography
+  corrections, abstract, keywords, MSC, footnote, acknowledgment, supplement
+  abstract. PDFs build: main 13 pages, supplement 15 pages.
+- 2026-12-01T12:43:23Z. `submission/build_packages.py` written and tried on the Paper II
+  line: the arXiv tarball compiles alone in an empty directory and gives
+  the same extracted text as the linked build.
