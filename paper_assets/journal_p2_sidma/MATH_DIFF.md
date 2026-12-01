@@ -1,5 +1,43 @@
 # Mathematical comparison
 
+## Final delivery, December 2026
+
+One theorem is new. Nothing else in the mathematics changes: the statements and proofs of Sections 2–4, Propositions 6.1 and 7.1 and the whole supplement body are the reviewed ones. [Executable comparison](../../tests/test_journal_p2_sidma.py) · [Task evidence](../../ops/TASK-20261201__final_delivery/EVIDENCE.md)
+
+### New Section 5: an explicit rate for quantile templates
+
+| Statement | Content | Class |
+| --- | --- | --- |
+| Theorem 5.1 (`thm:rate`) | For nondecreasing $Q:(0,1]\to[0,M]$ and $n\ge2$: $-M\le b_n^Q-nE\le\frac52M\sqrt{n\log_2n}$, with the two-parameter bound (5.2) | exact theorem for $n\ge2^{11}$ and $n\le33$; computer-certified finite result for $34\le n<2^{11}$ |
+| Corollary 5.2 (`cor:rate-ring`) | Ring radius; $R_p^*(n)=C_pn^{p+1}+O(n^{p+1/2}\sqrt{\log n})$ with explicit constants; arbitrary lists through the matched distance $W_n$ | proved corollary; inherits the computer-checked range |
+| Lemma 5.3 (`lem:rate-types`), Lemma 5.4 (`lem:rate-rounding`) | Type lists; dyadic rounding with at most $|d|/r+(k-1)\rho$ blocks | exact |
+| Remark 5.5 | Lower bound attained; the difference can be positive; boundedness and sharpness open | — |
+
+The [independent review](../../ops/TASK-20261201__final_delivery/reviews/REVIEW_RATE.md) accepted the theorem and its corollaries and required four changes to the draft section, all applied: the finite computation is bounded ($0\le\kappa\le\rho\le13$, $34\le n<2^{11}$, trivial bound for $n\le33$) and names its script; the section follows `sections/words`, where $R_p^*$ and $C_p$ are defined; “by at most” replaces “by less than” (case $M=0$); two sentences of the article that the theorem makes false or stale are reworded. Recommended changes applied: the monotonicity sentence for $L\ge11$, the completed proof of Lemma 5.3, renamed blocks and lists, and the remark that the example template is not a quantile function.
+
+The finite range is checked by [`independent_check/p2_rate/check.py`](../../independent_check/p2_rate/check.py) (standard library, integers only), written for the review without reading the generator in `research/fable_sprint_2026-11/rate/`. The regression test pins the statement, the ranges named in the proof and the imported labels, and replays the checker's arithmetic.
+
+Sections 5 and 6 of the earlier numbering are now Sections 6 and 7; Propositions 5.1 and 6.1 are now 6.1 and 7.1. All cross-references are automatic, including those of the supplement.
+
+### Sentences changed because of the theorem
+
+| Location | Before | After |
+| --- | --- | --- |
+| Abstract | — | one sentence on the rate; “every fixed positive power of the labels” gains “with error term $O(n^{p+1/2}\sqrt{\log n})$” |
+| §8.1, three sources of error | “Even for the quantile grid, the passage … uses the limit in Lemma 3.1.” | “For the quantile grid itself, Theorem 5.1 bounds the passage … by $\frac52M\sqrt{\log_2n/n}$.” |
+| §8, open questions | “subleading terms remain open” | “the true order of the subleading term remain[s] open” |
+| Data and code availability | — | repository URL and tag in print; pointer to the rate check; the supplementary ZIP named before the archive |
+
+### Changes outside the mathematics
+
+- **Bibliography** ([check](../../ops/TASK-20261201__final_delivery/reviews/P2_BIBCHECK.md)): `supnick` gains pages; `walters` gives series and volume instead of a DOI whose publisher page returns 404; self-archived sources print their URLs; the supplement entry for arXiv:2609.13630 carries the title of the arXiv record; issue numbers, editors and series added. Remark 6.2 quotes an Arb enclosure and now cites Arb.
+- **Editor-facing wording** ([report](../../ops/TASK-20261201__final_delivery/reviews/EDITOR_P2.md)): title footnote says what the earlier version covered and carries the funding line; “the preprint version of this article” replaces “the earlier uniform-profile paper”; “Paper I” is introduced where first used; the proof outline of Proposition 7.1 says “the supplement” instead of “S1”; keywords and two added MSC codes; the acknowledgment names the AI tools (author to approve).
+- **Positioning**: the introduction states the rate theorem and compares its order with the rate of Rhee and Talagrand for bin packing with random item sizes; “Related problems” names that analogue, the configuration linear program of Gilmore and Gomory, and the test problem of packing unequal disks; the stability bound of Section 3 is named as a Kantorovich (Wasserstein) distance; the subadditive lemma is attributed to Fekete. Eight references are added. Every clause about a cited work was checked against the source; two proposed references were left out because the clause about them could not be confirmed in the primary texts, and two clauses were reworded ([check](../../ops/TASK-20261201__final_delivery/reviews/P2_NEWREFS.md)).
+- **Supplement**: the project name leaves the abstract and the first sentence; one disclaimer sentence of the abstract becomes “The bound first appeared as Proposition 7 of the preprint arXiv:2609.13630.” The regression applies these three replacements to the frozen S1 text. No formula, statement or proof step of the supplement changes.
+- **Index of supplementary materials**: one justification sentence per item, as the journal asks.
+
+The sections below record earlier states of the article. Their statement numbers, counts and digests describe those states.
+
 ## SIDMA major revision
 
 The comparison below records the original format port. Its statement numbers, counts and hashes describe that historical article. The [referee baseline](https://github.com/falker47/ringmin/tree/b70e280203b8261814de2eb669ed752b2b31a86c/paper_assets/journal_p2_sidma) includes the subsequent proceedings-citation correction. The revised article reorders the proofs. Its [task evidence](../../ops/TASK-20261121__p2_sidma_major_revision/EVIDENCE.md) maps the revised results and verification to the referee's numbering. The supplement retains its standalone proof.

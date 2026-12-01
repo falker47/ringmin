@@ -37,3 +37,6 @@ jobs:
 
       - name: Verify Paper II bounded mathematics including LP and S1 controls
         run: python -I paper_assets/paper_ii_journal/verify_math.py --with-lp
+
+      - name: Verify the arithmetic of the rate theorem of Paper II
+        run: python -I -S -B independent_check/p2_rate/check.py
