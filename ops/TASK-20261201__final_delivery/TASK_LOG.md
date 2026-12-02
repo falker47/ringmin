@@ -160,3 +160,7 @@ Append-only. Times are UTC.
   and the table of `submission/AUTHOR_ACTIONS_IT.md` updated. No manuscript,
   package file or tag changed; `sha256sum -c submission/SHA256SUMS` gives
   20 of 20 OK.
+- 2026-12-02T08:39:55Z. The PDF that arXiv compiled for `2609.13630v4`, downloaded with the
+  author's approval: 14 pages; its extracted text equals that of
+  `submission/arxiv_p2_v4/main.pdf` apart from arXiv's stamp on page 1.
+  Recorded in EVIDENCE.md and in `knowledge/PUBLICATION_HISTORY.md`.

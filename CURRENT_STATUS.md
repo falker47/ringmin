@@ -50,12 +50,12 @@ Done in this task, with evidence in the dossier:
 - every test suite and verifier on the integrated tree.
 
 Paper II is public as arXiv:2609.13630v4 since the replacement of
-2026-12-01; the record is in
+2026-12-01, and the PDF that arXiv compiled has the text of the package
+PDF; the record is in
 [`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md).
 
-Not verified: the proof of the rate theorem by a human referee; the PDF
-that arXiv compiled for v4 against the package PDF; the builds of arXiv for
-Paper I and of Editorial Manager; the submission forms behind the
+Not verified: the proof of the rate theorem by a human referee; the builds
+of arXiv for Paper I and of Editorial Manager; the submission forms behind the
 logins; SIAM's AI policy page, which could not be read; other builds of the
 Windows Python alias. Supnick's 1957 paper was not read in full.
 

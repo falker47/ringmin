@@ -70,7 +70,9 @@ categories (`math.MG`, cross-list `cs.CG`), MSC classes and three ancillary
 files are those of [`submission/arxiv_p2_v4/`](../submission/arxiv_p2_v4/SUBMIT_HERE.md).
 The earlier title, *Minimum central circles: an effective characterization
 of the global asymptotic constant*, stays on v1 to v3. The PDF that arXiv
-compiled was not compared with the package PDF here.
+compiled has 14 pages and the same extracted text as the package PDF, apart
+from arXiv's stamp on the first page
+([evidence](../ops/TASK-20261201__final_delivery/EVIDENCE.md)).
 
 The packages are built from the `-r2` tags. Tags named `-r1` existed for a
 few hours on the same day and were deleted.

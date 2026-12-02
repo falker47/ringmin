@@ -318,6 +318,18 @@ commands, not hosted.
 | Reference [28] of Paper I | `pdftotext -layout submission/p1_jogo/main.pdf` shows the entry with the same title and the URL above; `https://doi.org/10.48550/arXiv.2609.13630` redirects (302) to the arXiv record |
 | Packages and tags | `sha256sum -c submission/SHA256SUMS`: 20 of 20 OK; both `-r2` tags on `368d173`, an ancestor of `main` |
 
-Not checked: the PDF that arXiv compiled for v4 against
-`submission/arxiv_p2_v4/main.pdf`; the arXiv API (`export.arxiv.org`
-answered 403); the listing or announcement mail of arXiv.
+Not checked: the arXiv API (`export.arxiv.org` answered 403); the listing
+or announcement mail of arXiv.
+
+### The PDF that arXiv compiled
+
+The author approved the download. Local comparison by this session.
+
+| Check | Evidence |
+|---|---|
+| File | `https://arxiv.org/pdf/2609.13630v4`, HTTP 200, 432839 bytes, SHA-256 `a74a0c05...9267543e` as served on 2026-12-02; creator `arXiv GenPDF` |
+| Pages | 14, as `submission/arxiv_p2_v4/main.pdf` |
+| Text | `pdftotext -layout` on both files, all whitespace removed, compared page by page: one difference, the stamp `arXiv:2609.13630v4 [math.MG] 1 Dec 2026` that arXiv prints on page 1 (35 characters of 31907) |
+
+This compares extracted text. It does not compare figures, fonts or
+layout, and it does not cover the ancillary files.
