@@ -8,10 +8,10 @@ Help: `sidma@siam.org`.
 **Before you start.**
 
 1. Read SIAM's AI policy at <https://epubs.siam.org/artificial-intelligence>
-   and compare it with [`AI_USE_STATEMENT_DRAFT.md`](AI_USE_STATEMENT_DRAFT.md).
-   The page could not be read by the tools used here (bot check). The
-   statement printed in the manuscript is the draft; if you change it, the
-   PDF has to be rebuilt.
+   and compare it with [`AI_USE_STATEMENT_DRAFT.md`](AI_USE_STATEMENT_DRAFT.md),
+   which summarizes what the page asks. The form makes you confirm that you
+   read and agree to it. If you change the printed statement, the PDF has
+   to be rebuilt.
 2. Download the PDF of the earlier version, which SIDMA asks to see:
    <https://arxiv.org/pdf/2609.13630v3>.
 3. Download the PDF of the companion paper, as an unpublished reference:
@@ -63,9 +63,10 @@ After the upload, review the files and press **Approve Files**.
 
 ## What is not checked here
 
-The form behind the login. The live pages
-`epubs.siam.org/journal/sidma/instructions-for-authors` and
-`epubs.siam.org/artificial-intelligence`, which answered with a bot check;
+The form behind the login. The live page
+`epubs.siam.org/journal/sidma/instructions-for-authors`, which answered
+with a bot check (the AI policy and the editorial policy were read in a
+browser on 2 December 2026);
 the facts used here come from the submission site, the editorial-policy
 page, an archived copy of SIAM's general author page (2 October 2025) and
 SIAM News of 1 May 2026. Whether a class newer than `siamart251216` exists.

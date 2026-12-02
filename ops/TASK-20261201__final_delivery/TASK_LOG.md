@@ -170,3 +170,10 @@ Append-only. Times are UTC.
   the README of the archive instead. Source and package copy updated on
   `main`, one line of `SHA256SUMS`; details in EVIDENCE.md. Nothing was
   submitted to the journal by this session.
+- 2026-12-02T10:46:28Z. SIAM's policy on artificial intelligence read in a browser for the
+  first time. It asks for the statement “The authors assume responsibility
+  for all content” with the report of AI use. The author approved the
+  change. Branch `delivery/r3`: last sentence of the Acknowledgment of
+  Paper II, tag name `paper-ii-sidma-r3` in the article, the test and the
+  package texts, a `--only p2-sidma` option of the package builder; PDF and
+  SIDMA package rebuilt. Paper I and the arXiv packages are not touched.

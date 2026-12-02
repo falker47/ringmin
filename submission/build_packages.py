@@ -22,6 +22,12 @@ dropped; the external-document link to the supplement is removed; and the
 two references to supplement theorems are printed with the numbers that the
 linked build produces. The script checks that the standalone arXiv build
 and the linked build without line numbers give the same extracted text.
+
+arxiv_p2_v4/ is the public version 4 of arXiv:2609.13630 and was built at
+tag paper-ii-sidma-r2. From tag paper-ii-sidma-r3 on, the article differs
+from that version in the Acknowledgment and in the tag it names, so the
+SIDMA package is built alone with `--only p2-sidma` and the tracked
+arxiv_p2_v4/ is left as uploaded.
 """
 import argparse
 import gzip
@@ -154,7 +160,7 @@ def source_members(stage, names):
     return [(name, (stage / name).read_bytes()) for name in names]
 
 
-def package_p2(out):
+def package_p2(out, arxiv=True):
     report = {}
     # SIDMA: review PDFs (line numbers), supplementary files, LaTeX source.
     with tempfile.TemporaryDirectory(prefix="ringmin-p2-review-") as folder:
@@ -174,6 +180,8 @@ def package_p2(out):
         names += sorted(f"figures/{p.name}" for p in (stage / "figures").iterdir())
         deterministic_zip(target / "latex_source.zip", source_members(stage, names))
         shutil.copytree(stage / "figures", target / "figures")
+    if not arxiv:
+        return report
 
     # arXiv: no line numbers; main.tex compiles alone; supplement as ancillary PDF.
     with tempfile.TemporaryDirectory(prefix="ringmin-p2-arxiv-") as folder:
@@ -282,7 +290,7 @@ def package_p1(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--only", choices=("p1", "p2"))
+    parser.add_argument("--only", choices=("p1", "p2", "p2-sidma"))
     arguments = parser.parse_args()
     destination = arguments.output_dir.resolve()
     if destination.exists() and any(destination.iterdir()):
@@ -290,7 +298,7 @@ if __name__ == "__main__":
     destination.mkdir(parents=True, exist_ok=True)
     summary = {}
     if arguments.only != "p1":
-        summary.update(package_p2(destination))
-    if arguments.only != "p2":
+        summary.update(package_p2(destination, arxiv=arguments.only != "p2-sidma"))
+    if arguments.only not in ("p2", "p2-sidma"):
         summary.update(package_p1(destination))
     print(json.dumps(summary, indent=2, sort_keys=True))

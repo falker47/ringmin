@@ -160,3 +160,19 @@ in Mathematical Reviews, as the journal asks; and the index of
 supplementary materials says that `s1_support.zip` is kept byte for byte
 from the earlier version. No sentence of the article or of the supplement
 changes.
+
+## Revision 3 of the release tag, 2 December 2026
+
+SIAM's [policy on artificial intelligence](https://epubs.siam.org/artificial-intelligence)
+(version 2.0, May 2026) asks that the report of AI use carry the statement
+“The authors assume responsibility for all content.” The last sentence of
+the Acknowledgment was “Responsibility for the mathematical statements and
+presentation rests with the author”; it is now “The author assumes
+responsibility for all content.” The repository links and the printed tag
+name of the article became `paper-ii-sidma-r3`. Nothing else in the article
+changes, and the supplement PDF is byte for byte the same.
+
+The public arXiv:2609.13630v4 was built at `paper-ii-sidma-r2` and keeps
+the earlier sentence and tag name. The index of supplementary materials now
+points to the README of `s1_support.zip` for the verification command,
+because the journal's submission site refuses a file that quotes it.

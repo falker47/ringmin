@@ -6,7 +6,7 @@ task=TASK-20261201__final_delivery
 mode=STRICT
 state=READY_FOR_REVIEW
 integration=PR #30, PR #32, PR #31 merged into main
-release_tags=paper-ii-sidma-r2, paper-i-jogo-r2
+release_tags=paper-ii-sidma-r3, paper-i-jogo-r2
 arxiv_public=2607.28654v4, 2609.13630v4
 observed_on=2026-12-02
 ```
@@ -54,10 +54,14 @@ Paper II is public as arXiv:2609.13630v4 since the replacement of
 PDF; the record is in
 [`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md).
 
+SIAM's policy on artificial intelligence was read on 2026-12-02. The
+Acknowledgment of Paper II now closes with the statement it asks for; this
+is revision 3 of the Paper II tag, and the public arXiv:2609.13630v4 keeps
+the earlier sentence.
+
 Not verified: the proof of the rate theorem by a human referee; the builds
-of arXiv for Paper I and of Editorial Manager; the submission forms behind the
-logins; SIAM's AI policy page, which could not be read; other builds of the
-Windows Python alias. Supnick's 1957 paper was not read in full.
+of arXiv for Paper I and of Editorial Manager; the JOGO submission form
+behind the login; other builds of the Windows Python alias. Supnick's 1957 paper was not read in full.
 
 No blocker inside the repository. The uploads need the author's accounts.
 The statements on the use of AI in both manuscripts are drafts for the

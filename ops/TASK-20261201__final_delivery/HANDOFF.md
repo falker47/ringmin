@@ -9,9 +9,10 @@ says when this was last true.
 | Item | State |
 |---|---|
 | `main` | contains PR #30 (integration), PR #32 (revision 2) and PR #31 (packages), each merged with a merge commit |
-| Tags `paper-ii-sidma-r2`, `paper-i-jogo-r2` | on `368d173`; the manuscripts and the packages name them |
+| Tags `paper-ii-sidma-r2`, `paper-i-jogo-r2` | on `368d173`. Paper I, its two packages and the public arXiv:2609.13630v4 name them |
+| Tag `paper-ii-sidma-r3` | on the merge commit of the revision-3 pull request; the SIDMA manuscript of Paper II and its package name it |
 | Tags `paper-ii-sidma-r1`, `paper-i-jogo-r1` | deleted in the history rewrite that the author authorized |
-| Packages | `submission/`, built from the `-r2` tags, except `p2_sidma/SMindex.html`, changed on `main` on 2026-12-02 (see EVIDENCE.md); `submission/SHA256SUMS` |
+| Packages | `submission/`: `p2_sidma/` built from `paper-ii-sidma-r3` with `--only p2-sidma`, the other three from the `-r2` tags; `submission/SHA256SUMS` |
 | Superseded PRs | #6, #8, #10, #11, #13–#18, #21, #22 closed with a pointer to #30; #4, #7, #9, #12, #25 marked merged by GitHub |
 | Branches | `integration/final-delivery`, `delivery/r2`, `delivery/packages` deleted in the same rewrite; no other branch deleted |
 
