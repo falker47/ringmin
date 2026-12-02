@@ -28,7 +28,7 @@ Help: `sidma@siam.org`.
 | Cover letter (PDF) | your PDF of `COVER_LETTER.md` |
 | Supplementary material | [`supplement.pdf`](supplement.pdf) — 15 pages |
 | Supplementary material | [`s1_support.zip`](s1_support.zip) |
-| Index of supplementary materials | [`SMindex.html`](SMindex.html) |
+| Index of supplementary materials | [`SMindex.html`](SMindex.html) — the submission site answers HTTP 403 to an index that quotes a shell command, so this one points to the README of the archive |
 | Previously circulated version | arXiv:2609.13630v3 PDF (step 2) |
 | Unpublished reference | arXiv:2607.28654v4 PDF (step 3) |
 

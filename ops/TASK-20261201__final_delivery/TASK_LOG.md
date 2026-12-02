@@ -164,3 +164,9 @@ Append-only. Times are UTC.
   author's approval: 14 pages; its extracted text equals that of
   `submission/arxiv_p2_v4/main.pdf` apart from arXiv's stamp on page 1.
   Recorded in EVIDENCE.md and in `knowledge/PUBLICATION_HISTORY.md`.
+- 2026-12-02T10:23:10Z. With the author logged in on SIDMA's site, the index of
+  supplementary materials of the package was refused (HTTP 403). The
+  sentence quoting a shell command was the cause; the index now points to
+  the README of the archive instead. Source and package copy updated on
+  `main`, one line of `SHA256SUMS`; details in EVIDENCE.md. Nothing was
+  submitted to the journal by this session.

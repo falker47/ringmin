@@ -333,3 +333,23 @@ The author approved the download. Local comparison by this session.
 
 This compares extracted text. It does not compare figures, fonts or
 layout, and it does not cover the ancillary files.
+
+## Follow-up, 2026-12-02: the index of supplementary materials
+
+Engineering fact, observed by this session on SIDMA's submission site with
+the author logged in.
+
+| Check | Evidence |
+|---|---|
+| Symptom | the site refused `SMindex.html` of the `-r2` package three times (once uploaded by the author by hand), and the same bytes named `.txt`: the upload request answers HTTP 403 and the page reports that the file could not be uploaded |
+| Cause | a copy that differs only in the sentence quoting the command `python -I -S verify.py` is accepted (HTTP 200). A copy with SIAM's template skeleton and that sentence unchanged is refused |
+| Change | the sentence now reads: run `verify.py` in `lower_supplement/` as its `README.md` describes. The command is on line 26 of that README inside `s1_support.zip`. The file also follows SIAM's template skeleton (`<html><body>`, no doctype or head). No other word changes |
+| Same bytes | the file the site serves back has 1757 bytes and SHA-256 `505d556e...80c1fb22`, equal to `submission/p2_sidma/SMindex.html` |
+| Scope | `paper_assets/journal_p2_sidma/SMindex.html` and `submission/p2_sidma/SMindex.html` change on `main`; one line of `submission/SHA256SUMS`. No manuscript, PDF, archive or tag changes; the arXiv packages do not contain this file |
+
+Consequence: `p2_sidma/SMindex.html` is the one package file that a build
+from tag `paper-ii-sidma-r2` does not reproduce. The other 19 checksums are
+unchanged.
+
+Not checked: which rule of the site's filter matched; only the sentence was
+isolated.
