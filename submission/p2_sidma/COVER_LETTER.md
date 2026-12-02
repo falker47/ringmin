@@ -49,7 +49,8 @@ four-block upper bound for C_* by a certified finite placement, which
 improves it, and (iv) adds the results for square radii. The lower bound
 for C_* is the one of the preprint, and its complete proof is in the
 supplement. A first-page footnote records this. Version 4 of the preprint
-is the present manuscript.
+is the present manuscript, except for the last sentence of the
+Acknowledgment and the name of the repository tag.
 
 Companion paper. arXiv:2607.28654 treats finite n: chain order and
 certified optima for 3 <= n <= 14. It is an unpublished preprint. I upload

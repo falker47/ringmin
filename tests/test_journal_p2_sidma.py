@@ -76,15 +76,19 @@ def test_protected_article_text():
         pattern = rf"\\label\{{{label}\}}(.*?)\\end\{{proposition\}}"
         assert re.search(pattern, new, re.S)[1] == re.search(pattern, old, re.S)[1]
 
-    # The acknowledgment names the AI tools; the rest of the reviewed sentence
-    # stays. The author approves this wording before submission.
+    # The acknowledgment names the AI tools and closes with the statement that
+    # SIAM's policy on artificial intelligence (version 2.0, May 2026) asks for,
+    # in the singular. The author approves this wording before submission.
     old_note = old.split(r"\section*{Acknowledgment}", 1)[1].split(r"\begin{thebibliography}", 1)[0]
     new_note = new.split(r"\section*{Acknowledgment}", 1)[1].split(r"\bibliographystyle{", 1)[0]
     old_note, new_note = " ".join(old_note.split()), " ".join(new_note.split())
     opening = "AI assistance was used for proof exploration"
     assert old_note.count(opening) == 1
+    closing = "Responsibility for the mathematical statements and presentation rests with the author."
+    assert old_note.count(closing) == 1 and old_note.endswith(closing)
     assert new_note == old_note.replace(
-        opening, "AI tools (OpenAI ChatGPT and Codex; Anthropic Claude) were used for proof exploration")
+        opening, "AI tools (OpenAI ChatGPT and Codex; Anthropic Claude) were used for proof exploration"
+    ).replace(closing, "The author assumes responsibility for all content.")
     assert AUTHOR_NOTE not in new
 
 
@@ -268,7 +272,7 @@ def test_submission_metadata_and_bibliographies():
     assert r"\url{https://github.com/falker47/ringmin} at tag" in main
 
 
-RELEASE_TAG = "paper-ii-sidma-r2"
+RELEASE_TAG = "paper-ii-sidma-r3"
 
 
 def test_repository_links_use_the_release_tag():

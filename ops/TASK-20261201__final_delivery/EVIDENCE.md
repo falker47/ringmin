@@ -353,3 +353,24 @@ unchanged.
 
 Not checked: which rule of the site's filter matched; only the sentence was
 isolated.
+
+## Follow-up, 2026-12-02: revision 3 of the Paper II tag
+
+Engineering fact. No mathematical statement changes.
+
+| Check | Evidence |
+|---|---|
+| Policy | <https://epubs.siam.org/artificial-intelligence>, version 2.0, effective May 2026, read in a browser by this session on 2026-12-02. It asks that the report of AI use carry the statement “The authors assume responsibility for all content.” |
+| Change in the article | `paper_assets/journal_p2_sidma/main.tex`: the last sentence of the Acknowledgment; five occurrences of the tag name, now `paper-ii-sidma-r3`. The author approved the sentence in the session |
+| PDF | `python paper_assets/journal_p2_sidma/build.py`: `main.pdf` 14 pages, `supplement.pdf` 15 pages and byte for byte as before. `pdftotext -layout` of the old and new `main.pdf` differ in the line with the tag name and in the Acknowledgment sentence, nowhere else |
+| Package | `python submission/build_packages.py --output-dir <empty folder> --only p2-sidma`: of the files of `p2_sidma/`, two checksums change, `main.pdf` (`1ea7edbe...d2fd5156`) and `latex_source.zip` (`7ba081c1...dd89c9d7`). `sha256sum -c submission/SHA256SUMS`: 20 of 20 OK |
+| Not rebuilt | `submission/arxiv_p2_v4/` (the public version 4, built at `-r2`), `submission/arxiv_p1_v5/`, `submission/p1_jogo/`; their 13 checksums are unchanged |
+| Tests | `python -m pytest tests/test_journal_p2_sidma.py tests/test_journal_p2_v4.py tests/test_journal_p1_jogo.py tests/test_journal_p1_v5.py tests/test_paper_ii_package.py`: 39 passed. Full suite, `python -m pytest`: exit code 0, 153 passed and 1 skipped by count of the progress marks |
+| Environment | Windows 11, Python 3.14.3, pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025); local, production-coupled |
+
+The regression test fixes the new Acknowledgment as the reviewed sentence
+with two replacements: the opening that names the tools and the closing
+statement. `test_repository_links_use_the_release_tag` requires every
+tagged link of the article to name `paper-ii-sidma-r3`.
+
+Not checked: how the journal's system renders the PDF; the JOGO form.

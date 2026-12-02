@@ -7,8 +7,12 @@ manuscript has to be rebuilt and the tag moved to a new revision.
 ## Printed in the manuscript
 
 > AI tools (OpenAI ChatGPT and Codex; Anthropic Claude) were used for proof
-> exploration, software, drafting and adversarial checks. Responsibility
-> for the mathematical statements and presentation rests with the author.
+> exploration, software, drafting and adversarial checks. The author
+> assumes responsibility for all content.
+
+The last sentence is the one SIAM's policy asks for, in the singular. It
+replaced “Responsibility for the mathematical statements and presentation
+rests with the author” on 2 December 2026 (tag `paper-ii-sidma-r3`).
 
 ## Tools actually used, as the repository records them
 
@@ -25,10 +29,14 @@ policy is the text to compare it with.
 
 ## What to check before approving
 
-- SIAM's policy page: <https://epubs.siam.org/artificial-intelligence>.
-  It could not be read here: the site answered with a bot check. A search
-  summary describes it as version 2.0, effective May 2026; that is not a
-  reading of the page.
+- SIAM's policy page: <https://epubs.siam.org/artificial-intelligence>,
+  version 2.0, effective May 2026, read on 2 December 2026. It asks for
+  three things. AI use is reported in the Acknowledgements or Declarations
+  together with the statement “The authors assume responsibility for all
+  content.” Authors must be able to defend every aspect of the submission
+  and are responsible for the correctness of all mathematical content.
+  Authors are expected to have read every work they cite. The first is a
+  matter of wording and is done above; the other two are yours to attest.
 - SIAM News, 1 May 2026, “A Contract of Trust: Artificial Intelligence
   Usage for SIAM Journal Submissions”:
   <https://www.siam.org/publications/siam-news/articles/a-contract-of-trust-artificial-intelligence-usage-for-siam-journal-submissions/>.
