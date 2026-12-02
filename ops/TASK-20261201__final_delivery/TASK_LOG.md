@@ -177,3 +177,9 @@ Append-only. Times are UTC.
   Paper II, tag name `paper-ii-sidma-r3` in the article, the test and the
   package texts, a `--only p2-sidma` option of the package builder; PDF and
   SIDMA package rebuilt. Paper I and the arXiv packages are not touched.
+- 2026-12-02T10:54:57Z. Pull request #33 merged with a merge commit, `bec5184`, after its
+  hosted checks passed. Annotated tag `paper-ii-sidma-r3` on it, pushed. A
+  clean clone of the tag rebuilds the seven files of `p2_sidma/` with the
+  tracked checksums; the four tagged links of the article resolve. The
+  article file of the journal draft was replaced by the new `main.pdf`;
+  the draft is not submitted.

@@ -374,3 +374,17 @@ statement. `test_repository_links_use_the_release_tag` requires every
 tagged link of the article to name `paper-ii-sidma-r3`.
 
 Not checked: how the journal's system renders the PDF; the JOGO form.
+
+### Merge, tag and build from the tag
+
+| Check | Evidence |
+|---|---|
+| Hosted checks | pull request #33, head `7ee8f27`: `CI` (push and pull request), `Paper II independent verification`, `Paper II quadratic lower bound` all completed with success, read with `gh pr checks 33` before the merge |
+| Merge | merge commit `bec5184`, parents `94b9c75` and `7ee8f27` |
+| Tag | annotated tag `paper-ii-sidma-r3`, object `546eb84`, on `bec5184`; `git ls-remote origin` shows both |
+| Build from the tag | `git clone --depth 1 --branch paper-ii-sidma-r3 https://github.com/falker47/ringmin` into an empty folder, then `python submission/build_packages.py --output-dir <empty folder> --only p2-sidma`: exit code 0, article 14 pages, supplement 15 pages; the seven files of `p2_sidma/` match the seven lines of `submission/SHA256SUMS` |
+| Tagged links of the article | the four addresses of the article that name `paper-ii-sidma-r3` (one under `raw/`, three under `tree/`) answer HTTP 200 |
+| Journal draft | the draft on SIDMA's submission site serves an article file of 430938 bytes with SHA-256 `1ea7edbe...d2fd5156`, equal to `submission/p2_sidma/main.pdf`. Nothing was submitted by this session |
+
+Not checked: hosted checks on the commit that records this section, which
+run after it is pushed.
