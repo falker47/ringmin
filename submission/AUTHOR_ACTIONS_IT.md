@@ -7,9 +7,9 @@ approvazioni, perché cambiano il PDF.
 | # | Gesto | Dove | Quando |
 |---|---|---|---|
 | 0 | Approva le due dichiarazioni sull'uso dell'AI | [Paper II](p2_sidma/AI_USE_STATEMENT_DRAFT.md), [Paper I](p1_jogo/AI_USE_STATEMENT_DRAFT.md) | subito |
-| 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | subito |
-| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | quando <https://arxiv.org/abs/2609.13630v4> è pubblico; prima solo togliendo una frase dalla lettera |
-| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | solo quando <https://arxiv.org/abs/2609.13630v4> è pubblico |
+| 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
+| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v4> è pubblico |
+| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
 
 ## 0. Le due dichiarazioni sull'uso dell'AI

@@ -151,3 +151,12 @@ Append-only. Times are UTC.
   with the same trees; the `-r1` tags and three working branches are
   deleted. Earlier entries of this log quote hashes from before the
   rewrite.
+
+- 2026-12-02T08:34:31Z. Follow-up named in the handoff. The arXiv abstract page of
+  `2609.13630v4` answers HTTP 200 and lists v4, dated 2026-12-01 18:34:40
+  UTC, as the latest version; its metadata are those of
+  `submission/arxiv_p2_v4/`. Reference [28] of Paper I resolves. Recorded
+  in `knowledge/PUBLICATION_HISTORY.md`; `CURRENT_STATUS.md`, the handoff
+  and the table of `submission/AUTHOR_ACTIONS_IT.md` updated. No manuscript,
+  package file or tag changed; `sha256sum -c submission/SHA256SUMS` gives
+  20 of 20 OK.

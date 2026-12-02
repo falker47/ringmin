@@ -48,19 +48,29 @@ not the recommended source for any future publication.
 
 ## Journal manuscripts and replacement packages, 2026-12-01
 
-**Status:** prepared, not submitted. Nothing below is a public arXiv
-version or a journal submission until the author uploads it.
+**Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
+below). The Paper I replacement and the two journal submissions are
+prepared; nothing in this repository records them as uploaded.
 
-| Paper | Public arXiv record on 2026-12-01 | Prepared manuscript | Target journal | Release tag |
+| Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
 | I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r2` |
-| II | [arXiv:2609.13630v3](https://arxiv.org/abs/2609.13630v3), *Minimum central circles: an effective characterization of the global asymptotic constant* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r2` |
+| II | [arXiv:2609.13630v4](https://arxiv.org/abs/2609.13630v4), *The minimum central circle for prescribed radius profiles* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r2` |
 
 The sources of the two public versions are in
 [`paper_assets/arxiv_replacements/`](../paper_assets/arxiv_replacements/README.md).
 The four upload packages and the author's remaining actions are in
 [`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cites Paper II
-as arXiv:2609.13630v4, so the Paper II replacement goes first.
+as arXiv:2609.13630v4, so the Paper II replacement went first.
+
+**Paper II, v4 public.** The arXiv abstract page read on 2026-12-02 lists
+`[v4] Tue, 1 Dec 2026 18:34:40 UTC (835 KB)` as the latest version, under
+the number the Paper I manuscript cites. Its title, abstract, comments,
+categories (`math.MG`, cross-list `cs.CG`), MSC classes and three ancillary
+files are those of [`submission/arxiv_p2_v4/`](../submission/arxiv_p2_v4/SUBMIT_HERE.md).
+The earlier title, *Minimum central circles: an effective characterization
+of the global asymptotic constant*, stays on v1 to v3. The PDF that arXiv
+compiled was not compared with the package PDF here.
 
 The packages are built from the `-r2` tags. Tags named `-r1` existed for a
 few hours on the same day and were deleted.

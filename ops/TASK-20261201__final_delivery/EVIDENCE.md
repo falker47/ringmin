@@ -302,3 +302,22 @@ Not done, and not possible from here: GitHub still serves the old commits
 by their hash and on the pages of PRs #30, #31 and #32, because it keeps
 the references of pull requests. Removing them needs a request to GitHub
 Support from the author's account.
+
+## Follow-up, 2026-12-02: arXiv:2609.13630v4 is public
+
+Engineering fact, read from arXiv's public pages by this session; local
+commands, not hosted.
+
+| Check | Evidence |
+|---|---|
+| Version number | `https://arxiv.org/abs/2609.13630v4` answers HTTP 200; its history ends with `[v4] Tue, 1 Dec 2026 18:34:40 UTC (835 KB)` and v4 is the version shown as current |
+| Title | *The minimum central circle for prescribed radius profiles*, as in `submission/arxiv_p2_v4/SUBMIT_HERE.md` |
+| Abstract | equal to `submission/arxiv_p2_v4/ABSTRACT.txt` after removing whitespace |
+| Comments, categories, MSC | comments equal to `COMMENTS.txt`; `math.MG` with cross-list `cs.CG`; `52C15, 52C26, 90C05, 05B40, 90C27` |
+| Ancillary files | `anc/README.txt`, `anc/s1_support.zip`, `anc/supplement.pdf` |
+| Reference [28] of Paper I | `pdftotext -layout submission/p1_jogo/main.pdf` shows the entry with the same title and the URL above; `https://doi.org/10.48550/arXiv.2609.13630` redirects (302) to the arXiv record |
+| Packages and tags | `sha256sum -c submission/SHA256SUMS`: 20 of 20 OK; both `-r2` tags on `368d173`, an ancestor of `main` |
+
+Not checked: the PDF that arXiv compiled for v4 against
+`submission/arxiv_p2_v4/main.pdf`; the arXiv API (`export.arxiv.org`
+answered 403); the listing or announcement mail of arXiv.

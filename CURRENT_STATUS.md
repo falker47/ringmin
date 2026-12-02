@@ -7,7 +7,8 @@ mode=STRICT
 state=READY_FOR_REVIEW
 integration=PR #30, PR #32, PR #31 merged into main
 release_tags=paper-ii-sidma-r2, paper-i-jogo-r2
-observed_on=2026-12-01
+arxiv_public=2607.28654v4, 2609.13630v4
+observed_on=2026-12-02
 ```
 
 ## Current task and scope
@@ -48,8 +49,13 @@ Done in this task, with evidence in the dossier:
   21 references added in this task clause by clause;
 - every test suite and verifier on the integrated tree.
 
-Not verified: the proof of the rate theorem by a human referee; the
-builds of arXiv and of Editorial Manager; the submission forms behind the
+Paper II is public as arXiv:2609.13630v4 since the replacement of
+2026-12-01; the record is in
+[`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md).
+
+Not verified: the proof of the rate theorem by a human referee; the PDF
+that arXiv compiled for v4 against the package PDF; the builds of arXiv for
+Paper I and of Editorial Manager; the submission forms behind the
 logins; SIAM's AI policy page, which could not be read; other builds of the
 Windows Python alias. Supnick's 1957 paper was not read in full.
 
@@ -62,7 +68,7 @@ above were made by independent agents, not by a human referee.
 
 ## Exactly one next atomic task
 
-After the author has replaced arXiv:2609.13630 with the package in
-`submission/arxiv_p2_v4/` and the new version is public, confirm that it is
-numbered v4, that reference [28] of Paper I resolves, and record the public
-version in `knowledge/PUBLICATION_HISTORY.md`.
+After the author has replaced arXiv:2607.28654 with the package in
+`submission/arxiv_p1_v5/` and the new version is public, confirm that it is
+numbered v5 and that its metadata are those of the package, and record the
+public version in `knowledge/PUBLICATION_HISTORY.md`.

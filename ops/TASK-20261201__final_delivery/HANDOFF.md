@@ -20,9 +20,9 @@ All gates of [PLAN.md](PLAN.md) have evidence in [EVIDENCE.md](EVIDENCE.md).
 ## What waits for the author
 
 [`submission/AUTHOR_ACTIONS_IT.md`](../../submission/AUTHOR_ACTIONS_IT.md):
-approve the two AI-use statements; replace Paper II on arXiv; submit Paper
-II to SIDMA; when arXiv:2609.13630v4 is public, replace Paper I on arXiv
-and submit it to JOGO.
+approve the two AI-use statements; submit Paper II to SIDMA; replace Paper
+I on arXiv and submit it to JOGO. The Paper II replacement is done:
+arXiv:2609.13630v4 is public.
 
 One thing the author has to know. Notes meant only for the author were
 written into this public repository by this task and later removed, first
@@ -42,10 +42,13 @@ checkout of the new tag and a new `SHA256SUMS`.
 
 ## Next atomic task
 
-After the author has replaced arXiv:2609.13630 and the new version is
-public, confirm that it is numbered v4, that reference [28] of Paper I
-resolves, and record the public version in
+Done on 2026-12-02: arXiv:2609.13630v4 is public and recorded in
 `knowledge/PUBLICATION_HISTORY.md`.
+
+Next: after the author has replaced arXiv:2607.28654 and the new version is
+public, confirm that it is numbered v5 and that its metadata are those of
+`submission/arxiv_p1_v5/`, and record the public version in the same
+ledger.
 
 ## Resume prompt
 
