@@ -49,9 +49,10 @@ not the recommended source for any future publication.
 ## Journal manuscripts and replacement packages, 2026-12-01
 
 **Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
-below), and its replacement by v5 is prepared. The Paper I replacement and
-the two journal submissions are prepared; nothing in this repository
-records them as uploaded.
+below). Its replacement by v5 was submitted on 2026-12-05 and awaits
+announcement; it is not public. The Paper I replacement and the two
+journal submissions are prepared; nothing in this repository records them
+as uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
@@ -74,6 +75,17 @@ of the global asymptotic constant*, stays on v1 to v3. The PDF that arXiv
 compiled has 14 pages and the same extracted text as the package PDF, apart
 from arXiv's stamp on the first page
 ([evidence](../ops/TASK-20261201__final_delivery/EVIDENCE.md)).
+
+**Paper II, v5 submitted, not yet announced.** On 2026-12-05 the
+replacement of 2609.13630 was submitted from the author's account with
+the tarball of [`submission/arxiv_p2_v5/`](../submission/arxiv_p2_v5/SUBMIT_HERE.md)
+alone (arXiv identifier of the submission `submit/8480306`, status
+“submitted”). Title, authors, abstract, categories, MSC classes and the
+license are those of v4; the comments are those of `COMMENTS.txt`. The
+preview PDF that arXiv compiled has 14 pages and the same text as the
+package PDF apart from arXiv's stamp, and arXiv lists the three ancillary
+files ([evidence](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md)).
+Its version number and announcement are not yet observed.
 
 The Paper I packages and `arxiv_p2_v4/` are built from the `-r2` tags;
 the public arXiv:2609.13630v4 keeps the text of `paper-ii-sidma-r2`.

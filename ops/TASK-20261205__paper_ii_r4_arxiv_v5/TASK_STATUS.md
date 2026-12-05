@@ -3,7 +3,7 @@
 ```text
 task=TASK-20261205__paper_ii_r4_arxiv_v5
 mode=STRICT
-state=IN_PROGRESS
+state=READY_FOR_REVIEW
 started_at=2026-12-05
 updated_at=2026-12-05
 ```
@@ -71,17 +71,36 @@ texts, checksums, ledgers and status.
 - [x] full test suite (154 passed, 1 skipped)
 - [x] independent review of the mathematical diff, report in `reviews/`
 - [x] pull request, merge commit, tag, rebuild from the tag, SHA-256 match
-- [ ] arXiv compilation compared with the package PDF; stop before submit
+- [x] arXiv compilation compared with the package PDF; stopped before submit,
+  submitted after the author's yes
 - [x] durable memory updated (`PUBLICATION_HISTORY.md`, one row of
   `GLOBAL_BOUNDS_ASYMPTOTICS.md`, `CURRENT_STATUS.md`)
 - [x] `git status --short`, complete diff, `git diff --check` (before the
   pull request)
-- [ ] state set to `READY_FOR_REVIEW`
+- [x] state set to `READY_FOR_REVIEW`
 
 ## Blockers
 
-None so far.
+None.
 
 ## Handoff
 
-Written at the end of the task.
+- Revision 4 is on `main` (merge commit `7bbb774`, tag
+  `paper-ii-sidma-r4`); the packages rebuilt from the tag equal the
+  tracked ones. The replacement of arXiv:2609.13630 was submitted on
+  2026-12-05 (`submit/8480306`) and awaits announcement; it is not public.
+- Next task: once arXiv announces it, confirm that it is v5 and that its
+  PDF, ancillary files and metadata are those of `submission/arxiv_p2_v5/`.
+- Reported to the author, not changed: Paper I cites Paper II as
+  arXiv:2609.13630v4 in `paper_assets/journal_p1_jogo/references.bib`
+  (entry `paper-ii`, reference [28] of the built PDFs and archives in
+  `submission/p1_jogo/` and `submission/arxiv_p1_v5/`),
+  `paper_assets/journal_p1_jogo/MATH_DIFF.md`,
+  `paper_assets/journal_p1_jogo/REFEREE_NOTES.md`,
+  `submission/p1_jogo/SUBMIT_HERE.md`, `submission/arxiv_p1_v5/SUBMIT_HERE.md`
+  and `submission/arxiv_p1_v5/REPLACEMENT_NOTE.md`.
+- Left as found: the symbol `d'` introduced and not used in the proof of
+  Lemma 5.4. For the law of Remark 5.5 the largest difference
+  `b_n - nE(mu)` is at `n = 2` (`47M/200`); the remark quotes `n = 10`.
+- No human referee has checked the proof of Theorem 5.1 or the new
+  sentences; the reviews are by AI agents.

@@ -83,3 +83,21 @@ Append entries; do not erase failed attempts or contradictory evidence.
   time of commit `c4244bb`. Commit `24a59fe` and the merge `7bbb774` are
   of 11:22. The order of the entries is right. Later headings take the
   time from the clock.
+
+## 2026-12-05 13:24 — arXiv replacement up to the final click
+
+- the author logged in; Replace on `2609.13630` opened `submit/8480306`.
+  Only the v5 tarball uploaded; arXiv compiled it (14 pages); its preview
+  PDF has the text of the package PDF apart from the stamp.
+- failure: arXiv refused the comments, 455 characters against a limit of
+  400. `COMMENTS.txt` shortened to 398 characters; the field filled from it.
+- stopped before Submit and showed the author the fields and the
+  comparison.
+
+## 2026-12-05 13:47 — Submission and records
+
+- on the author's yes, Submit; status “submitted”, awaiting announcement.
+- hosted checks read: all passed, including the two `test` jobs that were
+  running at the merge.
+- `PUBLICATION_HISTORY.md`, `CURRENT_STATUS.md`, `AUTHOR_ACTIONS_IT.md`,
+  `SUBMIT_HERE.md` and `EVIDENCE.md` record v5 as submitted, not public.

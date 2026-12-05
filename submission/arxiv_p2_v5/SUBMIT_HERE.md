@@ -27,7 +27,7 @@ ancillary files under `anc/`.
 | Title | `The minimum central circle for prescribed radius profiles` (unchanged) |
 | Authors | `Maurizio Falconi` (unchanged) |
 | Abstract | Paste [`ABSTRACT.txt`](ABSTRACT.txt), the abstract of v4. |
-| Comments | Paste [`COMMENTS.txt`](COMMENTS.txt). |
+| Comments | Paste [`COMMENTS.txt`](COMMENTS.txt) (398 characters; arXiv accepts at most 400). |
 | Primary category | `math.MG` (unchanged) |
 | Cross-list | `cs.CG` (unchanged) |
 | MSC class | `52C15, 52C26, 90C05, 05B40, 90C27` (unchanged) |

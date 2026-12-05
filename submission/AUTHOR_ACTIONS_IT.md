@@ -8,7 +8,7 @@ il PDF.
 |---|---|---|---|
 | 0 | Approva le due dichiarazioni sull'uso dell'AI | [Paper II](p2_sidma/AI_USE_STATEMENT_DRAFT.md), [Paper I](p1_jogo/AI_USE_STATEMENT_DRAFT.md) | subito |
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
-| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | pronta: Claude la carica dal tuo browser e invia solo dopo il tuo sì |
+| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **inviata** il 5 dicembre, in attesa di annuncio |
 | 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | quando <https://arxiv.org/abs/2609.13630v5> è pubblico |
 | 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
@@ -32,11 +32,11 @@ e i pacchetti rifatti.
 ## 1. arXiv, Paper II
 
 La v4 è pubblica dal 2 dicembre. La v5 porta su arXiv la revisione 4, cioè
-lo stesso articolo che va a SIDMA: carica solo
-`arxiv_p2_v5/arxiv_p2_v5_source.tar.gz`. Abstract, commenti e categorie
-sono in [`arxiv_p2_v5/SUBMIT_HERE.md`](arxiv_p2_v5/SUBMIT_HERE.md); titolo
-e abstract non cambiano. Quando arXiv mostra il suo PDF, confrontalo con
-`arxiv_p2_v5/main.pdf`: 14 pagine, senza numeri di riga.
+lo stesso articolo che va a SIDMA. È stata inviata il 5 dicembre dal tuo
+account con il solo `arxiv_p2_v5/arxiv_p2_v5_source.tar.gz` e i campi di
+[`arxiv_p2_v5/SUBMIT_HERE.md`](arxiv_p2_v5/SUBMIT_HERE.md); il PDF che arXiv
+ha compilato ha il testo di `arxiv_p2_v5/main.pdf`. Resta da vedere che
+esca come v5 con quei metadati.
 
 ## 2. SIDMA, Paper II
 

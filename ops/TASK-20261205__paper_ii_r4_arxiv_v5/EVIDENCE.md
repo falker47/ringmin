@@ -140,15 +140,38 @@ and `paper_assets/arxiv_replacements/` have no change.
 ## Residual uncertainty
 
 No human referee has checked the proof of Theorem 5.1 or the new
-sentences. arXiv's compilation is recorded below once it exists.
+sentences. arXiv's compilation is recorded below. The announced v5 is not
+yet observed: its version number, PDF and metadata are the next task.
 
 ## Merge, tag and build from the tag
 
 | Check | Evidence |
 |---|---|
-| Hosted checks | pull request #34, head `24a59fe`: `referee-check`, `quadratic-lower-bound` and `GitGuardian Security Checks` passed; the two `test` jobs were still running when the pull request was merged, and the `CI` and `Paper II LaTeX` runs on the merge commit were in progress when this section was written. Their outcome is not recorded here |
+| Hosted checks | pull request #34, head `24a59fe`: `referee-check`, `quadratic-lower-bound` and `GitGuardian Security Checks` passed before the merge; the two `test` jobs were still running when the pull request was merged. Read after the arXiv submission with `gh pr checks 34` and `gh run list --commit`: both `test` jobs passed, and the `CI` runs on `7bbb774`, `c4244bb`, `64d4456` and `Paper II LaTeX` on `7bbb774` completed with success |
 | Merge | merge commit `7bbb774`, parents `34a73ae` and `24a59fe`, made with `gh pr merge 34 --merge` |
 | Tag | annotated tag `paper-ii-sidma-r4`, object `38cce28`, on `7bbb774`; `git ls-remote origin` shows both |
 | Build from the tag | `git clone --depth 1 --branch paper-ii-sidma-r4 https://github.com/falker47/ringmin` into an empty folder, then `python submission/build_packages.py --output-dir <empty folder> --only p2`: exit code 0; SIDMA 14 + 15 pages; arXiv 14 + 15 pages, standalone 14; `SM1.1`, `SM13.1`. The ten files of `p2_sidma/` and `arxiv_p2_v5/` match their ten lines of `submission/SHA256SUMS` |
 | Same text without line numbers | `checks/compare_positions.py` on the two `main.pdf` built from the tag: exit code 0, 14 pages, 4669 chunks, 14 review banners, 465 + 67 line numbers, no other difference; one sum sign drawn in the text object of a line number |
 | Tagged links of the article | the four addresses that name `paper-ii-sidma-r4` (one under `raw/`, three under `tree/`) answer HTTP 200 |
+
+## arXiv replacement, v4 to v5
+
+Observed in the author's Chrome, logged in by the author, on 2026-12-05.
+
+| Check | Evidence |
+|---|---|
+| Start | `https://arxiv.org/user`: no replacement draft listed; Replace on `2609.13630` opened `submit/8480306`. License pre-selected and kept: arXiv.org perpetual, non-exclusive license 1.0. Contact data as stored, confirmed; Submittal Agreement accepted |
+| Upload | `submission/arxiv_p2_v5/arxiv_p2_v5_source.tar.gz` alone, on an empty file list. arXiv lists the 16 files of the tarball and the ancillary files `README.txt` (1 KB), `s1_support.zip` (396 KB), `supplement.pdf` (381 KB); in the tarball they are 643, 405651 and 390270 bytes, and `supplement.pdf` and `s1_support.zip` equal the package files by SHA-256 |
+| Review | compiler pdflatex, TeX Live 2025, top level `main.tex`, no file marked for deletion. Notice: `siamplain` missing; the `.bst` is not needed, since `main.bbl` is in the tarball |
+| Compilation | “Submission processed OK”; log: `Output written on main.pdf (14 pages, 428961 bytes)`, one package warning (`epstopdf`: shell escape not enabled) |
+| Preview PDF | `https://arxiv.org/submit/8480306/view`, HTTP 200, `application/pdf`, 434384 bytes, SHA-256 `642537eb5933651e34dc140eb7d775261badafd2b28b149e33473a1fdab2ed5b`, served unchanged after the metadata step. Downloaded for the comparison the task asks for |
+| Pages | 14, page size 486 × 720 pt, as `submission/arxiv_p2_v5/main.pdf` |
+| Text | `pdftotext` on both, whitespace removed, page by page: only page 1 differs, by the stamp `arXiv:submit/8480306 [math.MG] 5 Dec 2026` (37 characters); without it the texts are equal |
+| Positions | `checks/compare_positions.py` with the arXiv PDF as the first file: all 4669 chunks of the package PDF at the same position with the same text; the only extra chunks are the stamp |
+| Metadata | title, authors, abstract (SHA-256 of the field equal to `ABSTRACT.txt` without its final newline), MSC classes, empty report number, journal reference, DOI and ACM class: as filled in from v4, kept. Categories `math.MG`, cross-list `cs.CG` |
+| Comments | arXiv refused the 455 characters of the first `COMMENTS.txt` (“cannot be longer than 400 characters”). `COMMENTS.txt` was shortened on `main` to 398 characters (the example is named, not described; “Code and certificates” became “Code”); the field holds that text (same SHA-256) |
+| Submission | after the author's yes in the chat, Submit on the preview page; the account page shows “Article submitted” and `submit/8480306`, “Replacement of 2609.13630”, status “submitted”. Time of the click about 13:45 (Europe/Rome) |
+
+Not checked: the announced version, its number and its abstract page;
+arXiv's HTML conversion beyond its “Success” notice; figures and fonts of
+the PDF, which the text comparison does not cover.
