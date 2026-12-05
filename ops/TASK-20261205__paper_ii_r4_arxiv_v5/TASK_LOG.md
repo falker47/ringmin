@@ -74,3 +74,12 @@ Append entries; do not erase failed attempts or contradictory evidence.
   the tracked ones by SHA-256.
 - arXiv: `https://arxiv.org/user` in the author's Chrome shows the login
   page; the replacement waits for the author to log in.
+
+## 2026-12-05 11:25 — Correction of the times above
+
+- the times in the headings of this log were written by estimate. The four
+  entries headed 11:30, 11:50, 12:10 and 12:40 are later than the real
+  ones: everything they record happened before 11:25 (Europe/Rome), the
+  time of commit `c4244bb`. Commit `24a59fe` and the merge `7bbb774` are
+  of 11:22. The order of the entries is right. Later headings take the
+  time from the clock.
