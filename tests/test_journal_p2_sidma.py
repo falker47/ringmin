@@ -189,6 +189,68 @@ def test_rate_theorem_statement_and_its_arithmetic():
     assert upper11 < 2.44 < 2.5 < lower10
 
 
+def test_rate_section_revision_4():
+    # Revision 4 (2026-12-05) makes implicit steps of Section 5 explicit and adds
+    # an example to Remark 5.5, with the additions asked by the independent review
+    # (ops/TASK-20261205__paper_ii_r4_arxiv_v5/reviews/REVIEW_R4.md). The four statements and every label are those of
+    # revision 3: the digest below is that of the theorem, corollary and lemma
+    # environments at tag paper-ii-sidma-r3.
+    rate = read(SIDMA / "sections/rate.tex")
+    statements = "\n".join(f"{env}:{body}" for env, body in re.findall(
+        r"\\begin\{(theorem|corollary|lemma)\}(.*?)\\end\{\1\}", rate, re.S))
+    assert len(re.findall(r"\\begin\{(?:theorem|corollary|lemma)\}", rate)) == 4
+    assert sha256(statements.encode()).hexdigest() == \
+        "57604d0d41c374d6d0c1883481d43195ab4cf031a801b96ab0a15fc3df613f8b"
+    assert re.findall(r"\\label\{([^}]+)\}", rate) == [
+        "sec:rate", "thm:rate", "eq:rate", "eq:rate-two", "cor:rate-ring", "eq:rate-ring",
+        "lem:rate-types", "lem:rate-rounding", "eq:rate-finite"]
+
+    flat = " ".join(rate.split())
+    for added in (
+        r"Every block of $\mathcal F_l$ has $r2^{-l}$ points, so the coordinate sum of "
+        r"$\sum_Jh_Jc(J)$ is $r2^{-l}\sum_Jh_J$.",
+        r"so is $\Phi_l=\sum_Jf_J$. If the support is nonempty, $\Phi_l$ is smaller than its "
+        r"size; in every case $\Phi_l\le k-1$.",
+        "Independence leaves at most one support block per type",
+        r"Start from $d^{(0)}=d$ and $g^{(0)}=g$. Let "
+        r"$C_l=\sum_Jg^{(l)}_J\operatorname{ext}(J)$ and $C_{\rho+1}=0$; by $\Phi_\rho=0$ also "
+        r"$d^{(\rho+1)}=0$. Reduction does not increase the cost and "
+        r"$C_{l+1}\le\sum_Jf_J\operatorname{ext}(J)$, so the blocks selected at level "
+        r"$l$ cost at most $C_l-C_{l+1}$ and their count vectors sum to $d^{(l)}-d^{(l+1)}$. "
+        r"Summing over the levels gives total cost at most $C_0$ and total count vector $d$.",
+        r"These weights $g^{(l+1)}$ represent $d^{(l+1)}$ on $\mathcal F_{l+1}$ at cost at most",
+        r"Since $r/k$ is an integer, $T=\lceil n/r\rceil$, and hence $n\le Tr\le n+r-1$.",
+        r"so that $1\le k<\sqrt n\le r<2\sqrt n$ and $\rho<(L+2)/2$.",
+        r"The lower bound in~\eqref{eq:rate} is attained for the single atom $\delta_M$, that is, "
+        r"for $Q\equiv M$.",
+        r"The difference can also be positive for a law: for "
+        r"$\mu=\frac{49}{100}\delta_0+\frac12\delta_{M/4}+\frac1{100}\delta_M$, consecutive points "
+        r"of mark $M$ are at distance at least $M$, one point of mark $M/4$ fits between two of "
+        r"them, and every further point of mark $M/4$ adds at least $M/4$ to the span, exactly "
+        r"$M/4$ when placed between them. Hence for $t\ge2$ the quantile sample of size $100t$, "
+        r"with $t$ marks $M$ and $50t$ marks $M/4$, has span $(t-1)M+(49t+1)M/4$, and "
+        r"$E(\mu)=53M/400$. The sample of size $10$ has one mark $M$ and five marks $M/4$, so "
+        r"$b_{10}^{Q_\mu}=M/2+4\cdot M/4=3M/2$, and the difference at $n=10$ is $7M/40$.",
+    ):
+        assert flat.count(added) == 1, added
+    for removed in ("it is smaller than the size of the support",
+                    "Independence leaves one support block",
+                    "add the costs over the levels",
+                    r"This represents $d^{(l+1)}$",
+                    r"Since $T$ is the least integer",
+                    "attained by a single atom"):
+        assert removed not in flat, removed
+
+    # The exact check behind the example (R5 of the rate check), with M = 4.
+    check = runpy.run_path(str(ASSETS.parent / "independent_check" / "p2_rate" / "check.py"))
+    assert check["example_counts"](10) == (4, 5, 1)
+    assert check["line_span"]([0] * 4 + [1] * 5 + [4]) == 6 == check["example_span"](5, 1)
+    assert check["line_span"]([1, 1, 1, 4, 4, 4]) == 9 == check["example_span"](3, 3)
+    assert check["example_counts"](300) == (147, 150, 3)
+    assert 4 * check["example_span"](150, 3) == 4 * (53 * 3 - 3)
+    assert check["r5"]() == 109
+
+
 def test_figures_decimal_inputs_and_companion():
     assert read(SIDMA / "numbers.tex") == read(V4 / "numbers.tex")
     figures = sorted(p.name for p in (V4 / "figures").glob("*.pdf"))
@@ -272,7 +334,7 @@ def test_submission_metadata_and_bibliographies():
     assert r"\url{https://github.com/falker47/ringmin} at tag" in main
 
 
-RELEASE_TAG = "paper-ii-sidma-r3"
+RELEASE_TAG = "paper-ii-sidma-r4"
 
 
 def test_repository_links_use_the_release_tag():

@@ -84,8 +84,9 @@ such that $\sum_Jm_Jc(J)=d$,
 where $|d|$ is the coordinate sum of $d$.
 \end{lemma}
 \begin{proof}
-Let $h\ge0$ be weights on $\mathcal F_l$ with $\sum_Jh_Jc(J)=d'$. If the
-count vectors on the support of $h$ are linearly dependent, take $z\ne0$
+Let $h\ge0$ be weights on $\mathcal F_l$ with $\sum_Jh_Jc(J)=d'$. Every
+block of $\mathcal F_l$ has $r2^{-l}$ points, so the coordinate sum of
+$\sum_Jh_Jc(J)$ is $r2^{-l}\sum_Jh_J$. If the count vectors on the support of $h$ are linearly dependent, take $z\ne0$
 supported there with $\sum_Jz_Jc(J)=0$. Summing coordinates gives
 $\sum_Jz_J=0$, so $z$ has entries of both signs. Choose its sign so that
 $\sum_Jz_J\operatorname{ext}(J)\le0$ and move along $z$ until a weight
@@ -96,16 +97,22 @@ blocks, with linearly independent count vectors.
 Suppose $d^{(l)}\in\mathbb Z_{\ge0}^k$ has sum divisible by $r2^{-l}$ and
 $g^{(l)}\ge0$ on $\mathcal F_l$ represents it. Reduce its support to
 obtain $h$, put $m_J=\lfloor h_J\rfloor$ and $f_J=h_J-m_J$. Since
-$H_l=\sum_Jh_J=|d^{(l)}|2^l/r$ is an integer, so is $\Phi_l=\sum_Jf_J$; it
-is smaller than the size of the support, hence at most $k-1$. The remainder
+$H_l=\sum_Jh_J=|d^{(l)}|2^l/r$ is an integer, so is $\Phi_l=\sum_Jf_J$. If
+the support is nonempty, $\Phi_l$ is smaller than its size; in every case
+$\Phi_l\le k-1$. The remainder
 $d^{(l+1)}=\sum_Jf_Jc(J)$ is a nonnegative integer vector whose sum is
 divisible by $r2^{-l-1}$. If $l<\rho$, give both halves of each support
-block the weight $f_J$. This represents $d^{(l+1)}$ on $\mathcal F_{l+1}$
-at cost at most $\sum_Jf_J\operatorname{ext}(J)$ and with total weight
-$H_{l+1}=2\Phi_l$. At $l=\rho$ the blocks are single points with unit count
-vectors. Independence leaves one support block per type, so every $h_J$
-is an integer and $\Phi_\rho=0$. Start from $d^{(0)}=d$, $g^{(0)}=g$ and
-add the costs over the levels. Level $l$ contributes $H_l-\Phi_l$ blocks,
+block the weight $f_J$. These weights $g^{(l+1)}$ represent $d^{(l+1)}$ on
+$\mathcal F_{l+1}$ at cost at most $\sum_Jf_J\operatorname{ext}(J)$ and with
+total weight $H_{l+1}=2\Phi_l$. At $l=\rho$ the blocks are single points
+with unit count vectors. Independence leaves at most one support block per type, so every
+$h_J$ is an integer and $\Phi_\rho=0$. Start from $d^{(0)}=d$ and
+$g^{(0)}=g$. Let $C_l=\sum_Jg^{(l)}_J\operatorname{ext}(J)$ and
+$C_{\rho+1}=0$; by $\Phi_\rho=0$ also $d^{(\rho+1)}=0$. Reduction does not
+increase the cost and $C_{l+1}\le\sum_Jf_J\operatorname{ext}(J)$, so the
+blocks selected at level $l$ cost at most $C_l-C_{l+1}$ and their count
+vectors sum to $d^{(l)}-d^{(l+1)}$. Summing over the levels gives total cost at most $C_0$ and total count vector $d$.
+Level $l$ contributes $H_l-\Phi_l$ blocks,
 and $\sum_l(H_l-\Phi_l)=H_0+\Phi_0+\cdots+\Phi_{\rho-1}\le|d|/r+(k-1)\rho$.
 \end{proof}
 
@@ -128,7 +135,7 @@ at most $\lceil n/k\rceil\le Tr/k$ times, so the quantile sample of size
 $n$ is obtained from $\mathcal V_T$ by deletion and decrease. This proves
 \eqref{eq:rate-two}.
 
-Since $T$ is the least integer with $Tr/k\ge\lceil n/k\rceil$, we have
+Since $r/k$ is an integer, $T=\lceil n/r\rceil$, and hence
 $n\le Tr\le n+r-1$. With $0\le E\le M$, the right side
 of~\eqref{eq:rate-two} exceeds $nE$ by at most $M\,\mathcal B(n,\kappa,\rho)$,
 where
@@ -139,7 +146,7 @@ where
 is an integer. Let $L=\log_2n$ and suppose first that $L\ge11$. Take
 $\rho=\lceil L/2\rceil$ and the power of two $k$ with
 $c/\sqrt2<k\le c\sqrt2$, $c=\sqrt{2n/(L+2)}$, so that
-$1\le k<\sqrt n\le r$. Then $r+n/r\le\frac52\sqrt n$,
+$1\le k<\sqrt n\le r<2\sqrt n$ and $\rho<(L+2)/2$. Then $r+n/r\le\frac52\sqrt n$,
 $n/k+k\rho\le\frac32\sqrt{n(L+2)}$ and $r/k<2\sqrt{L+2}$. After division
 by $\sqrt{nL}$ these three bounds are $\frac52L^{-1/2}$,
 $\frac32\sqrt{1+2/L}$ and $2\sqrt{1+2/L}\,2^{-L/2}$. Each decreases in $L$,
@@ -160,11 +167,21 @@ and the quantile sample of $\mu$, then~\eqref{eq:rate}.
 \end{proof}
 
 \begin{remark}
-The lower bound in~\eqref{eq:rate} is attained by a single atom. The
-difference $b_n^Q-nE$ can be positive: for $Q=0$ on $(0,\frac12)$,
+The lower bound in~\eqref{eq:rate} is attained for the single atom
+$\delta_M$, that is, for $Q\equiv M$. The difference $b_n^Q-nE$ can be positive: for $Q=0$ on $(0,\frac12)$,
 $Q=M/4$ on $[\frac12,1)$ and $Q(1)=M$ it equals $M/4$ for every even $n$.
 This template is nondecreasing but not left-continuous, so it is not the
-quantile function of a law. We do not know whether the difference is
+quantile function of a law. The difference can also be positive for a
+law: for
+$\mu=\frac{49}{100}\delta_0+\frac12\delta_{M/4}+\frac1{100}\delta_M$,
+consecutive points of mark $M$ are at distance at least $M$, one point of
+mark $M/4$ fits between two of them, and every further point of mark $M/4$
+adds at least $M/4$ to the span, exactly $M/4$ when placed between them.
+Hence for $t\ge2$ the quantile sample of size $100t$, with $t$ marks $M$
+and $50t$ marks $M/4$, has span $(t-1)M+(49t+1)M/4$, and
+$E(\mu)=53M/400$. The sample of size $10$ has one mark $M$ and five marks
+$M/4$, so $b_{10}^{Q_\mu}=M/2+4\cdot M/4=3M/2$, and the difference at
+$n=10$ is $7M/40$. We do not know whether the difference is
 bounded above. The exponent and the logarithm in~\eqref{eq:rate} come from
 the selection argument and are not claimed to be sharp.
 \end{remark}

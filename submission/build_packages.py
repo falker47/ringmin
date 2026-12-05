@@ -7,7 +7,7 @@ Run from the repository root of a checkout of the release tag:
 The script writes four folders under the output directory:
 
     p2_sidma/      SIDMA upload: review PDFs, supplementary files, LaTeX source
-    arxiv_p2_v4/   arXiv replacement of 2609.13630: source tarball and preview
+    arxiv_p2_v5/   arXiv replacement of 2609.13630: source tarball and preview
     p1_jogo/       JOGO upload: PDF and the flat LaTeX source archive
     arxiv_p1_v5/   arXiv replacement of 2607.28654: source tarball and preview
 
@@ -23,11 +23,11 @@ two references to supplement theorems are printed with the numbers that the
 linked build produces. The script checks that the standalone arXiv build
 and the linked build without line numbers give the same extracted text.
 
-arxiv_p2_v4/ is the public version 4 of arXiv:2609.13630 and was built at
-tag paper-ii-sidma-r2. From tag paper-ii-sidma-r3 on, the article differs
-from that version in the Acknowledgment and in the tag it names, so the
-SIDMA package is built alone with `--only p2-sidma` and the tracked
-arxiv_p2_v4/ is left as uploaded.
+submission/arxiv_p2_v4/ is the public version 4 of arXiv:2609.13630, built
+at tag paper-ii-sidma-r2, and stays as uploaded; nothing here writes it.
+At tag paper-ii-sidma-r3 only the SIDMA package was rebuilt, with
+`--only p2-sidma`. From tag paper-ii-sidma-r4 on, p2_sidma/ and
+arxiv_p2_v5/ are built together (`--only p2`) and carry the same article.
 """
 import argparse
 import gzip
@@ -201,7 +201,7 @@ def package_p2(out, arxiv=True):
             main = main.replace(r"\ref{s1-" + label + "}", number)
             report[f"arxiv_p2_{label}"] = number
         assert "s1-" not in main
-        target = out / "arxiv_p2_v4"
+        target = out / "arxiv_p2_v5"
         with tempfile.TemporaryDirectory(prefix="ringmin-p2-arxiv-src-") as source_folder:
             src = Path(source_folder)
             write_text(src / "main.tex", main)
@@ -223,11 +223,11 @@ def package_p2(out, arxiv=True):
             write_text(src / "00README.json", json.dumps({"sources": sources, **ARXIV_README}, indent=3) + "\n")
             listing = sorted(p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file())
             target.mkdir(parents=True)
-            deterministic_tar_gz(target / "arxiv_p2_v4_source.tar.gz", source_members(src, listing))
+            deterministic_tar_gz(target / "arxiv_p2_v5_source.tar.gz", source_members(src, listing))
         # Compile exactly what the tarball holds, in an empty directory.
         with tempfile.TemporaryDirectory(prefix="ringmin-p2-arxiv-check-") as check_folder:
             check = Path(check_folder)
-            with tarfile.open(target / "arxiv_p2_v4_source.tar.gz") as archive:
+            with tarfile.open(target / "arxiv_p2_v5_source.tar.gz") as archive:
                 archive.extractall(check, filter="data")
             report["arxiv_p2_standalone_pages"] = latex("main", check)
             assert pdf_text(check / "main.pdf") == linked_text, "arXiv build differs from the linked build"
@@ -246,7 +246,7 @@ s1_support.zip   Arithmetic scripts, certificate and manifest for the lower boun
 
 The line certificates, the word-LP example and the rate check named in the
 section "Data and code availability" are in the repository
-https://github.com/falker47/ringmin at tag paper-ii-sidma-r2.
+https://github.com/falker47/ringmin at tag paper-ii-sidma-r4.
 """
 
 

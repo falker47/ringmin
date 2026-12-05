@@ -1,0 +1,64 @@
+# Task Log
+
+Append entries; do not erase failed attempts or contradictory evidence.
+
+## 2026-12-05 10:30 — Startup
+
+- repository HEAD: `34a73ae` on `main`, clean; branch `delivery/r4` created
+  from it.
+- files read: `AGENTS.md`, `CURRENT_STATUS.md`, the revision 3 commits
+  `7ee8f27`, `bec5184`, `34a73ae`, `sections/rate.tex`, `sections/law.tex`,
+  `check.py`, the Paper II tests, `build.py`, `build_packages.py`, the
+  `arxiv_p2_v4/` and `p2_sidma/` package texts, `PUBLICATION_HISTORY.md`,
+  the rate entry of `GLOBAL_BOUNDS_ASYMPTOTICS.md`.
+- task mode: STRICT (paper text, release tag, arXiv record).
+- expected delta: seven sentence-level edits proposed for Section 5 after a
+  line-by-line check of that section made in another session; each to be
+  rechecked here from scratch before it enters.
+
+## 2026-12-05 10:40 — Recheck of the proposed sentences
+
+- action: hand derivation of each sentence against the proof as written and
+  the definitions of Sections 2–3; exact simulations in
+  [`checks/`](checks/).
+- result: all seven sentences correct. Details and the hand proof of the
+  example are in [`EVIDENCE.md`](EVIDENCE.md).
+- side observation: for the law of the new example the largest difference
+  `b_n - nE` among `2 <= n <= 5000` is at `n = 2` (`47M/200`), larger than
+  the `7M/40` the remark quotes at `n = 10`; the remark's sentence stays
+  true as written.
+
+## 2026-12-05 10:50 — Edits and builds
+
+- `rate.tex`: the seven sentences, verbatim. `main.tex`: tag `-r4`.
+- `check.py`: R1 asserts `T = ceil(n/r)`; R5 added. Test added.
+- `build.py`: `main.pdf` 14 pages, supplement byte for byte unchanged.
+- `build_packages.py --only p2`: `p2_sidma/` and `arxiv_p2_v5/`; arXiv
+  supplement equal to that of v4.
+
+## 2026-12-05 11:30 — Independent review, first report
+
+- action: a Claude agent with a fresh context received the diff of
+  `rate.tex` and `check.py` against `main`, the article sources and a list
+  of questions, not the conclusions of this task.
+- result: every changed sentence correct; ACCEPT WITH CHANGES: name the
+  halved weights, cite the second fact of the cost step, justify the
+  example's spans, say in `check.py` what rests on the hand proof.
+- decision: the author chose to apply the changes.
+
+## 2026-12-05 11:50 — Additions and rebuild
+
+- `rate.tex`: the additions in the wording the review asked for (rows 4a,
+  8a–8c of `EVIDENCE.md`). `check.py`: docstring, the case `t = 1`,
+  `(b_n+M)/n >= 53M/400` for `2 <= n <= 2000`. Test updated.
+- `build.py` and `build_packages.py --only p2` again; `SHA256SUMS`
+  regenerated, 23 of 23 OK.
+- `checks/compare_positions.py`: a 0.2 pt tolerance for rounding of the
+  reported origin and digit-only leftovers counted as line numbers; exit 0.
+
+## 2026-12-05 12:10 — Independent review, second report
+
+- the same agent received the new diff: all three changes resolved;
+  ACCEPT. Both reports in [`reviews/REVIEW_R4.md`](reviews/REVIEW_R4.md).
+- `MATH_DIFF.md`, `REPLACEMENT_NOTE.md`, `EVIDENCE.md`, `CURRENT_STATUS.md`
+  updated with the additions and the new hashes.

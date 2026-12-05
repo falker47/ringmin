@@ -23,7 +23,9 @@ rests with the author” on 2 December 2026 (tag `paper-ii-sidma-r3`).
 
 The rate theorem of Section 5 was first drafted by Claude. An independent
 Claude agent then reviewed the proof and recomputed the finite range with
-its own code. No human other than you has checked that proof. Whether the
+its own code. The wording changes of revision 4 (5 December 2026) were
+checked again by Claude and by a second independent Claude agent. No human
+other than you has checked that proof. Whether the
 printed statement should say more about this is your decision, and SIAM's
 policy is the text to compare it with.
 

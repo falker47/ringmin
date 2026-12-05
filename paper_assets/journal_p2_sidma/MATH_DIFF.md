@@ -176,3 +176,36 @@ The public arXiv:2609.13630v4 was built at `paper-ii-sidma-r2` and keeps
 the earlier sentence and tag name. The index of supplementary materials now
 points to the README of `s1_support.zip` for the verification command,
 because the journal's submission site refuses a file that quotes it.
+
+## Revision 4 of the release tag, 5 December 2026
+
+Section 5 writes out steps that the proofs left implicit and adds one
+example. The statements of Theorem 5.1, Corollary 5.2 and Lemmas 5.3 and
+5.4, their numbers and every label are those of revision 3; the
+[comparison test](../../tests/test_journal_p2_sidma.py) pins them by digest.
+
+| Place | Change |
+| --- | --- |
+| Proof of Lemma 5.4 | Every block of $\mathcal F_l$ has $r2^{-l}$ points, so the coordinate sum of $\sum_Jh_Jc(J)$ is $r2^{-l}\sum_Jh_J$; this is what the next sentences use. |
+| Proof of Lemma 5.4 | “it is smaller than the size of the support, hence at most $k-1$” becomes “If the support is nonempty, $\Phi_l$ is smaller than its size; in every case $\Phi_l\le k-1$”: the support can be empty. At the last level, independence leaves *at most* one support block per type. |
+| Proof of Lemma 5.4 | The halved weights are named $g^{(l+1)}$. “add the costs over the levels” is written out with $C_l=\sum_Jg^{(l)}_J\operatorname{ext}(J)$ and $C_{\rho+1}=0$: reduction does not increase the cost and $C_{l+1}\le\sum_Jf_J\operatorname{ext}(J)$, so the blocks selected at level $l$ cost at most $C_l-C_{l+1}$ and their count vectors sum to $d^{(l)}-d^{(l+1)}$, with $d^{(\rho+1)}=0$. |
+| Proof of Theorem 5.1 | $T=\lceil n/r\rceil$ because $r/k$ is an integer, which gives $n\le Tr\le n+r-1$ directly. |
+| Proof of Theorem 5.1 | $r<2\sqrt n$ and $\rho<(L+2)/2$ are stated where $r+n/r\le\frac52\sqrt n$ and $n/k+k\rho\le\frac32\sqrt{n(L+2)}$ use them. |
+| Remark 5.5 | The lower bound is attained for $\delta_M$, that is, for $Q\equiv M$ (other single atoms do not attain it). A law can also have a positive difference: for $\mu=\frac{49}{100}\delta_0+\frac12\delta_{M/4}+\frac1{100}\delta_M$ the sample of size $100t$, $t\ge2$, has span $(t-1)M+(49t+1)M/4$, so $E(\mu)=53M/400$, and $b_{10}^{Q_\mu}=M/2+4\cdot M/4=3M/2$, so $b_{10}^{Q_\mu}-10E(\mu)=7M/40$. The remark gives the cost argument in one sentence. |
+| Data and code availability | The tag name and the repository links become `paper-ii-sidma-r4`. |
+
+Classification: the new sentences of the proofs are steps of the exact
+proof; the example is an exact result, with a hand proof of the least span
+of lists of marks in $\{0,M/4,M\}$ and an exact check, R5 of
+[`independent_check/p2_rate/check.py`](../../independent_check/p2_rate/check.py),
+which also asserts $T=\lceil n/r\rceil$ in R1. An
+[independent review](../../ops/TASK-20261205__paper_ii_r4_arxiv_v5/reviews/REVIEW_R4.md)
+of the diff found every sentence correct and asked for the names
+$g^{(l+1)}$, the bound $C_{l+1}\le\sum_Jf_J\operatorname{ext}(J)$ and the
+spans of the example to be stated; they are. The supplement PDF is byte
+for byte the same.
+
+arXiv:2609.13630v5 is built from this revision, so the version on arXiv
+and the manuscript for the journal carry the same article; v4 stays as
+built at `paper-ii-sidma-r2`. Evidence:
+[task dossier](../../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md).

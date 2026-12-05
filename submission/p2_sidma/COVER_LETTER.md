@@ -48,9 +48,9 @@ uniform one, (ii) adds the explicit rate, (iii) replaces the earlier
 four-block upper bound for C_* by a certified finite placement, which
 improves it, and (iv) adds the results for square radii. The lower bound
 for C_* is the one of the preprint, and its complete proof is in the
-supplement. A first-page footnote records this. Version 4 of the preprint
-is the present manuscript, except for the last sentence of the
-Acknowledgment and the name of the repository tag.
+supplement. A first-page footnote records this. Version 5 of the preprint
+is the present manuscript; version 4 differs from it in a few proof steps
+of Section 5, one example and the Acknowledgment.
 
 Companion paper. arXiv:2607.28654 treats finite n: chain order and
 certified optima for 3 <= n <= 14. It is an unpublished preprint. I upload
@@ -81,10 +81,10 @@ Independent researcher, Parma, Italy
 
 Notes for the author, not part of the letter.
 
-- “Version 4 of the preprint is the present manuscript” is true only once
-  arXiv has announced the replacement in `../arxiv_p2_v4/`, which takes a
+- “Version 5 of the preprint is the present manuscript” is true only once
+  arXiv has announced the replacement in `../arxiv_p2_v5/`, which takes a
   working day or more after the upload. If you submit to SIDMA before
-  <https://arxiv.org/abs/2609.13630v4> opens, delete that sentence.
+  <https://arxiv.org/abs/2609.13630v5> opens, delete that sentence.
 - The sentence on the companion paper says “unpublished preprint”. If
   Paper I is under review at a journal when you send this letter, say so.
 - Before you make the PDF, remove the heading “Cover letter: DRAFT…” and
