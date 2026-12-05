@@ -49,13 +49,14 @@ not the recommended source for any future publication.
 ## Journal manuscripts and replacement packages, 2026-12-01
 
 **Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
-below). The Paper I replacement and the two journal submissions are
-prepared; nothing in this repository records them as uploaded.
+below), and its replacement by v5 is prepared. The Paper I replacement and
+the two journal submissions are prepared; nothing in this repository
+records them as uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
 | I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r2` |
-| II | [arXiv:2609.13630v4](https://arxiv.org/abs/2609.13630v4), *The minimum central circle for prescribed radius profiles* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r3` |
+| II | [arXiv:2609.13630v4](https://arxiv.org/abs/2609.13630v4), *The minimum central circle for prescribed radius profiles* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r4` |
 
 The sources of the two public versions are in
 [`paper_assets/arxiv_replacements/`](../paper_assets/arxiv_replacements/README.md).
@@ -74,13 +75,19 @@ compiled has 14 pages and the same extracted text as the package PDF, apart
 from arXiv's stamp on the first page
 ([evidence](../ops/TASK-20261201__final_delivery/EVIDENCE.md)).
 
-The packages are built from the `-r2` tags, except the SIDMA package of
-Paper II, built from `paper-ii-sidma-r3`. Revision 3 changes the last
-sentence of the Acknowledgment of Paper II to the statement that SIAM's
-policy on artificial intelligence asks for, and the tag the article names;
-the public arXiv:2609.13630v4 was built at `-r2` and keeps the earlier
-sentence. Tags named `-r1` existed for a few hours on 2026-12-01 and were
-deleted.
+The Paper I packages and `arxiv_p2_v4/` are built from the `-r2` tags;
+the public arXiv:2609.13630v4 keeps the text of `paper-ii-sidma-r2`.
+Revision 3 of Paper II changed the last sentence of the Acknowledgment to
+the statement that SIAM's policy on artificial intelligence asks for.
+Revision 4 writes out steps that the proofs of Section 5 left implicit and
+adds an example to Remark 5.5; no statement changes
+([comparison](../paper_assets/journal_p2_sidma/MATH_DIFF.md)). The SIDMA
+package and the arXiv package
+[`submission/arxiv_p2_v5/`](../submission/arxiv_p2_v5/SUBMIT_HERE.md) are
+both built from `paper-ii-sidma-r4`, so that v5 and the journal manuscript
+carry the same article
+([evidence](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md)). Tags
+named `-r1` existed for a few hours on 2026-12-01 and were deleted.
 
 The public versions are not rewritten by this. Each `MATH_DIFF.md` lists
 what the prepared manuscript changes; the

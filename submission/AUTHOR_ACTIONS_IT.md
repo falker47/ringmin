@@ -1,14 +1,15 @@
 # Cosa resta da fare a te
 
-Quattro caricamenti, in quest'ordine. Paper I cita la nuova versione di
-Paper II, quindi Paper II va per primo. Prima di tutto ci sono due
-approvazioni, perché cambiano il PDF.
+Cinque caricamenti, in quest'ordine. Paper I cita Paper II come v4, che
+è già pubblica. Prima di tutto ci sono due approvazioni, perché cambiano
+il PDF.
 
 | # | Gesto | Dove | Quando |
 |---|---|---|---|
 | 0 | Approva le due dichiarazioni sull'uso dell'AI | [Paper II](p2_sidma/AI_USE_STATEMENT_DRAFT.md), [Paper I](p1_jogo/AI_USE_STATEMENT_DRAFT.md) | subito |
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
-| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v4> è pubblico |
+| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | pronta: Claude la carica dal tuo browser e invia solo dopo il tuo sì |
+| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | quando <https://arxiv.org/abs/2609.13630v5> è pubblico |
 | 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
 
@@ -19,19 +20,23 @@ Anthropic Claude. Se lo approvi così, non c'è altro da fare. Se vuoi
 cambiarlo, dimmelo prima di caricare qualsiasi cosa: il PDF va ricostruito
 e i pacchetti rifatti.
 
-- Per SIAM leggi la pagina <https://epubs.siam.org/artificial-intelligence>.
-  Da qui non è stato possibile leggerla.
+- La pagina di SIAM <https://epubs.siam.org/artificial-intelligence> è
+  stata letta il 2 dicembre 2026; la frase che chiede è nel PDF dalla
+  revisione 3.
 - Il teorema del tasso (Sezione 5 di Paper II) è stato scritto da Claude e
-  rivisto da un altro agente Claude indipendente. Nessun essere umano oltre
-  a te ne ha controllato la dimostrazione. Decidi tu se la dichiarazione
-  deve dirlo in modo più esplicito.
+  rivisto da un altro agente Claude indipendente; le modifiche della
+  revisione 4 le ha riviste un secondo agente indipendente. Nessun essere
+  umano oltre a te ne ha controllato la dimostrazione. Decidi tu se la
+  dichiarazione deve dirlo in modo più esplicito.
 
 ## 1. arXiv, Paper II
 
-Carica solo `arxiv_p2_v4/arxiv_p2_v4_source.tar.gz`. Titolo, abstract,
-commenti e categorie sono in [`arxiv_p2_v4/SUBMIT_HERE.md`](arxiv_p2_v4/SUBMIT_HERE.md).
-Il titolo cambia. Quando arXiv mostra il suo PDF, confrontalo con
-`arxiv_p2_v4/main.pdf`: 14 pagine, senza numeri di riga.
+La v4 è pubblica dal 2 dicembre. La v5 porta su arXiv la revisione 4, cioè
+lo stesso articolo che va a SIDMA: carica solo
+`arxiv_p2_v5/arxiv_p2_v5_source.tar.gz`. Abstract, commenti e categorie
+sono in [`arxiv_p2_v5/SUBMIT_HERE.md`](arxiv_p2_v5/SUBMIT_HERE.md); titolo
+e abstract non cambiano. Quando arXiv mostra il suo PDF, confrontalo con
+`arxiv_p2_v5/main.pdf`: 14 pagine, senza numeri di riga.
 
 ## 2. SIDMA, Paper II
 
@@ -39,7 +44,7 @@ Prima scarica i due PDF che SIDMA chiede di vedere:
 <https://arxiv.org/pdf/2609.13630v3> e <https://arxiv.org/pdf/2607.28654v4>.
 Poi completa la [lettera](p2_sidma/COVER_LETTER.md) (data, firma, eventuali
 editor suggeriti), togli l'intestazione “DRAFT” e il blocco di note in
-fondo, e salvala in PDF. La lettera dice che la versione 4 del preprint
+fondo, e salvala in PDF. La lettera dice che la versione 5 del preprint
 coincide con il manoscritto: è vero solo dopo l'annuncio di arXiv, che
 arriva almeno un giorno lavorativo dopo il caricamento. Se invii prima,
 togli quella frase. I file da caricare e i valori dei campi
@@ -48,9 +53,9 @@ postale e telefono li metti tu.
 
 ## 3. arXiv, Paper I
 
-Controlla che la sostituzione del passo 1 sia uscita come **v4**. Se arXiv
-le ha dato un altro numero, fermati e dimmelo: la voce `paper-ii` della
-bibliografia va corretta. Poi carica solo
+Paper I cita Paper II come arXiv:2609.13630v4, che resta corretta: la v5
+ha gli stessi enunciati. Se preferisci che citi la v5, serve una revisione
+del tag di Paper I: dimmelo prima di caricare. Poi carica solo
 `arxiv_p1_v5/arxiv_p1_v5_source.tar.gz` con i campi di
 [`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Anche qui il
 titolo cambia.
@@ -86,6 +91,6 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
 - La compilazione di arXiv e quella di Editorial Manager.
 - I moduli dietro il login dei due sistemi di sottomissione.
 - La dimostrazione del teorema del tasso da parte di un revisore umano.
-- La pagina di SIAM sulla policy AI.
 
-Il resto è in [`../ops/TASK-20261201__final_delivery/EVIDENCE.md`](../ops/TASK-20261201__final_delivery/EVIDENCE.md).
+Il resto è in [`../ops/TASK-20261201__final_delivery/EVIDENCE.md`](../ops/TASK-20261201__final_delivery/EVIDENCE.md)
+e, per la revisione 4 e la v5, in [`../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md`](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md).

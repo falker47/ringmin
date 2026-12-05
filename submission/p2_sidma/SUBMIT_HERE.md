@@ -50,7 +50,7 @@ the author instructions list; paste each where the form asks for it.
 | E-mail | the address printed on the first page of `main.pdf` |
 | Postal address, telephone | yours; not stored in this repository |
 | ORCID | yours, if you have one |
-| Abstract | Paste [`../arxiv_p2_v4/ABSTRACT.txt`](../arxiv_p2_v4/ABSTRACT.txt) (about 200 words by a plain count; limit 250). It is the abstract of the PDF. |
+| Abstract | Paste [`../arxiv_p2_v5/ABSTRACT.txt`](../arxiv_p2_v5/ABSTRACT.txt) (about 200 words by a plain count; limit 250). It is the abstract of the PDF. |
 | Keywords | `packing of unequal disks, optimal ordering, combinatorial optimization, linear programming, limit law, convergence rate, computer-assisted bounds` |
 | MSC codes | `52C15, 52C26, 90C05, 05B40, 90C27` |
 | Suggested Associate Editors or referees | optional; see [`SUGGESTED_REVIEWERS.md`](SUGGESTED_REVIEWERS.md) |

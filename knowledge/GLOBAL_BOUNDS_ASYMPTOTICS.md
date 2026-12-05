@@ -1302,8 +1302,10 @@ symbolic rank/identity checks and finite diagnostics are recorded in
 
 **Recorded:** 2026-12-01. **Source of every statement below:**
 `paper_assets/journal_p2_sidma/` (`main.tex`, `sections/`, `supplement.tex`)
-at tag `paper-ii-sidma-r2`. Statement numbers are those of that PDF. This
-entry indexes the results; the manuscript holds the proofs.
+at tag `paper-ii-sidma-r2`; Remark 5.5 and the proofs of Section 5 as
+reworded at `paper-ii-sidma-r4`, with the same statements. Statement
+numbers are those of that PDF. This entry indexes the results; the
+manuscript holds the proofs.
 
 | Claim | Class | Evidence |
 |---|---|---|
@@ -1311,6 +1313,7 @@ entry indexes the results; the manuscript holds the proofs.
 | Theorem 4.1: with `k` quantile types and words of length `r`, a finite LP encloses `E(mu)/pi` within `M(1/k+1/r)/pi` | exact theorem | written proof, Section 4; worked LP example replayed by `independent_check/p2_lp_example` |
 | Theorem 5.1: for nondecreasing `Q:(0,1]->[0,M]` and `n>=2`, `-M <= b_n^Q - nE <= (5/2) M sqrt(n log2 n)` | exact theorem for `n>=2^11` and `n<=33`; computer-certified finite result for `34<=n<2^11` | written proof, Section 5; `independent_check/p2_rate/check.py`; independent review accepted on 2026-12-01 (`ops/TASK-20261201__final_delivery/reviews/REVIEW_RATE.md`) |
 | Corollary 5.2: `R_p^*(n) = C_p n^(p+1) + O(n^(p+1/2) sqrt(log n))` for fixed `p>0`, with `-(1+1/pi) n^p <= R_p^*(n) - C_p n^(p+1) <= ((5/2) sqrt(n log2 n)+1) n^p/pi`, `n>=3` | proved corollary; inherits the computer-checked range | same |
+| Remark 5.5: the lower bound `-M` is attained for `Q = M` (the law `delta_M`); for `mu = (49/100) delta_0 + (1/2) delta_{M/4} + (1/100) delta_M`, `E(mu) = 53M/400` and `b_10^{Q_mu} - 10 E(mu) = 7M/40 > 0`, so the difference can be positive for a law | exact (worked example) | written argument, Remark 5.5; least span of lists in `{0, M/4, M}` proved by hand and checked exhaustively on small lists, `independent_check/p2_rate/check.py` R5 (`ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md`) |
 | Proposition 6.1: `C_* < 0.140958576058` and `C_2 < 0.088581212993` | computer-certified finite results turned into bounds on the limits by the infimum formula of Lemma 3.1 | `paper_assets/line_upper/` (all 5,118,400 pairs of each certificate in integers); re-verified from scratch on 2026-12-01 (`reviews/RECHECK_P2.md`) |
 | Proposition 7.1: `C_* >= C_term + eta_width`, enclosed in `(0.14056946887766098063257, 0.14056946887766098063392)` | exact theorem with exact directed arithmetic | supplement, Theorem SM1.1; independent proof check of November 2026 (`docs/referee/proofcheck-2026-11.md`) |
 | Supplement, Theorem SM13.1: `C_2 >= (434+4 sqrt 2)/(1587 pi)` | exact theorem | written proof; re-derived on 2026-12-01 (`reviews/RECHECK_P2.md`) |
