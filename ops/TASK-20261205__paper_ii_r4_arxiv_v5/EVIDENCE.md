@@ -141,3 +141,14 @@ and `paper_assets/arxiv_replacements/` have no change.
 
 No human referee has checked the proof of Theorem 5.1 or the new
 sentences. arXiv's compilation is recorded below once it exists.
+
+## Merge, tag and build from the tag
+
+| Check | Evidence |
+|---|---|
+| Hosted checks | pull request #34, head `24a59fe`: `referee-check`, `quadratic-lower-bound` and `GitGuardian Security Checks` passed; the two `test` jobs were still running when the pull request was merged, and the `CI` and `Paper II LaTeX` runs on the merge commit were in progress when this section was written. Their outcome is not recorded here |
+| Merge | merge commit `7bbb774`, parents `34a73ae` and `24a59fe`, made with `gh pr merge 34 --merge` |
+| Tag | annotated tag `paper-ii-sidma-r4`, object `38cce28`, on `7bbb774`; `git ls-remote origin` shows both |
+| Build from the tag | `git clone --depth 1 --branch paper-ii-sidma-r4 https://github.com/falker47/ringmin` into an empty folder, then `python submission/build_packages.py --output-dir <empty folder> --only p2`: exit code 0; SIDMA 14 + 15 pages; arXiv 14 + 15 pages, standalone 14; `SM1.1`, `SM13.1`. The ten files of `p2_sidma/` and `arxiv_p2_v5/` match their ten lines of `submission/SHA256SUMS` |
+| Same text without line numbers | `checks/compare_positions.py` on the two `main.pdf` built from the tag: exit code 0, 14 pages, 4669 chunks, 14 review banners, 465 + 67 line numbers, no other difference; one sum sign drawn in the text object of a line number |
+| Tagged links of the article | the four addresses that name `paper-ii-sidma-r4` (one under `raw/`, three under `tree/`) answer HTTP 200 |

@@ -70,7 +70,7 @@ texts, checksums, ledgers and status.
 - [x] `check.py` and the Paper II tests run
 - [x] full test suite (154 passed, 1 skipped)
 - [x] independent review of the mathematical diff, report in `reviews/`
-- [ ] pull request, merge commit, tag, rebuild from the tag, SHA-256 match
+- [x] pull request, merge commit, tag, rebuild from the tag, SHA-256 match
 - [ ] arXiv compilation compared with the package PDF; stop before submit
 - [x] durable memory updated (`PUBLICATION_HISTORY.md`, one row of
   `GLOBAL_BOUNDS_ASYMPTOTICS.md`, `CURRENT_STATUS.md`)

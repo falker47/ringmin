@@ -62,3 +62,15 @@ Append entries; do not erase failed attempts or contradictory evidence.
   ACCEPT. Both reports in [`reviews/REVIEW_R4.md`](reviews/REVIEW_R4.md).
 - `MATH_DIFF.md`, `REPLACEMENT_NOTE.md`, `EVIDENCE.md`, `CURRENT_STATUS.md`
   updated with the additions and the new hashes.
+
+## 2026-12-05 12:40 — Pull request, merge, tag, build from the tag
+
+- commit `24a59fe` on `delivery/r4`, pushed; pull request #34; merged with
+  a merge commit, `7bbb774`; annotated tag `paper-ii-sidma-r4` on it,
+  pushed. No force-push.
+- the two hosted `test` jobs had not finished at the merge; the local suite
+  had passed. Recorded as not checked in `EVIDENCE.md`.
+- clean clone of the tag, `build_packages.py --only p2`: ten files equal to
+  the tracked ones by SHA-256.
+- arXiv: `https://arxiv.org/user` in the author's Chrome shows the login
+  page; the replacement waits for the author to log in.
