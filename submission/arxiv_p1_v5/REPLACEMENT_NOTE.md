@@ -23,8 +23,9 @@ The manuscript is the one prepared for the Journal of Global Optimization.
 Its text equals the JOGO PDF.
 
 Reference [28] cites arXiv:2609.13630v5, the version on the arXiv page on
-2026-12-09. Create and push the tag `paper-i-jogo-r3` before the upload:
-Remark 5.3 and Section 10 send the reader to it.
+2026-12-09. Remark 5.3 and Section 10 send the reader to the tag
+`paper-i-jogo-r3`, which exists on the remote since 2026-12-09 (commit
+`55d16bf`).
 
 Verification behind this version: [evidence of the final delivery](../../ops/TASK-20261201__final_delivery/EVIDENCE.md),
 [evidence of revision 3](../../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md).

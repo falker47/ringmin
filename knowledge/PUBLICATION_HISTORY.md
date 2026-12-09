@@ -57,7 +57,7 @@ as uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
-| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r3`, to be created by the author for revision 3 of 2026-12-09; `paper-i-jogo-r2` names revision 2 |
+| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r3` for revision 3 of 2026-12-09; `paper-i-jogo-r2` names revision 2 |
 | II | [arXiv:2609.13630v4](https://arxiv.org/abs/2609.13630v4), *The minimum central circle for prescribed radius profiles* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r4` |
 
 The sources of the two public versions are in
@@ -104,8 +104,12 @@ cited as arXiv:2609.13630v5. No theorem statement, hypothesis, table body
 or constant changes
 ([comparison](../paper_assets/journal_p1_jogo/MATH_DIFF.md#revision-3-december-2026),
 [evidence](../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md)). Both Paper I
-packages are rebuilt from these sources; the tag `paper-i-jogo-r3` does not
-exist until the author creates it.
+packages are rebuilt from these sources. The annotated tag
+`paper-i-jogo-r3` exists on the remote since 2026-12-09, on commit
+`55d16bf` of `main`. The two Paper I packages built from a clean clone of
+the tag are byte-identical to the tracked ones: ten files, ten equal
+SHA-256 digests, on the machine that built the tracked ones
+([evidence](../ops/TASK-20261209__paper_i_r3_tag_rebuild/EVIDENCE.md)).
 
 `arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I
 packages until revision 3 (from `paper-i-jogo-r2`);

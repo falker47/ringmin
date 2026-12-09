@@ -1,9 +1,9 @@
 # Journal of Global Optimization: Paper I
 
 Reference [28] cites Paper II as <https://arxiv.org/abs/2609.13630v5>,
-which was the version on the arXiv page on 2026-12-09. **Before you
-submit**, create and push the tag `paper-i-jogo-r3`: Remark 5.3 and
-Section 10 send the reader to it.
+which was the version on the arXiv page on 2026-12-09. Remark 5.3 and
+Section 10 send the reader to the tag `paper-i-jogo-r3`, which exists on
+the remote since 2026-12-09 (commit `55d16bf`).
 
 **Where.** <https://www.editorialmanager.com/jogo/> (Editorial Manager;
 log in or register as Author, then “Submit New Manuscript”). Submission

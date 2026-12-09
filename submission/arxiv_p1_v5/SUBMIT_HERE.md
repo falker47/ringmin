@@ -2,8 +2,9 @@
 
 Reference [28] of this version cites <https://arxiv.org/abs/2609.13630v5>,
 which was the version on the arXiv page of Paper II on 2026-12-09.
-**Before the upload**, create and push the tag `paper-i-jogo-r3`:
-Remark 5.3, Section 10 and the comments field send the reader to it.
+Remark 5.3, Section 10 and the comments field send the reader to the tag
+`paper-i-jogo-r3`, which exists on the remote since 2026-12-09 (commit
+`55d16bf`).
 
 **Where.** Log in at <https://arxiv.org/user>, find `2607.28654` under
 “Articles You Own” and use its **Replace** action. Help page:

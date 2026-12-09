@@ -10,7 +10,7 @@ ci sono due approvazioni, perché cambiano il PDF.
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
 | 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 sulla pagina arXiv, vista il 2026-12-09 |
 | 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> risulta pubblico (visto il 2026-12-09) |
-| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | dopo aver creato il tag `paper-i-jogo-r3` (sezione 3) |
+| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora: il tag `paper-i-jogo-r3` esiste dal 2026-12-09 (sezione 3) |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
 
 ## 0. Le due dichiarazioni sull'uso dell'AI
@@ -56,15 +56,12 @@ postale e telefono li metti tu.
 
 La revisione 3 di Paper I cita Paper II come arXiv:2609.13630v5. Il
 manoscritto rimanda al tag `paper-i-jogo-r3` (Osservazione 5.3 e Sezione
-10), che non esiste ancora: crealo sul commit di `main` che contiene questa
-revisione e pubblicalo.
+10). Il tag esiste sul remoto dal 9 dicembre 2026, sul commit `55d16bf` di
+`main`, e i due pacchetti ricostruiti da un clone del tag sono identici
+byte per byte a quelli tracciati
+([prove](../ops/TASK-20261209__paper_i_r3_tag_rebuild/EVIDENCE.md)).
 
-```console
-git tag -a paper-i-jogo-r3 -m "Paper I, JOGO manuscript, revision 3"
-git push origin paper-i-jogo-r3
-```
-
-Poi carica solo
+Carica solo
 `arxiv_p1_v5/arxiv_p1_v5_source.tar.gz` con i campi di
 [`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Anche qui il
 titolo cambia.
