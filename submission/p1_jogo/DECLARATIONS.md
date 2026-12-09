@@ -34,13 +34,13 @@
 
 ## Where the data and code are
 
-Repository <https://github.com/falker47/ringmin>, tag `paper-i-jogo-r2`.
+Repository <https://github.com/falker47/ringmin>, tag `paper-i-jogo-r3`.
 
 | Item | Location at the tag |
 |---|---|
 | Original linear certificate and its verifier | `verify_global_brackets.py`, `reproducibility/global_brackets/`; also commit `6c16af422d1cb38641c62d43b6e0e547921b9ba9` and the Zenodo record <https://doi.org/10.5281/zenodo.22849826> |
 | General-radii generator, verifier and 24 certificates | `paper_assets/general_radii/` |
-| Proof notes and interval certificate named in Remark 5.3 | `research/SUPNICK_SEAM_SEQUENCES.md`, `research/RADIUS4_SEAM_ONSET.md` to `research/RADIUS6_SEAM_ONSET.md`, `research/fable_sprint_2026-11/seam/` |
+| Proof notes and interval certificate named in Remark 5.3 | `research/SUPNICK_SEAM_SEQUENCES.md`, `research/RADIUS4_SEAM_ONSET.md` to `research/RADIUS6_SEAM_ONSET.md`, `research/seam_onset_certificate/` |
 
 The Zenodo record was made before the general-radii files existed, so it
 does not contain the 24 certificates behind the square-radius table. They

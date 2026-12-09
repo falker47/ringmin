@@ -49,21 +49,23 @@ not the recommended source for any future publication.
 ## Journal manuscripts and replacement packages, 2026-12-01
 
 **Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
-below). Its replacement by v5 was submitted on 2026-12-05 and awaits
-announcement; it is not public. The Paper I replacement and the two
+below). Its replacement by v5 was submitted on 2026-12-05; the arXiv
+abstract page read on 2026-12-09 lists v5 as the latest version (see
+below). The Paper I replacement and the two
 journal submissions are prepared; nothing in this repository records them
 as uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
-| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r2` |
+| I | [arXiv:2607.28654v4](https://arxiv.org/abs/2607.28654v4), *Minimum central circles: chain order, seam obstructions, and exact finite certification* | [`paper_assets/journal_p1_jogo/`](../paper_assets/journal_p1_jogo/MATH_DIFF.md), *Exact global bounds for minimum central circles with prescribed integer radii* | Journal of Global Optimization | `paper-i-jogo-r3`, to be created by the author for revision 3 of 2026-12-09; `paper-i-jogo-r2` names revision 2 |
 | II | [arXiv:2609.13630v4](https://arxiv.org/abs/2609.13630v4), *The minimum central circle for prescribed radius profiles* | [`paper_assets/journal_p2_sidma/`](../paper_assets/journal_p2_sidma/MATH_DIFF.md), *The minimum central circle for prescribed radius profiles* | SIAM Journal on Discrete Mathematics | `paper-ii-sidma-r4` |
 
 The sources of the two public versions are in
 [`paper_assets/arxiv_replacements/`](../paper_assets/arxiv_replacements/README.md).
 The four upload packages and the author's remaining actions are in
-[`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cites Paper II
-as arXiv:2609.13630v4, so the Paper II replacement went first.
+[`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cited Paper II
+as arXiv:2609.13630v4 through revision 2 and cites v5 from revision 3, so
+the Paper II replacements went first.
 
 **Paper II, v4 public.** The arXiv abstract page read on 2026-12-02 lists
 `[v4] Tue, 1 Dec 2026 18:34:40 UTC (835 KB)` as the latest version, under
@@ -76,7 +78,7 @@ compiled has 14 pages and the same extracted text as the package PDF, apart
 from arXiv's stamp on the first page
 ([evidence](../ops/TASK-20261201__final_delivery/EVIDENCE.md)).
 
-**Paper II, v5 submitted, not yet announced.** On 2026-12-05 the
+**Paper II, v5 submitted on 2026-12-05, listed on 2026-12-09.** On 2026-12-05 the
 replacement of 2609.13630 was submitted from the author's account with
 the tarball of [`submission/arxiv_p2_v5/`](../submission/arxiv_p2_v5/SUBMIT_HERE.md)
 alone (arXiv identifier of the submission `submit/8480306`, status
@@ -85,9 +87,28 @@ license are those of v4; the comments are those of `COMMENTS.txt`. The
 preview PDF that arXiv compiled has 14 pages and the same text as the
 package PDF apart from arXiv's stamp, and arXiv lists the three ancillary
 files ([evidence](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md)).
-Its version number and announcement are not yet observed.
+The arXiv abstract page read on 2026-12-09 lists
+`[v5] Sat, 5 Dec 2026 12:46:29 UTC` as the latest version, under the same
+title. The PDF, the ancillary files and the other metadata of v5 were not
+compared with the package in that reading
+([log](../ops/TASK-20261209__paper_i_jogo_r3/TASK_LOG.md)).
 
-The Paper I packages and `arxiv_p2_v4/` are built from the `-r2` tags;
+**Paper I, revision 3 (2026-12-09).** The prepared manuscript proves the
+tour theorem it uses in a new Appendix D, under the four-point condition
+on distinct indices; Remark 5.3 says what a reader can rerun (the interval
+certificate for `k <= 5000`, now in `research/seam_onset_certificate/`) and
+names the notes with the proof for every `k` as outside the paper; a new
+Section 6.6 says how the endpoints were found and what the computation
+costs; Appendix A uses theorem and lemma environments; the companion is
+cited as arXiv:2609.13630v5. No theorem statement, hypothesis, table body
+or constant changes
+([comparison](../paper_assets/journal_p1_jogo/MATH_DIFF.md#revision-3-december-2026),
+[evidence](../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md)). Both Paper I
+packages are rebuilt from these sources; the tag `paper-i-jogo-r3` does not
+exist until the author creates it.
+
+`arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I
+packages until revision 3 (from `paper-i-jogo-r2`);
 the public arXiv:2609.13630v4 keeps the text of `paper-ii-sidma-r2`.
 Revision 3 of Paper II changed the last sentence of the Acknowledgment to
 the statement that SIAM's policy on artificial intelligence asks for.

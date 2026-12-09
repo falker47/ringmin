@@ -66,13 +66,13 @@ two routes overlap on `4325 <= k <= 5000`.
 
 ## 3. Certificate and verification
 
-`seam/seam_certificate.json` holds 18,910 records
+`research/seam_onset_certificate/seam_certificate.json` holds 18,910 records
 `(k, n, lo, hi, sign)`: the two onset records of every `k <= 5000` and the
 full window `k+2 <= n <= 4k+60` for `k <= 60`. `lo < hi` are decimal
-rationals proposed by a float64 generator (`seam/seam_generate.py`, numpy
+rationals proposed by a float64 generator (`seam_generate.py` in the same folder, numpy
 and Brent's method). The generator is not trusted.
 
-`seam/seam_verify.py` (python-flint 0.9.0, Arb balls at 128 bits) proves for
+`seam_verify.py` (python-flint 0.9.0, Arb balls at 128 bits) proves for
 each record:
 
 - **S1** the cycle rebuilt from the rank rule is a cyclic arrangement of
@@ -88,7 +88,7 @@ It then extracts the unique sign change of each `k` and compares it with
 `(k, n) = (5000, 20006)`; the working radius of the balls is many orders
 smaller.
 
-`seam/seam_verify_stdlib.py` is a second verifier for the onset records of
+`seam_verify_stdlib.py` is a second verifier for the onset records of
 `k <= 100`. It uses only `fractions.Fraction`: `cos(theta) = 1 - 2q` is
 rational, each angle is enclosed by proving
 `cos(l) > 1 - 2q > cos(u)` with Taylor partial sums, `pi` is enclosed by

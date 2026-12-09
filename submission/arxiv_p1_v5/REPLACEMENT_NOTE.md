@@ -9,10 +9,11 @@ obstructions, and exact finite certification”.
 | Title | Minimum central circles: chain order, seam obstructions, and exact finite certification | Exact global bounds for minimum central circles with prescribed integer radii |
 | Certified brackets | radii $1,\ldots,n$, $3\le n\le14$, width $10^{-11}$ | the same twelve brackets, reproduced by a second implementation, and twelve brackets for radii $1^2,\ldots,n^2$ |
 | Certification method | radii $1,\ldots,n$ | any finite list of at least three distinct positive integer radii (Section 6, Appendix C) |
-| Chain order | Supnick's tour for radii $1,\ldots,n$ | stated for arbitrary distinct positive radii (Theorem 3.2, with $N\ge3$) |
-| Seam criterion | $k=1,2,3$ | $k=1,2,3$, unchanged; Remark 5.3 records, without proof, the law for every $k$ and where its proof is |
-| Companion constants | as in Paper II v3 | as in Paper II v4, including the bounds for square radii |
+| Chain order | Supnick's tour for radii $1,\ldots,n$ | stated for arbitrary distinct positive radii (Theorem 3.2, with $N\ge3$); the tour theorem is proved in Appendix D under the four-point condition on distinct indices |
+| Seam criterion | $k=1,2,3$ | $k=1,2,3$, unchanged; Remark 5.3 records, without proof, the law for every $k$, the interval certificate for $k\le5000$ and the notes that hold its proof |
+| Companion constants | as in Paper II v3 | as in Paper II v5, including the bounds for square radii |
 | Related work | discrete geometry | adds the global-optimization literature on circle packing and exact certificates |
+| Computation | not described | Section 6.6: how the endpoints and witness orders were found, run times, and why the tables stop at $n=14$ |
 | Class | article | Springer `sn-jnl` |
 
 Nothing that v4 claims is withdrawn. The twelve linear brackets, the chain
@@ -21,7 +22,9 @@ theorem and the seam theorem are the same statements.
 The manuscript is the one prepared for the Journal of Global Optimization.
 Its text equals the JOGO PDF.
 
-Upload this only after Paper II v4 is public: reference [28] cites
-arXiv:2609.13630v4.
+Reference [28] cites arXiv:2609.13630v5, the version on the arXiv page on
+2026-12-09. Create and push the tag `paper-i-jogo-r3` before the upload:
+Remark 5.3 and Section 10 send the reader to it.
 
-Verification behind this version: [evidence](../../ops/TASK-20261201__final_delivery/EVIDENCE.md).
+Verification behind this version: [evidence of the final delivery](../../ops/TASK-20261201__final_delivery/EVIDENCE.md),
+[evidence of revision 3](../../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md).

@@ -34,8 +34,11 @@ python -m pytest independent_check/fable_proofcheck -q
 ```
 
 Observed on Windows 11, Python 3.14.3, python-flint 0.9.0, sympy 1.14.0:
-Paper I 40 checks and 6 controls in about 35 s; Paper II 20 checks and
-8 controls in about 10 s.
+Paper I 44 checks and 8 controls in about 45 s; Paper II 20 checks and
+8 controls in about 10 s. From revision 3 of the Paper I manuscript,
+`P1-S8` to `P1-S11` and the controls `P1-X7`, `P1-X8` follow its Appendix D
+(Supnick's maximum tour under the four-point condition on distinct
+indices) step by step.
 
 ## What a result means
 

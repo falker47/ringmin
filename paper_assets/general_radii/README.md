@@ -13,7 +13,7 @@ python -I -S verify_global_brackets.py
 python -m pytest tests/test_general_radii.py
 ```
 
-A verified file prints `PASS`, its size $n$ and the full number of cyclic-order classes. A failed proof exits nonzero with a reason. The original Paper I verifier remains a separate regression.
+A verified file prints `PASS`, its size $n$ and the full number of cyclic-order classes. A failed proof exits nonzero with a reason. The original Paper I verifier remains a separate regression. On 2026-12-09, under Windows 11 and CPython 3.14.3, two runs of the first command took 7.3 s and 7.4 s of wall-clock time, and two runs of the third took 3.9 s and 4.1 s.
 
 ## Exact endpoints
 

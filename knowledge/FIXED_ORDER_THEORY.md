@@ -210,7 +210,7 @@ recomputed 109 exact gates and found no error and no gap
 (`ops/TASK-20261201__final_delivery/reviews/REVIEW_SEAM.md`). A separate
 interval certificate confirms `s_1=8`, `s_k=4k+5` (`2<=k<=5`) and
 `s_k=4k+6` (`6<=k<=5000`) as a computer-certified finite result
-(`research/fable_sprint_2026-11/seam/`, Arb at 128 bits, exact rationals
+(`research/seam_onset_certificate/`, Arb at 128 bits, exact rationals
 for `k<=100`); the reviewer recomputed it with its own code. The JOGO draft
 of Paper I states the law in Remark 5.3 without proof and keeps
 `k=1,2,3` in its theorem.

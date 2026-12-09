@@ -1,14 +1,14 @@
 # Mathematical comparison with the integrated draft
 
-The mathematical text, table contents, figure captions and plotted data agree with the integrated Paper I at commit `040d301e600acc12430f76333ec3243268dd3d3e`, apart from the wording changes listed under [Editorial and typesetting changes](#editorial-and-typesetting-changes). The comparison covers all nine scientific sections and all three appendices, including ordinary prose between displays. The section [Final delivery, December 2026](#final-delivery-december-2026) lists the later changes; where it differs from a statement below about the abstract, the declarations, the date or the bibliography, it is the current one. [Reviewed source](https://github.com/falker47/ringmin/tree/040d301e600acc12430f76333ec3243268dd3d3e/paper_assets/journal_p1_v5) · [Executable comparison](../../tests/test_journal_p1_jogo.py)
+The mathematical text, table contents, figure captions and plotted data agree with the integrated Paper I at commit `040d301e600acc12430f76333ec3243268dd3d3e`, apart from the wording changes listed under [Editorial and typesetting changes](#editorial-and-typesetting-changes). The comparison covers all nine scientific sections and all three appendices, including ordinary prose between displays. The sections [Final delivery, December 2026](#final-delivery-december-2026) and [Revision 3, December 2026](#revision-3-december-2026) list the later changes; where they differ from a statement below about the abstract, the declarations, the date, the bibliography or the number of appendices, the latest one is current. [Reviewed source](https://github.com/falker47/ringmin/tree/040d301e600acc12430f76333ec3243268dd3d3e/paper_assets/journal_p1_v5) · [Executable comparison](../../tests/test_journal_p1_jogo.py)
 
 ## Normalized source comparison
 
-The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 57,770 characters after the [final delivery](#final-delivery-december-2026). The UTF-8 SHA-256 digests are:
+The regression expands the reviewed table and appendix inputs in their original positions. It discards float placement, panel wrappers, image sizing and the page break before §9, maps the six graphic filenames, and collapses whitespace. It retains the captions, labels, mathematical delimiters, signs, tolerances, indices, row entries and proof text. The reviewed string contains 54,787 characters. Applying the listed wording changes to it yields the JOGO string exactly, with 65,714 characters after [revision 3](#revision-3-december-2026); the last 4,473 of them are the new Appendix D. The UTF-8 SHA-256 digests are:
 
 ~~~text
 reviewed  2d6c96dd7319ea76b820c9968746c4a3a60284c343761631fd6eb2829569cd7a
-JOGO      badabfd1e9757ed2f8ae0cc22fe0018595db54853b3abec3e9ad2b2c6d540ba8
+JOGO      d0e7e3b0a601e8ac8fb8a4444420f30ad86e4b2e59b2ca5dd07683279435d3c2
 ~~~
 
 | Material compared | Result |
@@ -97,3 +97,23 @@ folder does not exist, so the earlier wording could send a reader to the
 wrong revision. `\GeneralRadiiCommit` is `paper-i-jogo-r2`. Nothing else in
 the manuscript changes; the JOGO digest of the normalized text is
 recomputed by the regression test.
+
+## Revision 3, December 2026
+
+No theorem statement, hypothesis, table body or constant changed. The regression applies the 36 replacements of `REVISION3` after the 11 of `EDITORIAL` and the 21 of `DELIVERY`; each replaced phrase occurs exactly once. The new Appendix D follows the last reviewed sentence and is pinned by the statement of Proposition D.1, word for word, and by the SHA-256 digest of its normalized text. [Executable comparison](../../tests/test_journal_p1_jogo.py) · [Task evidence](../../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md)
+
+| Group | Change | Basis |
+| --- | --- | --- |
+| Tour theorem | §3 states the hypothesis of the ordering theorem as the four-point condition on distinct indices, $c_{ij}+c_{kl}\le c_{ik}+c_{jl}\le c_{il}+c_{jk}$ for $i<j<k<l$, and obtains both inequalities from (5). The diagonal of the matrix is no longer used. The new Appendix D proves that under this condition the rank cycle of §3 is a maximum tour, by counting tour edges across cuts (Proposition D.1, tags (D.1) to (D.3)). The proof of Theorem 3.2 cites Proposition D.1 where it cited Supnick's theorem. The sentence that called the tour theorem the only imported ordering theorem is removed. Lemma 3.1 has a label. The statement of Theorem 3.2 is unchanged. | The proof is the one in the [November 2026 report](../../docs/referee/proofcheck-2026-11.md), restated for the hypothesis without a diagonal and rechecked line by line. Checks `P1-S8` to `P1-S11` and controls `P1-X7`, `P1-X8` of [`independent_check/fable_proofcheck`](../../independent_check/fable_proofcheck/README.md) follow it step by step in exact and interval arithmetic. A second reading by an agent that had not written the appendix found no error; the ranges and the three clarifications it asked for are in the text ([evidence](../../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md)). |
+| Remark 5.3 | The law is the same. The remark first says what a reader can rerun: for every $k\le5000$ an interval certificate proves $\Delta_{k,m-1}>0>\Delta_{k,m}$ at the stated $m$, and Theorem 5.1 then gives $s_k=m$. It then names the notes that prove the law for every $k$ and says that they are not part of the paper. The certificate is printed as `research/seam_onset_certificate`. | The four certificate files were moved unchanged from `research/fable_sprint_2026-11/seam/`. Both verifiers and the negative controls were rerun from the new path. |
+| Exposition | §1 gains two sentences: the bounds are theorems, and the lower endpoint at $n=14$ excludes all 3,113,510,400 classes of cyclic orders (Table 3). The new §6.6 says how the endpoints and the witness orders were found, gives recorded run times, and says why the tables stop at $n=14$. §6.5 has a label. | Texts approved by the author on 2026-12-09. The source of each fact is listed in the task evidence. |
+| Appendix A | The restated theorem is a `theorem` environment that prints the number of Theorem 5.1. Lemmas A.1 and A.2 are `lemma` environments with `proof` environments. Sixteen hand-written cross-references (lemmas, parts of the theorem, subsections) are `\ref` commands to new labels. | The built PDF prints the same numbers as before: Theorem 5.1, Lemmas A.1 and A.2, Appendices A.2, A.4, A.5, A.6.1, A.6.2, parts 1 to 3. The 21 equation tags (A.1) to (A.21) are retained. |
+
+The manuscript now has four theorem environments (one of them the restatement in Appendix A), four lemmas, one corollary, one proposition, one remark and eight proof environments. Equations (1) to (14), Tables 1 to 8 and Figures 1 to 6 keep their numbers. Proposition D.1 and §6.6 are new.
+
+Outside the scientific body:
+
+- **Abstract.** The opening names the problem class, the two-sided bound and the verifier in three sentences approved by the author. The results passage beginning with “For radii” is unchanged. 209 words.
+- **Date.** December 9, 2026.
+- **Data and code availability.** The general-radii files are located by the release tag `paper-i-jogo-r3`. One new sentence says that the tag, not the archived release, identifies them.
+- **Bibliography.** The companion is cited as arXiv:2609.13630v5, the version on its arXiv page on 2026-12-09. 29 entries, all cited.

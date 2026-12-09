@@ -9,6 +9,9 @@ repository: all tampered files live in a temporary directory.
 
 Usage (from research/fable_sprint_2026-11/):
     python -I controls/tamper_controls.py
+
+The seam certificate and its two verifiers are read from
+research/seam_onset_certificate/.
 """
 from __future__ import annotations
 
@@ -20,6 +23,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SEAM = ROOT.parent / "seam_onset_certificate"
 SEAM_KMAX = 80
 
 
@@ -51,11 +55,11 @@ def main() -> None:
         tmp = Path(tmp_name)
 
         # ---- seam certificate (restricted to k <= SEAM_KMAX) ----
-        seam_full = json.loads((ROOT / "seam" / "seam_certificate.json").read_text(encoding="utf-8"))
+        seam_full = json.loads((SEAM / "seam_certificate.json").read_text(encoding="utf-8"))
         seam = dict(seam_full, kmax=SEAM_KMAX)
         seam["records"] = [r for r in seam_full["records"] if r[0] <= SEAM_KMAX]
-        arb = ROOT / "seam" / "seam_verify.py"
-        std = ROOT / "seam" / "seam_verify_stdlib.py"
+        arb = SEAM / "seam_verify.py"
+        std = SEAM / "seam_verify_stdlib.py"
 
         def find(doc, k, n):
             return next(r for r in doc["records"] if r[0] == k and r[1] == n)

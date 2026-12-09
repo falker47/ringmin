@@ -1,16 +1,16 @@
 # Cosa resta da fare a te
 
-Cinque caricamenti, in quest'ordine. Paper I cita Paper II come v4, che
-è già pubblica. Prima di tutto ci sono due approvazioni, perché cambiano
-il PDF.
+Cinque caricamenti, in quest'ordine. Paper I (revisione 3) cita Paper II
+come v5, che il 9 dicembre 2026 risulta sulla pagina arXiv. Prima di tutto
+ci sono due approvazioni, perché cambiano il PDF.
 
 | # | Gesto | Dove | Quando |
 |---|---|---|---|
 | 0 | Approva le due dichiarazioni sull'uso dell'AI | [Paper II](p2_sidma/AI_USE_STATEMENT_DRAFT.md), [Paper I](p1_jogo/AI_USE_STATEMENT_DRAFT.md) | subito |
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
-| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **inviata** il 5 dicembre, in attesa di annuncio |
-| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | quando <https://arxiv.org/abs/2609.13630v5> è pubblico |
-| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora |
+| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 sulla pagina arXiv, vista il 2026-12-09 |
+| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> risulta pubblico (visto il 2026-12-09) |
+| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | dopo aver creato il tag `paper-i-jogo-r3` (sezione 3) |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
 
 ## 0. Le due dichiarazioni sull'uso dell'AI
@@ -35,8 +35,9 @@ La v4 è pubblica dal 2 dicembre. La v5 porta su arXiv la revisione 4, cioè
 lo stesso articolo che va a SIDMA. È stata inviata il 5 dicembre dal tuo
 account con il solo `arxiv_p2_v5/arxiv_p2_v5_source.tar.gz` e i campi di
 [`arxiv_p2_v5/SUBMIT_HERE.md`](arxiv_p2_v5/SUBMIT_HERE.md); il PDF che arXiv
-ha compilato ha il testo di `arxiv_p2_v5/main.pdf`. Resta da vedere che
-esca come v5 con quei metadati.
+ha compilato ha il testo di `arxiv_p2_v5/main.pdf`. Il 9 dicembre 2026 la
+pagina arXiv elenca la v5, datata 5 dicembre, con lo stesso titolo; gli
+altri metadati non sono stati confrontati campo per campo.
 
 ## 2. SIDMA, Paper II
 
@@ -53,9 +54,17 @@ postale e telefono li metti tu.
 
 ## 3. arXiv, Paper I
 
-Paper I cita Paper II come arXiv:2609.13630v4, che resta corretta: la v5
-ha gli stessi enunciati. Se preferisci che citi la v5, serve una revisione
-del tag di Paper I: dimmelo prima di caricare. Poi carica solo
+La revisione 3 di Paper I cita Paper II come arXiv:2609.13630v5. Il
+manoscritto rimanda al tag `paper-i-jogo-r3` (Osservazione 5.3 e Sezione
+10), che non esiste ancora: crealo sul commit di `main` che contiene questa
+revisione e pubblicalo.
+
+```console
+git tag -a paper-i-jogo-r3 -m "Paper I, JOGO manuscript, revision 3"
+git push origin paper-i-jogo-r3
+```
+
+Poi carica solo
 `arxiv_p1_v5/arxiv_p1_v5_source.tar.gz` con i campi di
 [`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Anche qui il
 titolo cambia.
@@ -77,8 +86,10 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
   non contiene i 24 certificati a raggi generali, cioè quelli della tabella
   a raggi quadrati, e la sua versione porta nel nome un'altra rivista
   (`v1.1.0-dcg-presubmission`); anche l'ultima release su GitHub ha quel
-  titolo. Una release GitHub e una nuova versione Zenodo fatte dal tag
-  `paper-i-jogo-r2` risolvono entrambe le cose. Servono i tuoi account. Il
+  titolo. Dalla revisione 3 la Sezione 10 dice che quei file sono
+  identificati dal tag e non dall'archivio. Una release GitHub e una nuova
+  versione Zenodo fatte dal tag `paper-i-jogo-r3` li archivierebbero con un
+  DOI. Servono i tuoi account. Il
   DOI stampato nel manoscritto resta quello attuale, a meno di ricostruire.
 - **Revisori suggeriti:** [SIDMA](p2_sidma/SUGGESTED_REVIEWERS.md),
   [JOGO](p1_jogo/SUGGESTED_REVIEWERS.md). Solo dati letti su pagine
@@ -92,5 +103,6 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
 - I moduli dietro il login dei due sistemi di sottomissione.
 - La dimostrazione del teorema del tasso da parte di un revisore umano.
 
-Il resto è in [`../ops/TASK-20261201__final_delivery/EVIDENCE.md`](../ops/TASK-20261201__final_delivery/EVIDENCE.md)
-e, per la revisione 4 e la v5, in [`../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md`](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md).
+Il resto è in [`../ops/TASK-20261201__final_delivery/EVIDENCE.md`](../ops/TASK-20261201__final_delivery/EVIDENCE.md),
+per la revisione 3 di Paper I in [`../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md`](../ops/TASK-20261209__paper_i_jogo_r3/EVIDENCE.md)
+e, per la revisione 4 e la v5 di Paper II, in [`../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md`](../ops/TASK-20261205__paper_ii_r4_arxiv_v5/EVIDENCE.md).

@@ -1,10 +1,9 @@
 # arXiv replacement: Paper I, 2607.28654 v4 → v5
 
-**Do this only after Paper II v4 is public** at
-<https://arxiv.org/abs/2609.13630v4>. Reference [28] of this version cites
-that address. If arXiv gave the Paper II replacement another version
-number, stop: the bibliography entry `paper-ii` has to be corrected and the
-package rebuilt.
+Reference [28] of this version cites <https://arxiv.org/abs/2609.13630v5>,
+which was the version on the arXiv page of Paper II on 2026-12-09.
+**Before the upload**, create and push the tag `paper-i-jogo-r3`:
+Remark 5.3, Section 10 and the comments field send the reader to it.
 
 **Where.** Log in at <https://arxiv.org/user>, find `2607.28654` under
 “Articles You Own” and use its **Replace** action. Help page:
@@ -19,7 +18,7 @@ hand-written `00README.json`; this one repeats the settings of the public
 versions of this record.
 
 **After arXiv compiles.** Compare its PDF with [`main.pdf`](main.pdf):
-29 pages, the title below, date “December 1, 2026” on the first page.
+31 pages, the title below, date “December 9, 2026” on the first page.
 
 ## Form fields, in order
 

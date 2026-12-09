@@ -21,7 +21,7 @@
 \setlength{\emergencystretch}{2em}
 
 % sn-jnl stores the manuscript date but omits it from the title block.
-\date{December 1, 2026}
+\date{December 9, 2026}
 \makeatletter
 \let\originalprintabstract\printabstract
 \renewcommand{\printabstract}{{\normalfont\small\@date\par}\originalprintabstract}
@@ -33,10 +33,12 @@
 \affil{\orgname{Independent researcher}, \orgaddress{\city{Parma}, \country{Italy}}}
 
 \abstract{How small can a central circle be if a prescribed collection of disks must
-touch it externally and have pairwise disjoint interiors? We treat this nonconvex
-global optimization problem by a certification method that
-applies to any finite list of at least three distinct positive integer radii
-and is checked in integer and rational arithmetic.
+touch it externally and have pairwise disjoint interiors? This is a nonconvex
+global optimization problem: the minimum is over all cyclic orders and all
+placements. We give a method that encloses the optimal value between two
+rational bounds and records the proof as a certificate, which a standalone
+verifier checks in integer and rational arithmetic. The method
+applies to any finite list of at least three distinct positive integer radii.
 For radii $1,\ldots,n$ and $1^2,\ldots,n^2$, it certifies brackets of
 width $10^{-11}$ for each $3\le n\le14$. At the lower endpoint, rigorously
 enclosed angles and a branch-and-bound over cyclic orders, pruned by integer
@@ -63,6 +65,9 @@ central radius be when the cyclic order and placement are both free?
 This is a nonconvex global optimization problem: the non-overlap conditions
 are reverse convex in the center coordinates~\cite{wang-gounaris}, and the
 cyclic order is a combinatorial choice among $(n-1)!/2$ classes.
+We ask for bounds on the global optimum that hold as theorems: a radius at
+which no cyclic order admits a placement, and a slightly larger one at which
+a placement exists.
 For radii $1,\ldots,n$, Dan posed the problem and proposed
 a pyramid order on Mathematics Stack Exchange
 in January 2023~\cite{mse-question}. Packing disks of radii $1,\ldots,n$
@@ -74,7 +79,8 @@ For the linear family we certify
  L_n<\Rstar(n)\le U_n,\qquad U_n-L_n=\frac1{10^{11}},
  \qquad n=3,\ldots,14.
 \end{equation}
-Section~\ref{sec:results} gives these endpoints. The same method applies to
+Section~\ref{sec:results} gives these endpoints. At $n=14$ the lower
+endpoint excludes all 3,113,510,400 classes of cyclic orders. The same method applies to
 any finite list of distinct positive integer radii of size at least three.
 For square radii it gives twelve brackets of the same exact width
 (Section~\ref{sec:quadratic}). We use three properties of the geometry.
@@ -128,7 +134,8 @@ coauthors~\cite{alt} minimize the width of a family of disks tangent to a
 straight shelf. The curved support here introduces a closing constraint.
 Supnick's theorem~\cite{supnick} and the survey of structured traveling
 salesman problems by Burkard and coauthors~\cite{survey} supply the tour
-ordering used below. Dechter and coauthors~\cite{stn} provide the
+ordering used below; Appendix~\ref{app:supnick} proves it in the form we
+need. Dechter and coauthors~\cite{stn} provide the
 difference-constraint framework for testing a fixed order.
 
 The companion paper~\cite{paper-ii} proves
@@ -197,7 +204,7 @@ Our sign convention calls a symmetric kernel anti-Monge when
  \theta_R(a,b')+\theta_R(a',b)
  \quad(a<a',\ b<b').
 \end{equation}
-\begin{lemma}
+\begin{lemma}\label{lem:antimonge}
 The kernel \eqref{eq:kernel} satisfies \eqref{eq:antimonge} for every $R>0$.
 \end{lemma}
 \begin{proof}
@@ -221,15 +228,24 @@ once. Denote this rank cycle by $\sigma^*_N$. For example,
 $\sigma^*_4=(1,3,2,4)$ and $\sigma^*_7=(1,6,3,4,5,2,7)$;
 Figure~\ref{fig:seven} shows the latter for radii $1,\ldots,7$.
 
-For a symmetric Monge cost matrix, Supnick's extreme-tour theorem
-identifies this rank cycle as a maximum-cost tour; see the maximum-tour
-discussion in~\cite{survey}. Apply it to the matrix $-\theta_R$ on the
-ranked radii, with diagonal entries given by the same
-formula~\eqref{eq:kernel}. By~\eqref{eq:antimonge}, which holds for all
-positive arguments, this matrix is Monge, including the inequalities that
-involve its diagonal.
-The sign reversal makes $\sigma^*_N$ a minimum-angle tour. The classical
-tour theorem is the only imported ordering theorem.
+Let $N\ge3$. A tour is a Hamiltonian cycle on the vertices $1,\ldots,N$.
+Its cost is the sum of the entries $c_{ij}$ of a symmetric
+matrix over its edges, and involves no diagonal entry. The ordering
+theorem we use needs only the four-point condition on distinct indices,
+$c_{ij}+c_{kl}\le c_{ik}+c_{jl}\le c_{il}+c_{jk}$ for all $i<j<k<l$:
+under it, the rank cycle $\sigma^*_N$ is a maximum-cost tour. This is the
+maximum-tour part of Supnick's extreme-tour theorem~\cite{supnick}; see
+also~\cite{survey}. Proposition~\ref{prop:supnick} in
+Appendix~\ref{app:supnick} proves it for the rank cycle exactly as defined
+above, by counting tour edges across cuts, so that the result below does
+not depend on the notation in which a source prints the extremal tour.
+Apply it to $c_{ij}=-\theta_R(r_i,r_j)$ for ranked radii
+$0<r_1<\cdots<r_N$. Inequality~\eqref{eq:antimonge} with $(a,a',b,b')=(r_i,r_l,r_j,r_k)$ gives
+the first inequality of the four-point condition, and with
+$(a,a',b,b')=(r_i,r_j,r_k,r_l)$ the second, both strictly. The first of
+these rectangles crosses the diagonal, where Lemma~\ref{lem:antimonge}
+still applies.
+The sign reversal makes $\sigma^*_N$ a minimum-angle tour.
 
 \begin{theorem}[Chain optimization]\label{thm:chain}
 For arbitrary distinct radii $0<r_1<\cdots<r_N$ with $N\ge3$, the order
@@ -240,8 +256,8 @@ adjacent-angle placement is all-pairs feasible at that radius, the bound
 is attained and the placement is globally optimal.
 \end{theorem}
 \begin{proof}
-The fixed-radius assertion follows from \eqref{eq:antimonge} and Supnick's
-theorem. At $R=\Rchain(\sigma)$ for any competing order, the minimizing
+The fixed-radius assertion follows from \eqref{eq:antimonge} and
+Proposition~\ref{prop:supnick}, as just shown. At $R=\Rchain(\sigma)$ for any competing order, the minimizing
 tour has angle sum at most $2\pi$. Strict decrease of its sum in $R$
 places its root no higher than $\Rchain(\sigma)$. For any prescribed radii,
 a feasible placement in order $\sigma$ has central radius at least
@@ -327,15 +343,18 @@ Apply Theorems~\ref{thm:chain} and~\ref{thm:seam}.
 \begin{remark}[Onsets for every $k$]\label{rem:allk}
 The following law is not used in this paper and is not proved here:
 $s_1=8$, $s_k=4k+5$ for $2\le k\le5$ and $s_k=4k+6$ for every $k\ge6$,
-with no integer equality case. Its proof uses exact rational bridges for
-$k=4,5,6$ of the kind given in Appendix~\ref{app:seam}, followed by an
-induction on $k\ge6$. It is recorded in the notes
+with no integer equality case. For every $k\le5000$ the law is certified
+by a computation that a reader can rerun: for the stated value $m$ of
+$s_k$, interval arithmetic proves $\Delta_{k,m-1}>0>\Delta_{k,m}$, and
+Theorem~\ref{thm:seam} then gives $s_k=m$ with no equality case. The
+certificate and its verifier are in \path{research/seam_onset_certificate}
+of the repository of Section~\ref{sec:repro} at tag \GeneralRadiiCommit.
+A proof for every $k$ is written in the notes
 \path{research/SUPNICK_SEAM_SEQUENCES.md} and
 \path{research/RADIUS4_SEAM_ONSET.md} to \path{research/RADIUS6_SEAM_ONSET.md}
-of the repository of Section~\ref{sec:repro} at tag \GeneralRadiiCommit.
-An independent interval-arithmetic certificate in
-\path{research/fable_sprint_2026-11/seam} at the same tag confirms
-these values for all $k\le5000$.
+at the same tag. It uses exact rational bridges for $k=4,5,6$ of the kind
+given in Appendix~\ref{app:seam}, followed by an induction on $k\ge6$.
+These notes are not part of this paper.
 \end{remark}
 
 \begin{figure}[htbp]
@@ -465,7 +484,7 @@ least half the margin. At smaller positive radii the angles are larger.
 Therefore $\Rstar(n)\ge L+\varepsilon_n>L$. The verifier constructs
 this positive rational buffer and checks $\varepsilon_n<U_n-L_n$.
 
-\subsection{Exact rational existence witnesses}
+\subsection{Exact rational existence witnesses}\label{sec:witness}
 Each row contains at least one rational stereographic parameter $t_r$ for
 every radius $r$, defining a center
 \begin{equation}\label{eq:stereo}
@@ -482,6 +501,31 @@ directed and wrap inequality with positive padding $\lceil S/10^{16}\rceil$,
 using upper pair-angle and lower circumference bounds. The angular and
 Cartesian witnesses can have different angles. Across the twelve rows
 there are 47 Cartesian witnesses.
+
+\subsection{Search and computational effort}\label{sec:effort}
+The verifiers do not depend on how their inputs were found. For radii
+$1,\ldots,n$, $L_n$ and $U_n$ are the two consecutive multiples of
+$10^{-11}$ that enclose the numerical value of the optimum reported in the
+preprint version of this paper (arXiv:2607.28654v2), and the orders tried
+at $U_n$ come from the floating-point search behind that preprint. Each of
+them yields a rational placement at $U_n$ that passes the exact checks of
+Section~\ref{sec:witness}. For square radii the generator takes only $n$. It bisects the grid
+of multiples of $10^{-11}$: at a grid radius it looks, among the insertions
+into the core orders that survive the pruning~\eqref{eq:prune}, for an
+order whose integer difference constraints~\cite{stn} are satisfiable. The
+bisection ends at two consecutive grid radii, $L_n^{(2)}$ with no such
+order and $U_n^{(2)}$ with one. The search is deterministic.
+
+Recorded runs under Windows~11 and CPython~3.14.3 generated the original
+certificate for the twelve linear rows in about 7~s and each of the 24
+general-radii certificates in at most 4~s; the two verifiers of
+Section~\ref{sec:repro} ran in about 4~s and 7~s. The tables stop at
+$n=14$, and no certificate was computed for $n=15$. The dynamic program is
+not the obstacle, since it has $O(n2^n)$ states. What grows is the number
+of skeletons that survive~\eqref{eq:prune}, each of which needs all its
+insertions: for radii $1,\ldots,n$ it is zero for $n=10,11,12$, then 246 at
+$n=13$ and 18,660 at $n=14$ (Table~\ref{tab:coverage}). How it continues
+has not been measured.
 
 \section{Certified results for \texorpdfstring{$3\le n\le14$}{3 <= n <= 14}}\label{sec:results}
 \begin{theorem}[Computer-certified finite brackets]\label{thm:brackets}
@@ -665,6 +709,7 @@ under DOI \href{https://doi.org/10.5281/zenodo.22849826}{10.5281/\allowbreak zen
 The general-radii implementation, in \path{paper_assets/general_radii} of
 the same repository at tag \GeneralRadiiCommit,
 includes the generator, the standalone verifier and the 24 certificates.
+The tag, not the archived release above, identifies these files.
 From the root of that revision, run
 \begin{center}\footnotesize
 \verb|python -I -S paper_assets/general_radii/verify_radii_certificate.py --all|
@@ -769,35 +814,41 @@ and successive gaps $\theta_{R_{k,n}}(s_i,s_{i+1})$, including the
 closing gap. Define $R_{\rm full}(\sigma)$ as the infimum of radii
 admitting a fully feasible placement in order $\sigma$.
 
-\textbf{Theorem (fixed-order seam criterion and persistence).} For every pair of
-integers $k\ge1,n\ge k+2$:
+\begingroup
+\renewcommand{\thetheorem}{\ref{thm:seam}}
+\def\theHtheorem{seam.restated}
+\begin{theorem}[Fixed-order seam criterion and persistence]
+For every pair of integers $k\ge1,n\ge k+2$:
 
 \begin{enumerate}
-\item The positive chain root exists uniquely. The following are equivalent:
+\item\label{seam:part1} The positive chain root exists uniquely. The following are equivalent:
 $\Delta_{k,n}\ge0$; the cumulative-angle placement at $R_{k,n}$
 is fully feasible; some fully feasible placement of this order exists at
 $R_{k,n}$. When these hold,
 $R_{\rm full}(\sigma_{k,n})=R_{k,n}$.
-\item For each fixed $k$, there is a finite integer
+\item\label{seam:part2} For each fixed $k$, there is a finite integer
 $s_k\ge4k+1$ such that $\Delta_{k,n}<0$ for every $n\ge s_k$.
 For $k+2\le n<s_k$ the deficit is positive, with at most one
 possible exception: $\Delta_{k,s_k-1}=0$. Thus feasibility at the
 chain root holds exactly before $s_k$, and failure persists thereafter.
-\item For $k=1,2,3$, the complete classifications are:\nopagebreak[4]
+\item\label{seam:part3} For $k=1,2,3$, the complete classifications are:\nopagebreak[4]
 
 \[\begin{array}{c|c|c}k & \Delta_{k,n}>0 & \Delta_{k,n}<0\\1&3\le n\le7&n\ge8\\2&4\le n\le12&n\ge13\\3&5\le n\le16&n\ge17\end{array}\]
 
 In particular $s_1=8,s_2=13,s_3=17$, with no integer equality
 case for these three values of $k$.
 \end{enumerate}
+\end{theorem}
+\addtocounter{theorem}{-1}
+\endgroup
 
 The proof given here does not assert the absence of equality for every
 $k\ge4$, nor give an explicit formula for their onsets; see
 Remark~\ref{rem:allk}. It establishes the weak
-criterion in part 1 even when equality is not excluded.
+criterion in part~\ref{seam:part1} even when equality is not excluded.
 Figure~\ref{fig:deficits} plots computed deficits.
 
-\subsection{Exact edges, both parities, and growth of the chain root}
+\subsection{Exact edges, both parities, and growth of the chain root}\label{app:seam-edges}
 
 Put $L=k+n$. Reading the rank rule gives the following edge lists;
 indexed families are listed in increasing order of $i$:
@@ -834,10 +885,12 @@ $R$, with limits $\pi$ at zero and zero at infinity. Hence
 $C_{k,n}$ decreases continuously from $N\pi>2\pi$ to zero.
 This proves the asserted existence and uniqueness.
 
-\textbf{Lemma A.1 (growth without an ordering-optimality premise).} For fixed
-$k$, $R_{k,n+1}>R_{k,n}$, and $R_{k,n}\to\infty$.
+\begin{lemma}[Growth without an ordering-optimality premise]\label{lem:growth}
+For fixed $k$, $R_{k,n+1}>R_{k,n}$, and $R_{k,n}\to\infty$.
+\end{lemma}
 
-\emph{Proof.} The kernel strictly increases in either surrounding radius, since
+\begin{proof}
+The kernel strictly increases in either surrounding radius, since
 $a/(R+a)$ and $b/(R+b)$ do so separately in \eqref{eq:seam1}.
 Compare \eqref{eq:seam5} at $n$ and $n+1$, so $L$ increases by one.
 
@@ -865,12 +918,13 @@ branch, followed by $\sin x\le x$, gives
  \quad (k\text{ fixed}). \tag{A.6}\label{eq:seam6}
 \]
 
-This completes the proof. \hfill$\square$
+This completes the proof.
+\end{proof}
 
 \subsection{The least triangle defect and the fan identity}
 
-\textbf{Lemma A.2 (triangle defect, including equality).} For any three distinct
-members $a,b,c$ of $\{k,\ldots,n\}$, at every $R>0$,
+\begin{lemma}[Triangle defect, including equality]\label{lem:defect}
+For any three distinct members $a,b,c$ of $\{k,\ldots,n\}$, at every $R>0$,
 
 \[
  \theta_R(a,b)+\theta_R(b,c)-\theta_R(a,c)\ge\delta_R.
@@ -878,8 +932,10 @@ members $a,b,c$ of $\{k,\ldots,n\}$, at every $R>0$,
 \]
 
 Equality holds exactly when $b=k$ and $\{a,c\}=\{n-1,n\}$.
+\end{lemma}
 
-\emph{Proof.} Suppress $R$ from the notation. Differentiating \eqref{eq:seam1} on the
+\begin{proof}
+Suppress $R$ from the notation. Differentiating \eqref{eq:seam1} on the
 positive domain gives
 
 \[
@@ -913,7 +969,8 @@ $H(a,c)\ge H(n-1,n)=\delta_R$. More explicitly the difference is
 
 It vanishes exactly when $a=n-1,c=n$. Together with the strict
 middle-argument comparison this proves the equality statement. This argument
-covers every ordering of the three distinct radii. \hfill$\square$
+covers every ordering of the three distinct radii.
+\end{proof}
 
 For a simple path $P=(v_0,\ldots,v_m)$, define its angular slack as
 the sum of its $m$ edge angles minus $\theta_R(v_0,v_m)$.
@@ -925,7 +982,7 @@ For $m\ge2$, cancellation gives the exact fan identity
  \ge(m-1)\delta_R. \tag{A.10}\label{eq:seam10}
 \]
 
-All triples are distinct, so Lemma A.2 applies term by term. For $m=1$
+All triples are distinct, so Lemma~\ref{lem:defect} applies term by term. For $m=1$
 the slack and the empty sum are both zero. If $\delta_R=0$ and
 $m\ge3$, at least two distinct vertices serve as middle arguments;
 they cannot both equal $k$. Thus the slack is strictly positive.
@@ -933,7 +990,7 @@ For $m=2$, equality in \eqref{eq:seam10} occurs only at the seam through $k$,
 up to reversal. No triangle inequality has been assumed: \eqref{eq:seam7} permits a
 negative lower bound.
 
-\subsection{Full feasibility, closing gap and small cycles}
+\subsection{Full feasibility, closing gap and small cycles}\label{app:seam-feasible}
 
 Work at $R=R_{k,n}$, and abbreviate $\Delta=\Delta_{k,n}$.
 For two distinct positions $i<j$, the two cyclic paths are
@@ -969,13 +1026,13 @@ gives $g_i\ge\theta_R(s_i,s_{i+1})$. Therefore
 
 Every summand is nonnegative, so every gap, including the closing gap, equals
 its adjacent angle. The two-edge path $(n,k,n-1)$, which exists by
-Appendix~A.2, consequently has length
+Appendix~\ref{app:seam-edges}, consequently has length
 $A=\theta_R(n,k)+\theta_R(k,n-1)$. Feasibility of its endpoints
 requires $A\ge\theta_R(n,n-1)$, namely $\Delta\ge0$.
 If $\Delta<0$, the complementary arc $2\pi-A$ also exceeds the
 upper bound $2\pi-\theta_R(n,n-1)$. There is no freedom to repair
 this failure by changing gaps at the same radius and order. This proves
-all three equivalences in part 1.
+all three equivalences in part~\ref{seam:part1}.
 
 At any feasible radius $r$ for this order, summing adjacent constraints
 gives $C_{k,n}(r)\le2\pi$, hence $r\ge R_{k,n}$. Feasibility
@@ -992,11 +1049,12 @@ nonadjacent pair and no equality case.
 \item For $N=4$, $\sigma=(k,k+2,k+1,k+3)$. The pair $(k,k+1)$
 has the two paths through $k+2$ and through $k+3$; the pair
 $(k+2,k+3)$ has the two paths through $k$ and through $k+1$.
-These are precisely the four nonadjacent directed constraints. Lemma A.2
+These are precisely the four nonadjacent directed constraints.
+Lemma~\ref{lem:defect}
 bounds all four defects below by $\Delta$, with equality only on the
 path through $k$. In particular the seam complement has two edges,
 not three. Adjacent complements have the positive slack already computed.
-Appendix~A.5 also gives $\Delta>0$, since $n=k+3\le4k$.
+Appendix~\ref{app:seam-threshold} also gives $\Delta>0$, since $n=k+3\le4k$.
 \end{itemize}
 
 For any $N\ge4$, even a hypothetical $\Delta=0$ is sufficient:
@@ -1004,9 +1062,9 @@ only the two-edge seam can have zero slack among multi-edge paths, by \eqref{eq:
 and its equality discussion. When $\Delta>0$, the least nonadjacent
 directed-path slack is exactly $\Delta$, attained only by that seam
 up to reversal. Longer paths have slack at least $2\Delta$; the other
-two-edge paths have strictly larger defects by Lemma A.2.
+two-edge paths have strictly larger defects by Lemma~\ref{lem:defect}.
 
-\subsection{Algebraic threshold and eventual persistence}
+\subsection{Algebraic threshold and eventual persistence}\label{app:seam-threshold}
 
 We derive the threshold identity rather than invoke a circle-packing
 formula. With $x=1/R$, $u=1/a$, $v=1/b$, \eqref{eq:seam1} gives
@@ -1105,7 +1163,7 @@ For fixed $x\ge0$, both $\alpha_n$ and $\beta_n$ strictly
 decrease with $n$, so $P_{n+1}(x)<P_n(x)$. Evaluating at the
 crossing and using strict increase in $x$ shows
 $\kappa_{k,n+1}>\kappa_{k,n}$, hence $T_{k,n+1}<T_{k,n}$.
-Equation \eqref{eq:seam16} gives $T_{k,n}\to k$. Lemma A.1 now implies that
+Equation \eqref{eq:seam16} gives $T_{k,n}\to k$. Lemma~\ref{lem:growth} now implies that
 $D_{k,n}=R_{k,n}-T_{k,n}$ strictly increases to infinity on
 $n\ge4k+1$.
 
@@ -1113,7 +1171,7 @@ Define $s_k$ as the first integer where $D_{k,n}>0$. It exists;
 the deficits are negative from then on. Before it they are positive except
 possibly at one integer with $D_{k,n}=0$. Such an equality, if present,
 must immediately precede $s_k$ by strict increase. The earlier
-no-threshold domain has strictly positive deficits. This proves part 2,
+no-threshold domain has strictly positive deficits. This proves part~\ref{seam:part2},
 including every quantifier, without assuming monotonicity of the raw
 angular deficits.
 
@@ -1131,7 +1189,7 @@ By \eqref{eq:seam17} and strict growth of $D_{k,n}$, it suffices to establish
 
 Here is all the rational arithmetic needed to verify these bridges.
 
-\subsubsection{Threshold sides, with signs checked before squaring}
+\subsubsection{Threshold sides, with signs checked before squaring}\label{app:seam-threshold-sides}
 
 For each row let $r$ be its separator, let
 $h=1/k+\alpha_n-1/r>0$, and put
@@ -1160,7 +1218,7 @@ $(3,17)$ & $32$ & $691/1632$ & $3/17$ & $h^2-v=7465/2663424$ & $T_{3,17}<r$ \\
 All six rows lie in the positive-threshold domain, so reciprocation is
 legitimate. No sign is inferred by squaring quantities of unknown sign.
 
-\subsubsection{Chain sides, including every closing and central edge}
+\subsubsection{Chain sides, including every closing and central edge}\label{app:seam-chain-sides}
 
 For each edge $e=(a,b)$ in the \textbf{list order of \eqref{eq:seam5}} put
 $z_e^2=ab/((r+a)(r+b))$. In Table~\ref{tab:seam3}, the displayed integer
@@ -1252,7 +1310,7 @@ $(3,17)$ & $>\sum q_e=63/20$ & $>22/7>\pi$ \\
 \end{table}
 
 Strict decrease of $C_{k,n}$ converts these to the root sides of \eqref{eq:seam18}.
-Appendices~A.6.1 and A.6.2 therefore prove all six bridges without numerical
+Appendices~\ref{app:seam-threshold-sides} and~\ref{app:seam-chain-sides} therefore prove all six bridges without numerical
 approximations to roots or transcendental functions.
 
 \subsubsection{Completing the integer ranges}
@@ -1261,9 +1319,9 @@ For $k=1,2,3$, let $s$ be respectively $8,13,17$. The
 two bridges for that $k$ give $D_{k,s-1}<0<D_{k,s}$. Strict
 increase of $D_{k,n}$ on $n\ge4k+1$ supplies the same strict
 signs throughout the respective earlier and later ranges. On
-$k+2\le n\le4k$, Appendix~A.5 already gives strict positivity of
-$\Delta$. Equation \eqref{eq:seam17} and the equivalence in Appendix~A.4 now prove
-the entire table in part 3. No integer lies between the two endpoints of
+$k+2\le n\le4k$, Appendix~\ref{app:seam-threshold} already gives strict positivity of
+$\Delta$. Equation \eqref{eq:seam17} and the equivalence in Appendix~\ref{app:seam-feasible} now prove
+the entire table in part~\ref{seam:part3}. No integer lies between the two endpoints of
 each bridge, so no equality case remains for these three $k$.
 
 \section{Outward integer cosine arithmetic}\label{app:arithmetic}
@@ -1387,4 +1445,105 @@ coverage thus places the global infimum at or above $L+\varepsilon>L$.
 At $U$, the verifier checks the claimed order, central tangencies and
 all outer-pair separations of the rational centers in~\eqref{eq:stereo},
 using the prescribed radii. This proves the closed upper endpoint.
+
+\section{Supnick's maximum tour by cut counting}\label{app:supnick}
+This appendix proves the tour theorem in the form used in
+Section~\ref{sec:chain}. A tour is a Hamiltonian cycle on the vertices
+$1,\ldots,N$. Its cost is the sum of $c_{ij}$ over its $N$ edges $\{i,j\}$.
+
+\begin{proposition}[Maximum tour]\label{prop:supnick}
+Let $N\ge3$ and let $c_{ij}=c_{ji}$, for $1\le i,j\le N$ with $i\ne j$, be
+real numbers such that
+\[
+ c_{ij}+c_{kl}\le c_{ik}+c_{jl}\le c_{il}+c_{jk}
+ \qquad(1\le i<j<k<l\le N).
+ \tag{D.1}\label{eq:sup1}
+\]
+Then the rank cycle $\sigma^*_N$ of Section~\ref{sec:chain} has maximum
+cost among all tours.
+\end{proposition}
+
+\begin{proof}
+\emph{A diagonal.} No tour cost involves a diagonal entry, so we may
+choose these $N$ numbers. Put
+\begin{align*}
+ c_{mm}&=c_{m-1,m}+c_{m,m+1}-c_{m-1,m+1}\qquad(1<m<N),\\
+ c_{11}&=2c_{12}-c_{22},\qquad c_{NN}=2c_{N-1,N}-c_{N-1,N-1},
+\end{align*}
+and define the second differences
+\[
+ D_{pq}=c_{pq}+c_{p+1,q+1}-c_{p,q+1}-c_{p+1,q}
+ \qquad(1\le p,q\le N-1).
+ \tag{D.2}\label{eq:sup2}
+\]
+Then $D_{pq}=D_{qp}\le0$ for all $p,q$. Indeed, for $q\ge p+2$ this is
+the second inequality of \eqref{eq:sup1} with $(i,j,k,l)=(p,p+1,q,q+1)$.
+The choice of $c_{p+1,p+1}$ gives $D_{p,p+1}=0$ for $1\le p\le N-2$, and
+the choices of $c_{11}$ and $c_{NN}$ give $D_{11}=D_{N-1,N-1}=0$. For
+$2\le p\le N-2$, substituting the two diagonal entries gives
+\[
+ D_{pp}=c_{pp}+c_{p+1,p+1}-2c_{p,p+1}
+ =c_{p-1,p}+c_{p+1,p+2}-c_{p-1,p+1}-c_{p,p+2}\le0,
+\]
+which is the first inequality of \eqref{eq:sup1} with
+$(i,j,k,l)=(p-1,p,p+1,p+2)$.
+
+\emph{The cost as a sum over cuts.} Summation of \eqref{eq:sup2}
+telescopes to
+\[
+ c_{ij}=c_{i1}+c_{1j}-c_{11}+\sum_{p<i}\sum_{q<j}D_{pq}
+ \qquad(1\le i,j\le N).
+\]
+Sum this over the edges of a tour. Every vertex has degree two, so the
+first three terms contribute $2\sum_v c_{v1}-Nc_{11}$, the same for every
+tour. By the symmetry of $D$ the double sum is the same for both
+orientations of an edge. Hence $D_{pq}$ enters the cost with coefficient
+one half of the number of ordered pairs $(i,j)$ of adjacent vertices with
+$i>p$ and $j>q$. Reversing each ordered pair shows that $D_{qp}$ has the
+same coefficient as $D_{pq}$. For $1\le p\le q\le N-1$ let $X(p,q)$ be
+the number of tour edges
+that join $\{1,\ldots,p\}$ to $\{q+1,\ldots,N\}$. The $N-q$ vertices $j>q$
+occur in $2(N-q)$ ordered pairs $(i,j)$ of adjacent vertices, of which
+exactly $X(p,q)$ have $i\le p$. Therefore
+\[
+ \mathrm{cost}=2\sum_v c_{v1}-Nc_{11}
+ +\sum_{p<q}D_{pq}\bigl(2(N-q)-X(p,q)\bigr)
+ +\sum_{p}D_{pp}\Bigl(N-p-\frac{X(p,p)}2\Bigr).
+ \tag{D.3}\label{eq:sup3}
+\]
+The sums run over $1\le p<q\le N-1$ and over $1\le p\le N-1$.
+
+\emph{Bounds on the cut counts.} By \eqref{eq:sup3} and $D_{pq}\le0$,
+the cost does not decrease when any $X(p,q)$ increases. Degrees give
+$X(p,q)\le2p$ and $X(p,q)\le2(N-q)$. For $p<q$ the counted edges have
+their endpoints among $p+N-q<N$ vertices. The only cycle formed by tour
+edges is the tour itself, so a set of tour edges that misses a vertex
+contains no cycle. It is therefore a forest, and
+$X(p,q)\le p+N-q-1$.
+
+\emph{The rank cycle attains the least bound at every cut.} By the
+definition in Section~\ref{sec:seam}, $\sigma_{1,N}=\sigma^*_N$. The edge
+lists~\eqref{eq:seam5} with $k=1$ and $n=N$, so that $L=N+1$, are
+therefore those of $\sigma^*_N$: the edge $\{1,N\}$, the edges
+$\{i,N-i\}$ and $\{i,N+2-i\}$ in the ranges stated there and, for even
+$N$, the edge $\{N/2,N/2+1\}$. Hence every edge $\{i,j\}$ of
+$\sigma^*_N$ has $i+j\in\{N,N+1,N+2\}$, and $\{p,N-p\}$ is an edge for
+every $1\le p<N/2$. Let $1\le p\le q\le N-1$.
+\begin{itemize}
+\item If $p+q<N$, every neighbor $j$ of a vertex $i\le p$ satisfies
+$j\ge N-i\ge N-p>q$. Hence $X(p,q)=2p$.
+\item If $p+q>N$, every neighbor $i$ of a vertex $j>q$ satisfies
+$i\le N+2-j\le N+1-q\le p$. Hence $X(p,q)=2(N-q)$.
+\item If $p+q=N$ and $p<q$, every neighbor $j$ of a vertex $i\le p$
+satisfies $j\ge N-i\ge q$, with equality only for $i=p$ and $j=q$. The
+edge $\{p,N-p\}$ is present, so $X(p,q)=2p-1=p+N-q-1$.
+\item If $p=q=N/2$, the same estimate gives $j\ge p$, and $j=p$ would
+force $i=j$. Hence $X(p,p)=2p=N$.
+\end{itemize}
+In the first case $2p\le2(N-q)$ and, when $p<q$, $2p\le p+N-q-1$. In the
+second case $2(N-q)\le2p$ and $2(N-q)\le p+N-q-1$. Thus in every case
+$X(p,q)$ equals the least of the bounds that apply. The rank cycle
+therefore maximizes every $X(p,q)$ at once among all tours and, by
+\eqref{eq:sup3}, has maximum cost.
+\end{proof}
 \end{document}

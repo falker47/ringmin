@@ -82,13 +82,17 @@ rate/rounding_verify.py          independent exact verifier (standard library)
 rate/rate_bound_generate.py      generator: table of the explicit bound
 rate/rate_bound_table.json       15 rows
 rate/rate_bound_verify.py        independent exact verifier (standard library)
-seam/seam_generate.py            float64 generator (numpy, scipy), untrusted
-seam/seam_certificate.json       18,910 records, k <= 5000
-seam/seam_verify.py              rigorous verifier (python-flint / Arb, 128 bits)
-seam/seam_verify_stdlib.py       exact-rational cross-check, k <= 100 (standard library)
+../seam_onset_certificate/seam_generate.py       float64 generator (numpy, scipy), untrusted
+../seam_onset_certificate/seam_certificate.json  18,910 records, k <= 5000
+../seam_onset_certificate/seam_verify.py         rigorous verifier (python-flint / Arb, 128 bits)
+../seam_onset_certificate/seam_verify_stdlib.py  exact-rational cross-check, k <= 100 (standard library)
 controls/tamper_controls.py      20 negative controls on the four verifiers
 logs/                            outputs and timings of the recorded runs
 ```
+
+The four seam files were in `seam/` of this folder until 2026-12-09. They
+were moved unchanged to `research/seam_onset_certificate/`, the path that
+Remark 5.3 of the Paper I manuscript prints from revision 3 on.
 
 ## Reproduction
 
@@ -105,10 +109,10 @@ Run from `research/fable_sprint_2026-11/`.
 | `cd rate && python -I -S rounding_verify.py rounding_certificates.json` | V1-V7, 3,602,455 exact pair checks | 11 s |
 | `cd rate && python -I rate_bound_generate.py --out rate_bound_table.json` | generator | < 1 s |
 | `cd rate && python -I -S rate_bound_verify.py rate_bound_table.json` | R1-R4, `2 <= n <= 32768` | 3 s |
-| `cd seam && python -I seam_generate.py --kmax 5000 --out seam_certificate.json` | generator | 69 s |
-| `cd seam && python -I seam_verify.py seam_certificate.json --jobs 12` | S1-S3, onsets, windows | 57 s |
-| `cd seam && python -I seam_verify.py seam_certificate.json` | same, one core | 5 min 52 s |
-| `cd seam && python -I -S seam_verify_stdlib.py seam_certificate.json 100` | exact rationals, `k <= 100` | 45 s |
+| `cd ../seam_onset_certificate && python -I seam_generate.py --kmax 5000 --out seam_certificate.json` | generator | 69 s |
+| `cd ../seam_onset_certificate && python -I seam_verify.py seam_certificate.json --jobs 12` | S1-S3, onsets, windows | 57 s |
+| `cd ../seam_onset_certificate && python -I seam_verify.py seam_certificate.json` | same, one core | 5 min 52 s |
+| `cd ../seam_onset_certificate && python -I -S seam_verify_stdlib.py seam_certificate.json 100` | exact rationals, `k <= 100` | 45 s |
 | `python -I controls/tamper_controls.py` | 20 negative controls | 32 s |
 
 No computation exceeds a few minutes, so there is no saved state to resume.
@@ -120,7 +124,7 @@ SHA-256 of the tracked certificates (LF line endings, as committed):
 ```text
 f8a0f789da8613f79f930cee8b9fe89e52cf87193249b479602f6fb701a5b340  rate/rounding_certificates.json
 c6cc6598e3b9bd8e8b724ce73948cb5924921c825bd97af1842236af1769fa1e  rate/rate_bound_table.json
-3ee15c515038d437ba3ef67f1efc74f7936c83eb2d82683be3369dd27572ac84  seam/seam_certificate.json
+3ee15c515038d437ba3ef67f1efc74f7936c83eb2d82683be3369dd27572ac84  ../seam_onset_certificate/seam_certificate.json
 ```
 
 The generator logs in `logs/` come from the determinism rerun, which wrote

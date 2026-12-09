@@ -16,7 +16,7 @@ REVIEWED = ASSETS / "journal_p1_v5"
 JOGO = ASSETS / "journal_p1_jogo"
 FIGURES = ("01_kernel", "02_necklace", "03_seam", "04_witness", "05_ratios", "06_deficits")
 BUILD = runpy.run_path(str(JOGO / "build.py"))
-RELEASE_TAG = "paper-i-jogo-r2"
+RELEASE_TAG = "paper-i-jogo-r3"
 
 
 def tex(folder, name="main.tex"):
@@ -229,6 +229,208 @@ DELIVERY = (
         r"programming~\cite{vipr}.",
     ),
 )
+# Revision 3 (ops/TASK-20261209__paper_i_jogo_r3), applied after DELIVERY in
+# whitespace-collapsed form. No theorem statement, hypothesis, table body or
+# constant changes. The groups are: the tour theorem is proved in a new
+# Appendix D and Section 3 states the hypothesis it needs; the remark on the
+# onset law says what a reader can rerun; two expository passages approved by
+# the author; Appendix A uses environments and labels.
+SEAM_REMARK_R3 = (
+    r"\begin{remark}[Onsets for every $k$]\label{rem:allk} The following law is not used "
+    r"in this paper and is not proved here: $s_1=8$, $s_k=4k+5$ for $2\le k\le5$ and "
+    r"$s_k=4k+6$ for every $k\ge6$, with no integer equality case. For every $k\le5000$ the "
+    r"law is certified by a computation that a reader can rerun: for the stated value $m$ of "
+    r"$s_k$, interval arithmetic proves $\Delta_{k,m-1}>0>\Delta_{k,m}$, and "
+    r"Theorem~\ref{thm:seam} then gives $s_k=m$ with no equality case. The certificate and "
+    r"its verifier are in \path{research/seam_onset_certificate} of the repository of "
+    r"Section~\ref{sec:repro} at tag \GeneralRadiiCommit. A proof for every $k$ is written in "
+    r"the notes \path{research/SUPNICK_SEAM_SEQUENCES.md} and "
+    r"\path{research/RADIUS4_SEAM_ONSET.md} to \path{research/RADIUS6_SEAM_ONSET.md} at the "
+    r"same tag. It uses exact rational bridges for $k=4,5,6$ of the kind given in "
+    r"Appendix~\ref{app:seam}, followed by an induction on $k\ge6$. These notes are not part "
+    r"of this paper. \end{remark}"
+)
+SEARCH_AND_EFFORT = (
+    r"\subsection{Search and computational effort}\label{sec:effort} The verifiers do not "
+    r"depend on how their inputs were found. For radii $1,\ldots,n$, $L_n$ and $U_n$ are the "
+    r"two consecutive multiples of $10^{-11}$ that enclose the numerical value of the optimum "
+    r"reported in the preprint version of this paper (arXiv:2607.28654v2), and the orders "
+    r"tried at $U_n$ come from the floating-point search behind that preprint. Each of them "
+    r"yields a rational placement at $U_n$ that passes the exact checks of "
+    r"Section~\ref{sec:witness}. For square radii the generator takes only $n$. It bisects "
+    r"the grid of multiples of $10^{-11}$: at a grid radius it looks, among the insertions "
+    r"into the core orders that survive the pruning~\eqref{eq:prune}, for an order whose "
+    r"integer difference constraints~\cite{stn} are satisfiable. The bisection ends at two "
+    r"consecutive grid radii, $L_n^{(2)}$ with no such order and $U_n^{(2)}$ with one. The "
+    r"search is deterministic. Recorded runs under Windows~11 and CPython~3.14.3 generated "
+    r"the original certificate for the twelve linear rows in about 7~s and each of the 24 "
+    r"general-radii certificates in at most 4~s; the two verifiers of Section~\ref{sec:repro} "
+    r"ran in about 4~s and 7~s. The tables stop at $n=14$, and no certificate was computed "
+    r"for $n=15$. The dynamic program is not the obstacle, since it has $O(n2^n)$ states. "
+    r"What grows is the number of skeletons that survive~\eqref{eq:prune}, each of which "
+    r"needs all its insertions: for radii $1,\ldots,n$ it is zero for $n=10,11,12$, then 246 "
+    r"at $n=13$ and 18,660 at $n=14$ (Table~\ref{tab:coverage}). How it continues has not "
+    r"been measured."
+)
+# The statement of the new Proposition D.1. Its proof is pinned by the digest
+# of the whole appendix in the first test.
+SUPNICK_STATEMENT = (
+    r"\begin{proposition}[Maximum tour]\label{prop:supnick} Let $N\ge3$ and let "
+    r"$c_{ij}=c_{ji}$, for $1\le i,j\le N$ with $i\ne j$, be real numbers such that \[ "
+    r"c_{ij}+c_{kl}\le c_{ik}+c_{jl}\le c_{il}+c_{jk} \qquad(1\le i<j<k<l\le N). "
+    r"\tag{D.1}\label{eq:sup1} \] Then the rank cycle $\sigma^*_N$ of "
+    r"Section~\ref{sec:chain} has maximum cost among all tours. \end{proposition}"
+)
+SUPNICK_APPENDIX_SHA256 = "34400ceabd2c86816c97d0e5684597b0d9c7899c5b48b73f6e6dab9989969c0c"
+LAST_REVIEWED_SENTENCE = "This proves the closed upper endpoint."
+REVISION3 = (
+    # Section 1: what kind of result the paper proves (approved by the author).
+    (
+        r"combinatorial choice among $(n-1)!/2$ classes. For radii $1,\ldots,n$, Dan posed",
+        r"combinatorial choice among $(n-1)!/2$ classes. We ask for bounds on the global "
+        r"optimum that hold as theorems: a radius at which no cyclic order admits a placement, "
+        r"and a slightly larger one at which a placement exists. For radii $1,\ldots,n$, Dan posed",
+    ),
+    # 3,113,510,400 is the n = 14 row of Table 3.
+    (
+        r"Section~\ref{sec:results} gives these endpoints. The same method",
+        r"Section~\ref{sec:results} gives these endpoints. At $n=14$ the lower endpoint "
+        r"excludes all 3,113,510,400 classes of cyclic orders. The same method",
+    ),
+    # Supnick's maximum tour: Section 3 states the four-point condition on
+    # distinct indices and derives it from (5); Appendix D proves the theorem.
+    (
+        r"supply the tour ordering used below. Dechter",
+        r"supply the tour ordering used below; Appendix~\ref{app:supnick} proves it in the "
+        r"form we need. Dechter",
+    ),
+    (
+        r"\begin{lemma} The kernel \eqref{eq:kernel} satisfies \eqref{eq:antimonge}",
+        r"\begin{lemma}\label{lem:antimonge} The kernel \eqref{eq:kernel} satisfies \eqref{eq:antimonge}",
+    ),
+    (
+        r"For a symmetric Monge cost matrix, Supnick's extreme-tour theorem identifies this "
+        r"rank cycle as a maximum-cost tour; see the maximum-tour discussion in~\cite{survey}. "
+        r"Apply it to the matrix $-\theta_R$ on the ranked radii, with diagonal entries given "
+        r"by the same formula~\eqref{eq:kernel}. By~\eqref{eq:antimonge}, which holds for all "
+        r"positive arguments, this matrix is Monge, including the inequalities that involve "
+        r"its diagonal. The sign reversal makes $\sigma^*_N$ a minimum-angle tour. The "
+        r"classical tour theorem is the only imported ordering theorem.",
+        r"Let $N\ge3$. A tour is a Hamiltonian cycle on the vertices $1,\ldots,N$. "
+        r"Its cost is the sum of the entries $c_{ij}$ of a symmetric matrix over its "
+        r"edges, and involves no diagonal entry. The ordering theorem we use needs only the "
+        r"four-point condition on distinct indices, $c_{ij}+c_{kl}\le c_{ik}+c_{jl}\le "
+        r"c_{il}+c_{jk}$ for all $i<j<k<l$: under it, the rank cycle $\sigma^*_N$ is a "
+        r"maximum-cost tour. This is the maximum-tour part of Supnick's extreme-tour "
+        r"theorem~\cite{supnick}; see also~\cite{survey}. Proposition~\ref{prop:supnick} in "
+        r"Appendix~\ref{app:supnick} proves it for the rank cycle exactly as defined above, by "
+        r"counting tour edges across cuts, so that the result below does not depend on the "
+        r"notation in which a source prints the extremal tour. Apply it to "
+        r"$c_{ij}=-\theta_R(r_i,r_j)$ for ranked radii $0<r_1<\cdots<r_N$. "
+        r"Inequality~\eqref{eq:antimonge} with $(a,a',b,b')=(r_i,r_l,r_j,r_k)$ gives the first "
+        r"inequality of the four-point condition, and with $(a,a',b,b')=(r_i,r_j,r_k,r_l)$ the "
+        r"second, both strictly. The first of these rectangles crosses the diagonal, where "
+        r"Lemma~\ref{lem:antimonge} still applies. The sign reversal makes $\sigma^*_N$ a "
+        r"minimum-angle tour.",
+    ),
+    (
+        r"follows from \eqref{eq:antimonge} and Supnick's theorem.",
+        r"follows from \eqref{eq:antimonge} and Proposition~\ref{prop:supnick}, as just shown.",
+    ),
+    # Remark 5.3: the certificate for k <= 5000 first, then the notes, which
+    # are not part of the paper. The certificate folder has a neutral name.
+    (SEAM_REMARK, SEAM_REMARK_R3),
+    # Section 6.6: how the inputs were found and what the computation costs.
+    (
+        r"\subsection{Exact rational existence witnesses} Each row",
+        r"\subsection{Exact rational existence witnesses}\label{sec:witness} Each row",
+    ),
+    (
+        r"there are 47 Cartesian witnesses. \section{Certified results",
+        r"there are 47 Cartesian witnesses. " + SEARCH_AND_EFFORT + r" \section{Certified results",
+    ),
+    # Appendix A: the restated theorem carries the number of Theorem 5.1, the
+    # lemmas keep the numbers A.1 and A.2, and every hand-written
+    # cross-reference becomes a \ref that prints the same number.
+    (
+        r"\textbf{Theorem (fixed-order seam criterion and persistence).} For every pair",
+        r"\begingroup \renewcommand{\thetheorem}{\ref{thm:seam}} \def\theHtheorem{seam.restated} "
+        r"\begin{theorem}[Fixed-order seam criterion and persistence] For every pair",
+    ),
+    (r"\item The positive chain root exists uniquely.", r"\item\label{seam:part1} The positive chain root exists uniquely."),
+    (r"\item For each fixed $k$, there is", r"\item\label{seam:part2} For each fixed $k$, there is"),
+    (
+        r"\item For $k=1,2,3$, the complete classifications",
+        r"\item\label{seam:part3} For $k=1,2,3$, the complete classifications",
+    ),
+    (
+        r"these three values of $k$. \end{enumerate} The proof given here",
+        r"these three values of $k$. \end{enumerate} \end{theorem} \addtocounter{theorem}{-1} "
+        r"\endgroup The proof given here",
+    ),
+    (r"the weak criterion in part 1 even when", r"the weak criterion in part~\ref{seam:part1} even when"),
+    (r"growth of the chain root} Put $L=k+n$.", r"growth of the chain root}\label{app:seam-edges} Put $L=k+n$."),
+    (
+        r"\textbf{Lemma A.1 (growth without an ordering-optimality premise).} For fixed $k$, "
+        r"$R_{k,n+1}>R_{k,n}$, and $R_{k,n}\to\infty$. \emph{Proof.}",
+        r"\begin{lemma}[Growth without an ordering-optimality premise]\label{lem:growth} For "
+        r"fixed $k$, $R_{k,n+1}>R_{k,n}$, and $R_{k,n}\to\infty$. \end{lemma} \begin{proof}",
+    ),
+    (
+        r"This completes the proof. \hfill$\square$ \subsection{The least",
+        r"This completes the proof. \end{proof} \subsection{The least",
+    ),
+    (
+        r"\textbf{Lemma A.2 (triangle defect, including equality).} For any three",
+        r"\begin{lemma}[Triangle defect, including equality]\label{lem:defect} For any three",
+    ),
+    (
+        r"$\{a,c\}=\{n-1,n\}$. \emph{Proof.} Suppress",
+        r"$\{a,c\}=\{n-1,n\}$. \end{lemma} \begin{proof} Suppress",
+    ),
+    (
+        r"ordering of the three distinct radii. \hfill$\square$ For a simple path",
+        r"ordering of the three distinct radii. \end{proof} For a simple path",
+    ),
+    (r"so Lemma A.2 applies term by term", r"so Lemma~\ref{lem:defect} applies term by term"),
+    (
+        r"closing gap and small cycles} Work at",
+        r"closing gap and small cycles}\label{app:seam-feasible} Work at",
+    ),
+    (r"which exists by Appendix~A.2, consequently", r"which exists by Appendix~\ref{app:seam-edges}, consequently"),
+    (r"all three equivalences in part 1.", r"all three equivalences in part~\ref{seam:part1}."),
+    (r"constraints. Lemma A.2 bounds all four", r"constraints. Lemma~\ref{lem:defect} bounds all four"),
+    (
+        r"already computed. Appendix~A.5 also gives",
+        r"already computed. Appendix~\ref{app:seam-threshold} also gives",
+    ),
+    (
+        r"strictly larger defects by Lemma A.2. \subsection{Algebraic threshold and eventual "
+        r"persistence} We derive",
+        r"strictly larger defects by Lemma~\ref{lem:defect}. \subsection{Algebraic threshold "
+        r"and eventual persistence}\label{app:seam-threshold} We derive",
+    ),
+    (r"Lemma A.1 now implies", r"Lemma~\ref{lem:growth} now implies"),
+    (r"This proves part 2, including", r"This proves part~\ref{seam:part2}, including"),
+    (
+        r"signs checked before squaring} For each row",
+        r"signs checked before squaring}\label{app:seam-threshold-sides} For each row",
+    ),
+    (
+        r"every closing and central edge} For each edge",
+        r"every closing and central edge}\label{app:seam-chain-sides} For each edge",
+    ),
+    (
+        r"Appendices~A.6.1 and A.6.2 therefore",
+        r"Appendices~\ref{app:seam-threshold-sides} and~\ref{app:seam-chain-sides} therefore",
+    ),
+    (
+        r"On $k+2\le n\le4k$, Appendix~A.5 already",
+        r"On $k+2\le n\le4k$, Appendix~\ref{app:seam-threshold} already",
+    ),
+    (r"the equivalence in Appendix~A.4 now prove", r"the equivalence in Appendix~\ref{app:seam-feasible} now prove"),
+    (r"the entire table in part 3.", r"the entire table in part~\ref{seam:part3}."),
+)
 NEW_REFERENCES = {
     "wang-gounaris": "10.1007/s10898-020-00976-y",
     "fischer-symmetry": "10.1007/s10898-025-01584-4",
@@ -246,7 +448,7 @@ WEB_REFERENCES = ("mse-question", "packomania")
 
 
 def edited(text):
-    for old, new in EDITORIAL + DELIVERY:
+    for old, new in EDITORIAL + DELIVERY + REVISION3:
         assert text.count(old) == 1, old
         text = text.replace(old, new)
     return text
@@ -255,7 +457,18 @@ def edited(text):
 def test_every_scientific_section_and_appendix_matches_the_reviewed_source():
     reviewed = scientific_text(REVIEWED)
     assert hashlib.sha256(reviewed.encode()).hexdigest() == "2d6c96dd7319ea76b820c9968746c4a3a60284c343761631fd6eb2829569cd7a"
-    assert scientific_text(JOGO) == edited(reviewed)
+    # Revision 3 appends Appendix D after the last reviewed sentence. Everything
+    # before it is the reviewed text with the listed replacements. The new
+    # appendix is pinned by its statement, word for word, and by its digest.
+    current = scientific_text(JOGO)
+    assert edited(reviewed).endswith(LAST_REVIEWED_SENTENCE)
+    assert current.count(LAST_REVIEWED_SENTENCE + " ") == 1
+    body, appendix = current.split(LAST_REVIEWED_SENTENCE + " ")
+    assert body + LAST_REVIEWED_SENTENCE == edited(reviewed)
+    assert appendix.startswith(r"\section{Supnick's maximum tour by cut counting}\label{app:supnick} ")
+    assert appendix.count(SUPNICK_STATEMENT) == 1 and appendix.endswith(r"\end{proof}")
+    assert hashlib.sha256(appendix.encode()).hexdigest() == SUPNICK_APPENDIX_SHA256
+    # The theorem-like environments are those the reviewed source defines.
     theorem = r"\\newtheorem[^\n]+"
     assert re.findall(theorem, tex(JOGO)) == re.findall(theorem, tex(REVIEWED))
     macros = r"\\newcommand\{\\(?:Rchain|Rfull|Rstar|snapshot)\}[^\n]+"
@@ -293,10 +506,19 @@ def test_editorial_fixes_declarations_and_front_matter():
     assert 150 <= len(abstract.split()) <= 250
     assert "any finite list of at least three distinct positive integer radii" in " ".join(abstract.split())
     # The abstract names the problem class and the algorithm class of Section 6.3.
-    # Everything from the first result sentence on is the reviewed abstract with
-    # that one clause added.
+    # Its opening is the text the author approved for revision 3. Everything
+    # from the first result sentence on is the reviewed abstract with one
+    # clause added.
     flat = " ".join(abstract.split())
-    assert "We treat this nonconvex global optimization problem by a certification method" in flat
+    assert flat.startswith(
+        "How small can a central circle be if a prescribed collection of disks must touch it "
+        "externally and have pairwise disjoint interiors? This is a nonconvex global optimization "
+        "problem: the minimum is over all cyclic orders and all placements. We give a method that "
+        "encloses the optimal value between two rational bounds and records the proof as a "
+        "certificate, which a standalone verifier checks in integer and rational arithmetic. The "
+        "method applies to any finite list of at least three distinct positive integer radii. "
+        r"For radii $1,\ldots,n$ and"
+    )
     start = r"For radii $1,\ldots,n$"
     reviewed_tail = " ".join(old.split(start, 1)[1].split(r"\end{abstract}", 1)[0].split())
     clause = "enclosed angles and integer dynamic programming on induced cycles exclude every cyclic order."
@@ -306,7 +528,7 @@ def test_editorial_fixes_declarations_and_front_matter():
         "enclosed angles and a branch-and-bound over cyclic orders, pruned by integer "
         "dynamic programming on induced cycles, exclude every cyclic order.",
     )
-    assert r"\date{December 1, 2026}" in new
+    assert r"\date{December 9, 2026}" in new
     assert r"\pacs[Mathematics Subject Classification (2020)]{90C26,90C57,52C15,52C26,65G30,68V05}" in new
     assert r"\keywords{global optimization, circle packing, computer-assisted proof, " in new
     # numbers.tex: the reviewed constants, the lower bound on C_2, and the release
@@ -322,7 +544,8 @@ def test_editorial_fixes_declarations_and_front_matter():
     )
     # Data and code availability: the reviewed text with the repository URL in
     # print, without the name of an earlier release, and with the general-radii
-    # files located by path and release tag instead of a branch commit.
+    # files located by path and release tag instead of a branch commit. Revision 3
+    # says that the archived release does not contain those files.
     marker = r"\section{Data and code availability}"
     expected = old.split(marker)[1].split(r"\section*{Statements and Declarations}")[0]
     for before, after in (
@@ -336,7 +559,9 @@ def test_editorial_fixes_declarations_and_front_matter():
          "paper_assets/general_radii}{general-radii implementation}\n",
          "The general-radii implementation, in \\path{paper_assets/general_radii} of\n"
          "the same repository at tag \\GeneralRadiiCommit,\n"),
-        ("From the root of the linked revision, run", "From the root of that revision, run"),
+        ("and the 24 certificates.\nFrom the root of the linked revision, run",
+         "and the 24 certificates.\nThe tag, not the archived release above, identifies these files.\n"
+         "From the root of that revision, run"),
     ):
         assert expected.count(before) == 1, before
         expected = expected.replace(before, after)
@@ -360,8 +585,8 @@ def test_editorial_fixes_declarations_and_front_matter():
     root = ASSETS.parent
     for path in ("research/SUPNICK_SEAM_SEQUENCES.md", "research/RADIUS4_SEAM_ONSET.md",
                  "research/RADIUS5_SEAM_ONSET.md", "research/RADIUS6_SEAM_ONSET.md",
-                 "research/fable_sprint_2026-11/seam/seam_certificate.json",
-                 "research/fable_sprint_2026-11/seam/seam_verify.py"):
+                 "research/seam_onset_certificate/seam_certificate.json",
+                 "research/seam_onset_certificate/seam_verify.py"):
         assert (root / path).is_file(), path
 
 
@@ -381,9 +606,9 @@ def test_bibliography_keeps_all_cited_keys_and_dois():
         assert "doi" not in records[key] and r"\url{https://" in records[key]
     cited = {key for group in re.findall(r"\\cite\{([^}]+)\}", tex(JOGO)) for key in group.split(",")}
     assert cited == set(records)
-    # The companion is cited in the public version that contains the results
-    # quoted from it, under that version's title.
-    assert r"\url{https://arxiv.org/abs/2609.13630v4}" in records["paper-ii"]
+    # The companion is cited in the version that is public at submission time
+    # (v5, dated 2026-12-05 on its arXiv page), under that version's title.
+    assert r"\url{https://arxiv.org/abs/2609.13630v5}" in records["paper-ii"]
     assert "The minimum central circle for prescribed radius profiles" in records["paper-ii"]
     assert r"\href" not in tex(JOGO, "references.bib")
 
@@ -424,5 +649,5 @@ def test_three_pass_build_and_single_source_upload(tmp_path):
         bibliography = archive.read("main.bbl")
         assert len(re.findall(rb"\\bibitem(?:\[|\{)", bibliography)) == 29
         assert b"???" not in bibliography
-        assert b"arxiv.org/abs/2609.13630v4" in bibliography
+        assert b"arxiv.org/abs/2609.13630v5" in bibliography
         assert b"6157a64f7628e327b390d9ddd21dd3507d6035a2" not in bibliography
