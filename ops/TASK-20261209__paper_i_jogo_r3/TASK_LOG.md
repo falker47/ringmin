@@ -131,3 +131,15 @@ Append entries; do not erase failed attempts or contradictory evidence.
   `sha256sum -c`: 23 lines OK, Paper II lines unchanged
 - final test and verifier results: see `EVIDENCE.md`
 - state: `READY_FOR_REVIEW`
+
+## 2026-12-09 20:08 — Correction of the times above
+
+- the times in several headings of this log were written by estimate. By
+  the timestamps of the session (Europe/Rome): startup from 09:48 to
+  09:51, and the author's choices arrived at about 11:50; the entries
+  headed 12:30, 14:00 and 18:10 record work done between 11:53 and 12:05;
+  the texts were put to the author at 12:09 and approved at about 19:45
+  (heading 18:50); the entry headed 19:30 is of 19:50 to 19:53; the second
+  reading reported at 20:01 (heading 20:05); the final builds and checks
+  ran from 20:03 to 20:05 (heading 20:15). Commit `f67537f` is of 20:06.
+  The order of the entries is right.
