@@ -65,6 +65,10 @@ central radius be when the cyclic order and placement are both free?
 This is a nonconvex global optimization problem: the non-overlap conditions
 are reverse convex in the center coordinates~\cite{wang-gounaris}, and the
 cyclic order is a combinatorial choice among $(n-1)!/2$ classes.
+Tangency leaves one angle per disk, and for a fixed cyclic order the
+feasible angles at a given radius form a system of difference constraints
+(Section~\ref{sec:fixed}), so the nonconvexity is concentrated in the
+choice of the order.
 We ask for bounds on the global optimum that hold as theorems: a radius at
 which no cyclic order admits a placement, and a slightly larger one at which
 a placement exists.
@@ -214,7 +218,8 @@ Direct differentiation gives
  =\frac{\sqrt R}{2\sqrt{ab}(R+a+b)^{3/2}}>0.
 \end{equation}
 Integrating over $[a,a']\times[b,b']$ proves the strict inequality.
-The analytic extension to the diagonal permits this integration.
+Formula~\eqref{eq:mixed} holds on all of $(0,\infty)^2$, the diagonal
+$a=b$ included, so the rectangle may meet the diagonal.
 \end{proof}
 
 Define the relevant tour on $N$ ranked vertices as follows.

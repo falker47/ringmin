@@ -11,34 +11,35 @@ I submit the manuscript “Exact global bounds for minimum central circles
 with prescribed integer radii” for publication in the Journal of Global
 Optimization.
 
-The paper treats a nonconvex global optimization problem from circle
-packing. Disks of prescribed distinct integer radii must touch a central
-circle externally, with disjoint interiors, and the central radius is to be
-minimized over all cyclic orders and placements. For radii 1, ..., n and
-for radii 1^2, ..., n^2, with 3 <= n <= 14, it proves a lower and an upper
-bound on the global optimal value that differ by 10^-11. At n = 14 the
-lower bound excludes all 3,113,510,400 classes of cyclic orders.
+The paper certifies the global optimal value of a nonconvex unequal-circle
+problem in exact arithmetic. Disks of prescribed distinct integer radii
+must touch a central circle externally, with disjoint interiors, and the
+central radius is minimized over all cyclic orders and placements. It makes
+three contributions.
 
-The method is a certified branch-and-bound over cyclic orders. At the lower
-endpoint, outward-rounded angle enclosures and an integer dynamic program
-on induced cycles exclude every order, and a rational buffer keeps each
-exclusion strict above the endpoint. At the upper endpoint, rational
-Cartesian coordinates give a feasible placement. A standalone verifier
-replays both parts in integer and rational arithmetic in a few seconds, and
-a second implementation reproduces the twelve brackets for radii 1, ..., n.
-The certificate format applies to any list of distinct positive integer
-radii. Two structural results accompany the computation, with complete
-proofs in the paper. The angular kernel is strictly anti-Monge, so
-Supnick's tour solves the adjacent-chain relaxation for arbitrary distinct
-radii. For consecutive radii k, ..., n a single seam deficit decides
-feasibility of that tour at the chain root, with first failures at
-n = 8, 13, 17 for k = 1, 2, 3. For radii 1, ..., n the canonical order is
-globally optimal through n = 7.
+Exact certificates in place of tolerances. For radii 1, ..., n and
+1^2, ..., n^2 with 3 <= n <= 14 (24 instances, up to 3.1·10^9 cyclic orders
+each) the optimal value is enclosed in an interval of width 10^-11. Every
+cyclic order is excluded at the lower endpoint by a branch-and-bound whose
+bounds come from a dynamic program over subsets; the upper endpoint has a
+rational feasible point. A standard-library verifier replays both parts in
+integer and rational arithmetic in a few seconds.
 
-I believe the paper fits the journal. It gives computer-assisted global
-optimality certificates for a packing problem, in the line of the
-interval-based proofs for circle packing and covering that the journal has
-published, and it does so with a combinatorial bound and exact arithmetic.
+A relaxation solved explicitly. The adjacent-pair relaxation is a traveling
+salesman problem with an anti-Monge kernel, so Supnick's tour is optimal
+for arbitrary distinct radii.
+
+An exact test of tightness. For consecutive radii a single inequality
+decides whether the relaxation bound is attained by its own order. For
+radii 1, ..., n it is attained through n = 7 and fails from n = 8.
+
+The work continues a line published in this journal: rigorous
+computer-assisted proofs for packing problems (Markót 2021; Montanher et
+al. 2019), reliable global optimization for circle covering (Cafieri and
+Messine 2025) and global optimization of unequal-circle packing (Grosso et
+al. 2010; Wang and Gounaris 2021; Fischer et al. 2026). It differs in using
+a combinatorial relaxation and exact arithmetic in place of interval or
+spatial branch-and-bound.
 
 The manuscript has not been published and is not under consideration
 elsewhere. A preprint is available as arXiv:2607.28654 (DOI

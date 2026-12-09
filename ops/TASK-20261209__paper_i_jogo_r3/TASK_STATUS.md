@@ -74,12 +74,13 @@ The author chose, on 2026-12-09, all of the following.
 
 ## Delta
 
-`main.tex`: abstract opening, date, two sentences in Section 1, one clause
-in the related work, Section 3 (one paragraph, one label, one citation in
+`main.tex`: abstract opening, date, three sentences in Section 1, one clause
+in the related work, Section 3 (one paragraph, one label, one sentence in
+the proof of Lemma 3.1, one citation in
 the proof of Theorem 3.2), Remark 5.3, the new Section 6.6, one sentence in
 Section 10, Appendix A wrappers and sixteen references, the new Appendix D.
 `references.bib`: one URL. `numbers.tex`: the tag. One new replacement
-group of 36 entries in the regression test. Four files moved and a
+group of 37 entries in the regression test. Four files moved and a
 `README.md` added beside them. Four exact or interval checks and two
 negative controls in `independent_check/fable_proofcheck/`.
 

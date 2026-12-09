@@ -49,7 +49,7 @@ for `3 <= N < 400`. Its verdict was to accept with minor changes:
 | 4 | the heading “attains every bound” says more than the text below it | it reads “attains the least bound at every cut” |
 | 5 | the forest step does not say why there is no cycle | “the only cycle formed by tour edges is the tour itself” added |
 | 6 | Section 3 uses “tour” before defining it and does not say `N >= 3` | both added at the start of the new paragraph |
-| 7 | in the proof of Lemma 3.1, the sentence on the “analytic extension to the diagonal” (the kernel is defined there already); positivity is not printed beside (5); Section 4 reuses the letter `c`; the direct check of (A.5) in Appendix A is a sketch | not changed. This is text of the reviewed draft outside the items of this revision, and the first two touch a proof and a displayed condition. Left for the author to decide |
+| 7 | in the proof of Lemma 3.1, the sentence on the “analytic extension to the diagonal” (the kernel is defined there already); positivity is not printed beside (5); Section 4 reuses the letter `c`; the direct check of (A.5) in Appendix A is a sketch | text of the reviewed draft outside the items of this revision, left for the author to decide. The author chose to replace the sentence in the proof of Lemma 3.1 (second commit); the other three are unchanged |
 
 After these fill-ins the digest and the counts of the regression were
 recomputed and the PDF rebuilt (31 pages, the same numbering).
@@ -71,6 +71,9 @@ recomputed and the PDF rebuilt (31 pages, the same numbering).
 | §10: the tag, not the archived release, identifies the general-radii files | the Zenodo record 10.5281/zenodo.22849826 is the release `v1.1.0-dcg-presubmission` of 2026-09-19, which predates `paper_assets/general_radii/` | supported |
 | Bibliography: companion cited as arXiv:2609.13630v5 | abstract page read on 2026-12-09: `[v5] Sat, 5 Dec 2026 12:46:29 UTC` is the latest version, same title; the abstract of `submission/arxiv_p2_v5/` states the four constants that Paper I quotes | version and title observed; PDF, ancillary files and other metadata of v5 not compared |
 | Cover letter: “in a few seconds” | the two verifier times above | supported |
+| §1: “Tangency leaves one angle per disk, and for a fixed cyclic order the feasible angles at a given radius form a system of difference constraints (Section 4), so the nonconvexity is concentrated in the choice of the order” | Section 2: a disk tangent to the central circle is fixed by one polar angle; Section 4: at fixed radius and order the conditions (7) are two-sided bounds on differences of angles, and the constraint set expands with the radius | supported |
+| Proof of Lemma 3.1: “Formula (6) holds on all of `(0,oo)^2`, the diagonal `a = b` included, so the rectangle may meet the diagonal” | the kernel (2) is `2 arcsin sqrt(ab/((R+a)(R+b)))`, and `ab/((R+a)(R+b))` lies strictly between 0 and 1 for positive `a`, `b`, `R`, so the kernel is smooth there; the derivative (6) does not single out `a = b`; check `P1-K4` of `independent_check/fable_proofcheck` derives (6) symbolically for positive `R`, `a`, `b`, with no condition `a != b` | supported; replaces a sentence of the reviewed draft that spoke of an “analytic extension” |
+| Cover letter, second form: 24 instances, up to `3.1·10^9` cyclic orders each; six papers of the journal; “attained through `n = 7` and fails from `n = 8`” | `13!/2 = 3,113,510,400`, twelve brackets in each of Tables 2 and 5; `references.bib` gives the Journal of Global Optimization for `markot21`, `markot19`, `cafieri-messine`, `grosso`, `wang-gounaris`, `fischer-symmetry`; Corollary 5.2: `R*(n) = R_(1,n)` for `3 <= n <= 7`, and for every `n >= 8` the placement of the canonical order at `R_(1,n)` is infeasible | supported |
 
 ## Claim ledger
 
@@ -82,7 +85,7 @@ recomputed and the PDF rebuilt (31 pages, the same numbering).
 | Seam onsets for every `k` | not claimed by the paper; Remark 5.3 names repository notes | `knowledge/FIXED_ORDER_THEORY.md` owns the status | — | outside the paper |
 | Brackets of Tables 2 and 5 | computer-certified finite results, unchanged | both verifiers of Section 10 rerun | standalone verifiers | — |
 | Run times of §6.6 | engineering fact | sources above | — | one machine, wall clock |
-| No theorem statement, hypothesis, table body or constant changed | engineering fact | regression test (36 listed replacements, table bodies compared with the exporter) | — | — |
+| No theorem statement, hypothesis, table body or constant changed | engineering fact | regression test (37 listed replacements, table bodies compared with the exporter) | — | — |
 
 ## Commands and checks
 
@@ -124,11 +127,11 @@ persistence)”; “Lemma A.1”, “Lemma A.2”; “Appendix A.2”, “A.4”
 - generation commit: the commit that carries this file; the release tag
   `paper-i-jogo-r3` is to be created by the author on it or after it
 - schema/hash (SHA-256): the three copies of `main.pdf`
-  `92c382ad316a31cd95fe2eb77f2d149942e617337e621abf1b54d4e088ca3bb7`;
+  `4307f863eca14ee1506e4fe4f63c200134dc309588e26d385b2c5dcfbc0bbbf4`;
   `p1_jogo/latex_source.zip`
-  `91e277d0d298039b1e37811866892b6c48114467753ec24d26d7d1e7dd99331f`;
+  `2f6a62105000ab79362ee1d85ebb80045882feb2b1af6626f79caa1500bfb61f`;
   `arxiv_p1_v5/arxiv_p1_v5_source.tar.gz`
-  `bfe7bd6a46c9b36be795058293ff196a12e1071f2af7229e470950b4e54a2e81`;
+  `b805bd7c0a6809b068b3e8152e5f15413b8635ebe8ffc9ad878a88e2a3778735`;
   `Fig1.pdf` to `Fig6.pdf` as in the previous commit
 - independent verifier: the regression test rebuilds the PDF and the
   upload archive in a temporary folder
@@ -152,6 +155,17 @@ persistence)”; “Lemma A.1”, “Lemma A.2”; “Appendix A.2”, “A.4”
 - The drafts of the abstract, of Section 1 and of the cover letter that
   the earlier reading had produced did not reach this task. New drafts
   were written and approved by the author in their final wording.
+  The earlier drafts arrived after commit `f67537f`. One of them cited
+  Montanher et al. (2019), on squares in a circle, as a proof for circle
+  packing; the abstract draft had 256 words against the 250 the journal
+  allows; the Section 1 draft repeated two sentences of the related-work
+  paragraph. The author compared them with the committed texts and
+  chose: the abstract stays; Section 1 takes one sentence of the draft;
+  the cover letter takes the draft's form, with that citation corrected,
+  the problem stated in its first paragraph, “certifies the global
+  optimal value” for “determines global optima” and “solved explicitly”
+  for “solved in closed form”; the sentence in the proof of Lemma 3.1
+  is replaced (row 7 of the second reading).
 - No experiment at `n = 15` exists. Section 6.6 therefore says only that
   no certificate was computed and that the growth has not been measured.
 - Controls `P1-X7` and `P1-X8` show that neither inequality of (D.1) can be
@@ -177,6 +191,31 @@ persistence)”; “Lemma A.1”, “Lemma A.2”; “Appendix A.2”, “A.4”
   and `Fig1.pdf` to `Fig6.pdf` are not in the diff
 - generated files unexpectedly changed: none; the three `main.pdf`, the
   archive and the tarball of Paper I are the intended regeneration
+
+### Second commit: the author's choices on the late drafts
+
+- `python -m pytest tests/test_journal_p1_jogo.py`: exit 0, `7 passed in
+  4.10s`; whole suite: exit 0, `154 passed, 1 skipped, 4 subtests passed in
+  88.67s`, the same skip as before; `verify_global_brackets.py`: exit 0;
+  `verify_radii_certificate.py --all`: 24 lines `PASS`;
+  `python -I -B independent_check/fable_proofcheck P1`: exit 0, `52 items,
+  0 failures`. All five were run after the rebuild. One equation number
+  in `MATH_DIFF.md` and this dossier were edited after the whole-suite
+  run; the regression test, which reads `MATH_DIFF.md`, was repeated on
+  the final tree (`7 passed in 3.91s`). The seam verifiers were not
+  rerun: no file they read changed
+- `build.py`: 31 pages, 3 passes, no unresolved reference, no overfull
+  box; `sha256sum -c SHA256SUMS`: 23 lines `OK`
+- `git status --short`: 14 modified tracked files (`main.tex`, the
+  regression test, `MATH_DIFF.md`, the cover letter, `CURRENT_STATUS.md`,
+  the three files of this dossier, `SHA256SUMS`, and the five regenerated
+  binary files of Paper I); nothing untracked
+- complete `git diff` inspected: yes, every text file; of the binary
+  files only the digests
+- `git diff --check`: exit 0, no output; no lone carriage return in any
+  changed text file (byte count)
+- protected paths unexpectedly changed: none; the Paper II packages, the
+  certificates and the six figures are not in the diff
 
 ## Residual uncertainty
 

@@ -287,7 +287,10 @@ REVISION3 = (
     # Section 1: what kind of result the paper proves (approved by the author).
     (
         r"combinatorial choice among $(n-1)!/2$ classes. For radii $1,\ldots,n$, Dan posed",
-        r"combinatorial choice among $(n-1)!/2$ classes. We ask for bounds on the global "
+        r"combinatorial choice among $(n-1)!/2$ classes. Tangency leaves one angle per disk, "
+        r"and for a fixed cyclic order the feasible angles at a given radius form a system of "
+        r"difference constraints (Section~\ref{sec:fixed}), so the nonconvexity is "
+        r"concentrated in the choice of the order. We ask for bounds on the global "
         r"optimum that hold as theorems: a radius at which no cyclic order admits a placement, "
         r"and a slightly larger one at which a placement exists. For radii $1,\ldots,n$, Dan posed",
     ),
@@ -307,6 +310,13 @@ REVISION3 = (
     (
         r"\begin{lemma} The kernel \eqref{eq:kernel} satisfies \eqref{eq:antimonge}",
         r"\begin{lemma}\label{lem:antimonge} The kernel \eqref{eq:kernel} satisfies \eqref{eq:antimonge}",
+    ),
+    # Proof of Lemma 3.1: the kernel is defined on the diagonal, so nothing is
+    # extended. The statement of the lemma is unchanged (approved by the author).
+    (
+        r"The analytic extension to the diagonal permits this integration.",
+        r"Formula~\eqref{eq:mixed} holds on all of $(0,\infty)^2$, the diagonal $a=b$ included, "
+        r"so the rectangle may meet the diagonal.",
     ),
     (
         r"For a symmetric Monge cost matrix, Supnick's extreme-tour theorem identifies this "

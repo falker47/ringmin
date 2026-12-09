@@ -38,7 +38,7 @@ scope, the [log](ops/TASK-20261209__paper_i_jogo_r3/TASK_LOG.md) and the
 Done in this task, with evidence in the dossier: Appendix D rechecked line
 by line, by new exact and interval checks, and by an agent that had not
 written it; every added sentence checked against its source; the
-regression test with the 36 replacements of revision 3; the full test
+regression test with the 37 replacements of revision 3; the full test
 suite; both verifiers of Section 10; both verifiers of the seam
 certificate and its negative controls from the new folder; the PDF and
 both packages rebuilt, with the Paper II packages unchanged by SHA-256.

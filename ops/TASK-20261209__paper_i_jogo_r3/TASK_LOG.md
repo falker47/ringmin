@@ -143,3 +143,27 @@ Append entries; do not erase failed attempts or contradictory evidence.
   reading reported at 20:01 (heading 20:05); the final builds and checks
   ran from 20:03 to 20:05 (heading 20:15). Commit `f67537f` is of 20:06.
   The order of the entries is right.
+
+## 2026-12-09 23:31 — The author's choices on the earlier drafts
+
+- the drafts of the abstract, of Section 1 and of the cover letter from
+  the earlier reading arrived after commit `f67537f`. Compared with the
+  committed texts: the abstract draft has 256 words (the journal allows
+  250); the Section 1 draft repeats two sentences of the related-work
+  paragraph and drops the pyramid order and the date of the question; the
+  letter draft cites a paper on squares in a circle as circle packing
+- put to the author at 22:31 with the final wording of each alternative,
+  together with the open remark on the proof of Lemma 3.1. Answers:
+  abstract unchanged; one sentence of the draft added to Section 1; the
+  letter in the draft's form, corrected; the sentence in the proof of
+  Lemma 3.1 replaced
+- applied at 23:31: two edits in `main.tex`, one entry changed and one
+  added in `REVISION3` (37), the three central paragraphs of the cover
+  letter replaced; `MATH_DIFF.md` updated (66,009 characters, new digest,
+  row for Lemma 3.1). The digest of Appendix D is unchanged
+- PDF rebuilt, 31 pages, no unresolved reference, no overfull box; both
+  Paper I packages rebuilt and `SHA256SUMS` refreshed, 23 lines OK, the
+  Paper II lines unchanged
+- one source in the new evidence rows was first written from memory and
+  did not match the dossier; replaced by the check that derives (6),
+  `P1-K4`, before the commit
