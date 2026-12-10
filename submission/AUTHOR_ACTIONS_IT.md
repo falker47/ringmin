@@ -10,8 +10,8 @@ ci sono due approvazioni, perché cambiano il PDF.
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
 | 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 sulla pagina arXiv, vista il 2026-12-09 |
 | 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> risulta pubblico (visto il 2026-12-09) |
-| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | ora: il tag `paper-i-jogo-r3` esiste dal 2026-12-09 (sezione 3) |
-| 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo il passo 3 |
+| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | **inviata** il 10 dicembre, annuncio previsto l'11 dicembre alle 02:00 ora italiana |
+| 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo l'annuncio della v5 di Paper I |
 
 ## 0. Le due dichiarazioni sull'uso dell'AI
 
@@ -61,10 +61,15 @@ manoscritto rimanda al tag `paper-i-jogo-r3` (Osservazione 5.3 e Sezione
 byte per byte a quelli tracciati
 ([prove](../ops/TASK-20261209__paper_i_r3_tag_rebuild/EVIDENCE.md)).
 
-Carica solo
-`arxiv_p1_v5/arxiv_p1_v5_source.tar.gz` con i campi di
-[`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Anche qui il
-titolo cambia.
+La sostituzione è stata inviata il 10 dicembre dal tuo account
+(`submit/8505486`) con il solo `arxiv_p1_v5/arxiv_p1_v5_source.tar.gz` e i
+campi di [`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Il PDF
+che arXiv ha compilato contiene ogni pagina di `arxiv_p1_v5/main.pdf` byte
+per byte, più il timbro di arXiv. I commenti sono stati accorciati a 353
+caratteri (arXiv ne accetta al massimo 400), togliendo la frase con il
+titolo precedente. Resta da vedere che esca come v5 e da chiedere il
+cross-list `math.OC`, che arXiv accetta solo dopo l'annuncio
+([prove](../ops/TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md)).
 
 ## 4. JOGO, Paper I
 
@@ -91,12 +96,14 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
 - **Revisori suggeriti:** [SIDMA](p2_sidma/SUGGESTED_REVIEWERS.md),
   [JOGO](p1_jogo/SUGGESTED_REVIEWERS.md). Solo dati letti su pagine
   pubbliche, con la fonte.
-- **Categoria arXiv di Paper I.** Oggi è solo `cs.CG`. Aggiungere `math.OC`
-  la rende coerente con la rivista scelta.
+- **Categoria arXiv di Paper I.** Oggi è solo `cs.CG`. Hai scelto di
+  aggiungere `math.OC` (10 dicembre): si chiede con l'azione “Cross list”
+  dopo l'annuncio della v5.
 
 ## Cosa non è stato verificato
 
-- La compilazione di arXiv e quella di Editorial Manager.
+- La compilazione di Editorial Manager. Quella di arXiv è verificata per
+  la v5 di entrambi i paper.
 - I moduli dietro il login dei due sistemi di sottomissione.
 - La dimostrazione del teorema del tasso da parte di un revisore umano.
 

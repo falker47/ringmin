@@ -51,9 +51,10 @@ not the recommended source for any future publication.
 **Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
 below). Its replacement by v5 was submitted on 2026-12-05; the arXiv
 abstract page read on 2026-12-09 lists v5 as the latest version (see
-below). The Paper I replacement and the two
-journal submissions are prepared; nothing in this repository records them
-as uploaded.
+below). The Paper I replacement by v5 was submitted on 2026-12-10 and
+awaits announcement; it is not public (see below). The two journal
+submissions are prepared; nothing in this repository records them as
+uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
@@ -110,6 +111,23 @@ packages are rebuilt from these sources. The annotated tag
 the tag are byte-identical to the tracked ones: ten files, ten equal
 SHA-256 digests, on the machine that built the tracked ones
 ([evidence](../ops/TASK-20261209__paper_i_r3_tag_rebuild/EVIDENCE.md)).
+
+**Paper I, v5 submitted on 2026-12-10, not yet announced.** The
+replacement of 2607.28654 was submitted from the author's account with the
+tarball of [`submission/arxiv_p1_v5/`](../submission/arxiv_p1_v5/SUBMIT_HERE.md)
+alone (arXiv identifier of the submission `submit/8505486`, status
+“submitted”; the arXiv receipt schedules the announcement for 2026-12-11
+01:00 UTC). arXiv compiled it with TeX Live 2025 into 31 pages; every page
+content stream and every embedded font program of the package PDF is
+byte-identical in arXiv's preview PDF, which adds arXiv's stamp on the
+first page and ToUnicode maps with a few more entries. Title, authors,
+abstract, MSC classes and the license are those of the package; the
+category stays `cs.CG`. The comments are `COMMENTS.txt` shortened from 459
+to 353 characters, because arXiv accepts at most 400: the sentence giving
+the earlier title was removed, by the author's choice. The cross-list
+`math.OC` chosen by the author cannot be requested while the replacement
+is pending. Its version number and announcement are not yet observed
+([evidence](../ops/TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md)).
 
 `arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I
 packages until revision 3 (from `paper-i-jogo-r2`);
