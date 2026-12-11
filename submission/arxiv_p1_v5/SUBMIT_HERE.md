@@ -40,7 +40,7 @@ with the fields below and the pages of `main.pdf`
 | Abstract | Paste [`ABSTRACT.txt`](ABSTRACT.txt). |
 | Comments | Paste [`COMMENTS.txt`](COMMENTS.txt) (353 characters; arXiv accepts at most 400). |
 | Primary category | `cs.CG` (unchanged) |
-| Cross-list | none in the replacement form. `math.OC`, chosen by the author on 2026-12-10, is requested with the “Cross list” action now that v5 is announced; not requested yet on 2026-12-11. |
+| Cross-list | none in the replacement form. `math.OC`, chosen by the author on 2026-12-10, was requested with the “Cross list” action on 2026-12-11, after the announcement of v5 (`submit/8513069`, “submitted”). |
 | MSC class | `90C26, 90C57, 52C15, 52C26, 65G30, 68V05` |
 | Report number, journal reference, DOI | Leave empty. |
 

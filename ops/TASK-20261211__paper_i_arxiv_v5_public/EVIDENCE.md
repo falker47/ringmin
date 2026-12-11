@@ -22,6 +22,7 @@ task_mode=STRICT
 | 18 of the 44 ToUnicode maps differ: 16 gain one to four entries; those of CMEX10 and CMEX9 gain 143 and replace 20 private-use targets | engineering fact | part 2, tables parsed from both files | yes | the maps of the earlier preview PDF were not kept, so they are not compared with these |
 | The text extracted from the public PDF is that of `main.pdf` plus 145 characters on 14 pages, all produced by the entries above | engineering fact | part 3 | no (one extractor, Xpdf) | the order of extraction differs on those pages and is not compared |
 | The public PDF agrees with what the earlier dossier recorded for the preview PDF: 127 streams in common with `main.pdf`, 27 of `main.pdf` unmatched (8 object streams, 1 cross-reference stream, 18 ToUnicode maps), no page content stream missing | engineering fact | part 1 against the rows of the [earlier evidence](../TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md) | yes | the preview PDF itself was not kept; it had 160 streams and 642099 bytes, the public one 161 and 643327 |
+| The cross-list `math.OC` for 2607.28654 is requested as `submit/8513069`, status “submitted” | engineering fact | account page after “Submit cross list” | yes, arXiv's own records | no receipt read; not public: the API still gives `cs.CG` alone |
 
 ## Commands and checks
 
@@ -45,7 +46,11 @@ repository; `PKG` is `submission/arxiv_p1_v5`.
 | control: `compare_public_pdf.py PKG/main.pdf PKG/main.pdf` | exit 0; 154 of 154 streams; 31 pages identical text | the script passes an identical file | |
 | control: the same with the two arguments swapped | exit 1; page 1 fails on content, font dictionaries, ToUnicode, XObjects, links; one font program missing; 27 other pages fail on ToUnicode | the script sees the stamp and the direction of the map differences | |
 | control: `compare_public_pdf.py PKG/main.pdf submission/arxiv_p2_v5/main.pdf` | exit 1; 31 against 14 pages; content 0 of 31 | the script fails another paper | |
-| `https://arxiv.org/user` in the author's Chrome | arXiv's login page | whether the cross-list could be requested in this task | |
+| `https://arxiv.org/user` in the author's Chrome, first attempt | arXiv's login page | whether the cross-list could be requested | |
+| the same after the author's login: “Cross” action of 2607.28654 | `submit/8513069/cross`, “Add a cross list to 2607.28654”; title, author, abstract, comments of v5; primary `cs.CG`; no cross list; no certification asked | the form acts on this record and changes nothing else | |
+| “Mathematics”, “Optimization and Control”, “Add” | “Cross-list categories saved.”; “Cross lists: Optimization and Control (math.OC)” | the category added is the one the author chose | |
+| “Submit cross list”, then the account page | “Cross list submitted”; `submit/8513069`, “Cross list of 2607.28654”, “submitted” | arXiv's record of the request | the announcement; arXiv's e-mail receipt, not read |
+| `curl https://export.arxiv.org/api/query?id_list=2607.28654` at `07:52:08Z` | `2607.28654v5`, category `cs.CG` only | the cross-list is not public yet | |
 
 The public PDF and the saved arXiv answers are not added to the
 repository: the PDF is arXiv's own file, identified above by its digest.
@@ -78,12 +83,13 @@ repository: the PDF is arXiv's own file, identified above by its digest.
   for 16 of the 18 maps and not for the two extension fonts
 - no renderer on this machine (`pdftoppm`, PyMuPDF absent): no pixel
   comparison
-- the cross-list was not requested: login page
+- the first attempt at the cross-list stopped at arXiv's login page; it
+  was made after the author's login
 
 ## Final diff inspection
 
 - `git status --short`: the four changed files and this folder, nothing
-  else
+  else, at each of the two commits
 - complete `git diff` inspected: yes
 - untracked additions inspected directly: yes, the five files of this
   folder read in full
@@ -99,5 +105,6 @@ repository: the PDF is arXiv's own file, identified above by its digest.
 No page was rendered and compared pixel by pixel: that the public PDF
 shows the same pages is inferred from the equality of every object that
 draws them. The source and the HTML version that arXiv serves for v5 were
-not compared with the package. The cross-list `math.OC` is not requested.
+not compared with the package. The cross-list `math.OC` is requested and
+not announced: it is not among the public categories yet.
 The hosted CI runs of `882fa5f` were not read.

@@ -75,8 +75,9 @@ abstract, commenti, classi MSC, categoria e licenza sono quelli del
 pacchetto, campo per campo. Il PDF pubblico ha le 31 pagine di
 `arxiv_p1_v5/main.pdf`, più il timbro di arXiv; il testo che se ne copia
 ha in più i simboli grandi (sommatorie, integrali, radici, parentesi), che
-arXiv rende leggibili e il PDF del pacchetto no. Resta da chiedere il
-cross-list `math.OC`: serve il tuo login su arXiv
+arXiv rende leggibili e il PDF del pacchetto no. Il cross-list `math.OC`
+è stato chiesto l'11 dicembre dal tuo account (`submit/8513069`, stato
+“submitted”): comparirà tra le categorie quando arXiv lo annuncia
 ([prove](../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
 
 ## 4. JOGO, Paper I
@@ -105,8 +106,8 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
   [JOGO](p1_jogo/SUGGESTED_REVIEWERS.md). Solo dati letti su pagine
   pubbliche, con la fonte.
 - **Categoria arXiv di Paper I.** Oggi è solo `cs.CG`. Hai scelto di
-  aggiungere `math.OC` (10 dicembre): si chiede con l'azione “Cross list”
-  ora che la v5 è annunciata. L'11 dicembre non è ancora stato chiesto.
+  aggiungere `math.OC` (10 dicembre): il cross-list è stato chiesto l'11
+  dicembre (`submit/8513069`) e aspetta l'annuncio di arXiv.
 
 ## Cosa non è stato verificato
 

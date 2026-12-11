@@ -7,7 +7,7 @@ state=READY_FOR_REVIEW
 started_at=2026-12-11
 updated_at=2026-12-11
 arxiv_public=2607.28654v5, dated 2026-12-10 09:02:01 UTC, in the cs.CG listing of 2026-12-11
-cross_list=math.OC not requested: arXiv asked for a login in this task's browser session
+cross_list=math.OC requested as submit/8513069, status "submitted"; not public yet
 ```
 
 ## Objective
@@ -54,7 +54,8 @@ Five new files in this folder (two of them scripts, under `checks/`). In
 and its Paper I v5 paragraph. `CURRENT_STATUS.md` rewritten for this task.
 Row 3, row 4, Section 3 and the category note of `AUTHOR_ACTIONS_IT.md`.
 One paragraph and the cross-list row of `SUBMIT_HERE.md`. No file under
-`paper_assets/` and no built file under `submission/` changes.
+`paper_assets/` and no built file under `submission/` changes. A second
+commit records the cross-list request in the same files.
 
 ## Protected paths potentially affected
 
@@ -81,12 +82,12 @@ One paragraph and the cross-list row of `SUBMIT_HERE.md`. No file under
   in full, whitespace checks passed
 - [x] no built or generated file changed
 - [x] state set to `READY_FOR_REVIEW`
-- [ ] cross-list `math.OC` requested: not done, see Blockers
+- [x] cross-list `math.OC` requested: `submit/8513069`, “submitted”
 
 ## Blockers
 
-For the cross-list only: <https://arxiv.org/user> answered with the login
-page in the author's Chrome. The login is the author's to make.
+None. The first attempt at the cross-list stopped at arXiv's login page;
+the author then logged in.
 
 ## Handoff
 
@@ -101,8 +102,13 @@ pages. The earlier dossier said the maps had “a few more entries”, from
 the one map it read: true of 16; the two extension fonts gain 143 entries
 each and 20 standard code points in place of private-use ones.
 
-Not covered: a pixel comparison of the rendered pages; the source and the
-HTML version of v5; the cross-list.
+The cross-list `math.OC` was requested from the author's account after
+the author's login: `submit/8513069`, “Cross list of 2607.28654”, status
+“submitted”. The public record still has `cs.CG` alone.
 
-Next atomic task: after the author's login at arXiv, request the
-cross-list `math.OC` for 2607.28654 and record what arXiv answers.
+Not covered: a pixel comparison of the rendered pages; the source and the
+HTML version of v5; the announcement of the cross-list.
+
+Next atomic task: once arXiv announces the cross-list `submit/8513069`,
+confirm that `math.OC` is among the categories of 2607.28654 and record
+it in `knowledge/PUBLICATION_HISTORY.md`.

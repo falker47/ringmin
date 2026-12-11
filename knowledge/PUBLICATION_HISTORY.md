@@ -148,7 +148,9 @@ delimiters, radical signs). The submission task had read one of the 18
 maps and described them all as having a few more entries. No page was
 rendered and compared pixel by pixel; the source and the HTML version
 that arXiv serves for v5 were not compared with the package. The
-cross-list `math.OC` chosen by the author is not requested yet
+cross-list `math.OC` chosen by the author was requested on 2026-12-11
+from the author's account (`submit/8513069`, status “submitted”); the
+public record still lists `cs.CG` alone
 ([evidence](../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
 
 `arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I

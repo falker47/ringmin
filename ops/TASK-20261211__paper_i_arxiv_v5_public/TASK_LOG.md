@@ -83,3 +83,34 @@ clock of the command; the others are approximate, to the few minutes.
   `submission/arxiv_p1_v5/SUBMIT_HERE.md`
 - unresolved items: the cross-list `math.OC`
 - exactly one next atomic task: as in [`TASK_STATUS.md`](TASK_STATUS.md)
+
+## 2026-12-11 08:50 — Cross-list requested, after the author's login
+
+- the author logged in at arXiv in the open tab and said so in this
+  task; the session never saw a password
+- the account page listed no pending submission (the replacement
+  `submit/8505486` is no longer under “Article Submissions”) and the two
+  articles the account owns
+- the “Cross” action of 2607.28654 opened `submit/8513069/cross`, “Add a
+  cross list to 2607.28654”, with the title, author, abstract and
+  comments of v5, primary “Computational Geometry (cs.CG)” and no cross
+  list. The form has two selections and two buttons, and no
+  certification or agreement
+- selected “Mathematics”, then “Optimization and Control” (`math.OC`).
+  “Add” answered “Cross-list categories saved.” and the page showed
+  “Cross lists: Optimization and Control (math.OC)”. Then “Submit cross
+  list”
+- the account page answered “Cross list submitted” and lists
+  `submit/8513069`, type “Cross list of 2607.28654”, status “submitted”
+- arXiv API at 08:52 (`2026-12-11T07:52:08Z`): 2607.28654v5 still has the
+  category `cs.CG` alone
+
+## 2026-12-11 08:54 — Second handoff
+
+- final state: `READY_FOR_REVIEW`
+- files changed after the first commit (`e65e617`): this folder;
+  `knowledge/PUBLICATION_HISTORY.md`, `CURRENT_STATUS.md`,
+  `submission/AUTHOR_ACTIONS_IT.md`,
+  `submission/arxiv_p1_v5/SUBMIT_HERE.md`
+- unresolved items: the announcement of the cross-list
+- exactly one next atomic task: as in [`TASK_STATUS.md`](TASK_STATUS.md)
