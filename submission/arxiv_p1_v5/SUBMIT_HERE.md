@@ -26,6 +26,10 @@ and the fields below; arXiv's PDF contains every page content stream and
 font program of `main.pdf` byte for byte, plus arXiv's stamp
 ([evidence](../../ops/TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md)).
 
+**Public as v5**, read on 2026-12-11: <https://arxiv.org/abs/2607.28654v5>,
+with the fields below and the pages of `main.pdf`
+([evidence](../../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
+
 ## Form fields, in order
 
 | Field | Value |
@@ -36,7 +40,7 @@ font program of `main.pdf` byte for byte, plus arXiv's stamp
 | Abstract | Paste [`ABSTRACT.txt`](ABSTRACT.txt). |
 | Comments | Paste [`COMMENTS.txt`](COMMENTS.txt) (353 characters; arXiv accepts at most 400). |
 | Primary category | `cs.CG` (unchanged) |
-| Cross-list | none in the replacement form. `math.OC`, chosen by the author on 2026-12-10, is requested with the “Cross list” action once v5 is announced. |
+| Cross-list | none in the replacement form. `math.OC`, chosen by the author on 2026-12-10, is requested with the “Cross list” action now that v5 is announced; not requested yet on 2026-12-11. |
 | MSC class | `90C26, 90C57, 52C15, 52C26, 65G30, 68V05` |
 | Report number, journal reference, DOI | Leave empty. |
 

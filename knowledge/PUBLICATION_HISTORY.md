@@ -51,10 +51,9 @@ not the recommended source for any future publication.
 **Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
 below). Its replacement by v5 was submitted on 2026-12-05; the arXiv
 abstract page read on 2026-12-09 lists v5 as the latest version (see
-below). The Paper I replacement by v5 was submitted on 2026-12-10 and
-awaits announcement; it is not public (see below). The two journal
-submissions are prepared; nothing in this repository records them as
-uploaded.
+below). The Paper I replacement is public as arXiv:2607.28654v5, read on
+2026-12-11 (see below). The two journal submissions are prepared; nothing
+in this repository records them as uploaded.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
@@ -112,22 +111,45 @@ the tag are byte-identical to the tracked ones: ten files, ten equal
 SHA-256 digests, on the machine that built the tracked ones
 ([evidence](../ops/TASK-20261209__paper_i_r3_tag_rebuild/EVIDENCE.md)).
 
-**Paper I, v5 submitted on 2026-12-10, not yet announced.** The
+**Paper I, v5 submitted on 2026-12-10, public on 2026-12-11.** The
 replacement of 2607.28654 was submitted from the author's account with the
 tarball of [`submission/arxiv_p1_v5/`](../submission/arxiv_p1_v5/SUBMIT_HERE.md)
-alone (arXiv identifier of the submission `submit/8505486`, status
-“submitted”; the arXiv receipt schedules the announcement for 2026-12-11
-01:00 UTC). arXiv compiled it with TeX Live 2025 into 31 pages; every page
-content stream and every embedded font program of the package PDF is
-byte-identical in arXiv's preview PDF, which adds arXiv's stamp on the
-first page and ToUnicode maps with a few more entries. Title, authors,
-abstract, MSC classes and the license are those of the package; the
-category stays `cs.CG`. The comments are `COMMENTS.txt` shortened from 459
-to 353 characters, because arXiv accepts at most 400: the sentence giving
-the earlier title was removed, by the author's choice. The cross-list
-`math.OC` chosen by the author cannot be requested while the replacement
-is pending. Its version number and announcement are not yet observed
+alone (arXiv identifier of the submission `submit/8505486`; the arXiv
+receipt scheduled the announcement for 2026-12-11 01:00 UTC). arXiv
+compiled it with TeX Live 2025 into 31 pages; every page content stream
+and every embedded font program of the package PDF was byte-identical in
+arXiv's preview PDF. The comments are `COMMENTS.txt` shortened from 459 to
+353 characters, because arXiv accepts at most 400: the sentence giving the
+earlier title was removed, by the author's choice
 ([evidence](../ops/TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md)).
+
+The arXiv API and the abstract page read on 2026-12-11 give
+`[v5] Thu, 10 Dec 2026 09:02:01 UTC (99 KB)` as the latest version, and
+the cs.CG listing of Friday 11 December 2026 has the record among its
+replacements. Title, author, abstract, comments, MSC classes, the primary
+category `cs.CG` and the license are those of the package, field by field;
+the record has no journal reference, DOI or report number. The earlier
+titles stay on the earlier versions: *Arranging circles of radii 1,2,...,n
+around a central circle: a Supnick TSP and certified finite optima* on v1
+and v2, *Minimum central circles: chain order, seam obstructions, and
+exact finite certification* on v3 and v4.
+
+The public PDF (643327 bytes, SHA-256 `d972f120…6f49`) has 31 pages. On
+each of them the content streams, font dictionaries, font programs,
+figures and links are those of the package PDF, and the outline is the
+same. arXiv adds its stamp `arXiv:2607.28654v5 [cs.CG] 10 Dec 2026` with a
+link on the first page, and XMP metadata. It also changes 18 of the 44
+ToUnicode maps, which only affect copied or searched text: 16 gain one to
+four entries; those of the two extension fonts gain 143 and give standard
+code points to 20 delimiter pieces that the package PDF maps to
+private-use ones. The text extracted from the public PDF is therefore
+that of the package PDF plus 145 characters on 14 pages (large operators,
+delimiters, radical signs). The submission task had read one of the 18
+maps and described them all as having a few more entries. No page was
+rendered and compared pixel by pixel; the source and the HTML version
+that arXiv serves for v5 were not compared with the package. The
+cross-list `math.OC` chosen by the author is not requested yet
+([evidence](../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
 
 `arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I
 packages until revision 3 (from `paper-i-jogo-r2`);

@@ -10,8 +10,8 @@ ci sono due approvazioni, perché cambiano il PDF.
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
 | 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 sulla pagina arXiv, vista il 2026-12-09 |
 | 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> risulta pubblico (visto il 2026-12-09) |
-| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | **inviata** il 10 dicembre, annuncio previsto l'11 dicembre alle 02:00 ora italiana |
-| 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | dopo l'annuncio della v5 di Paper I |
+| 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | **fatto**: v5 pubblica, vista l'11 dicembre 2026 |
+| 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2607.28654v5> risulta pubblico (visto l'11 dicembre 2026) |
 
 ## 0. Le due dichiarazioni sull'uso dell'AI
 
@@ -67,9 +67,17 @@ campi di [`arxiv_p1_v5/SUBMIT_HERE.md`](arxiv_p1_v5/SUBMIT_HERE.md). Il PDF
 che arXiv ha compilato contiene ogni pagina di `arxiv_p1_v5/main.pdf` byte
 per byte, più il timbro di arXiv. I commenti sono stati accorciati a 353
 caratteri (arXiv ne accetta al massimo 400), togliendo la frase con il
-titolo precedente. Resta da vedere che esca come v5 e da chiedere il
-cross-list `math.OC`, che arXiv accetta solo dopo l'annuncio
+titolo precedente
 ([prove](../ops/TASK-20261210__paper_i_arxiv_v5_submission/EVIDENCE.md)).
+
+L'11 dicembre 2026 la v5 è pubblica, datata 10 dicembre. Titolo, autore,
+abstract, commenti, classi MSC, categoria e licenza sono quelli del
+pacchetto, campo per campo. Il PDF pubblico ha le 31 pagine di
+`arxiv_p1_v5/main.pdf`, più il timbro di arXiv; il testo che se ne copia
+ha in più i simboli grandi (sommatorie, integrali, radici, parentesi), che
+arXiv rende leggibili e il PDF del pacchetto no. Resta da chiedere il
+cross-list `math.OC`: serve il tuo login su arXiv
+([prove](../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
 
 ## 4. JOGO, Paper I
 
@@ -98,7 +106,7 @@ suo PDF con `main.pdf` prima di approvarlo. Campi e valori in
   pubbliche, con la fonte.
 - **Categoria arXiv di Paper I.** Oggi è solo `cs.CG`. Hai scelto di
   aggiungere `math.OC` (10 dicembre): si chiede con l'azione “Cross list”
-  dopo l'annuncio della v5.
+  ora che la v5 è annunciata. L'11 dicembre non è ancora stato chiesto.
 
 ## Cosa non è stato verificato
 
