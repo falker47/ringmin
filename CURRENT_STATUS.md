@@ -2,7 +2,7 @@
 
 ```text
 repository=falker47/ringmin
-task=TASK-20261215__roadmap_priority_1_journal_review
+task=TASK-20261215__roadmap_two_presubmission_sentences
 mode=STRICT
 state=READY_FOR_REVIEW
 integration=committed on main together with this file
@@ -14,34 +14,34 @@ observed_on=2026-12-15
 
 ## Current task and scope
 
-The section “Priority 1” of
-[`research/NEXT_RESEARCH_STEPS.md`](research/NEXT_RESEARCH_STEPS.md) is
-rewritten, and nothing else in that file: the section predated both
-submissions. The
-[dossier](ops/TASK-20261215__roadmap_priority_1_journal_review/TASK_STATUS.md)
+Two sentences of
+[`research/NEXT_RESEARCH_STEPS.md`](research/NEXT_RESEARCH_STEPS.md)
+outside its section “Priority 1” predated the two submissions. They are
+reworded, and nothing else in that file. The
+[dossier](ops/TASK-20261215__roadmap_two_presubmission_sentences/TASK_STATUS.md)
 holds the scope, the
-[log](ops/TASK-20261215__roadmap_priority_1_journal_review/TASK_LOG.md)
+[log](ops/TASK-20261215__roadmap_two_presubmission_sentences/TASK_LOG.md)
 and the
-[evidence](ops/TASK-20261215__roadmap_priority_1_journal_review/EVIDENCE.md).
+[evidence](ops/TASK-20261215__roadmap_two_presubmission_sentences/EVIDENCE.md).
 
-Result: the section names the two submissions, points to
-[`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md),
-which owns that record, and ranks first what the journals send, by the
-author's decision. The scientific questions below it keep their order and
-their text. No ledger, manuscript, package, tag or certificate changes.
+Result: the first sentence of “Subsequent asymptotic scientific
+questions” no longer waits for a review packet that already exists, and
+the last paragraph of “Closed directions to preserve” no longer speaks
+of one final paper. Both texts are the author's decision. The scientific
+questions keep their order and their mathematical content. No ledger,
+manuscript, package, tag or certificate changes.
 
 ## Verification gates and blockers
 
-Run in this task, locally: the roadmap outside the section compared with
-`27d1223`; the link of the new section resolved to a heading of the
-ledger; the full test suite and the smoke run of the verifier
-(`--skip-frontier`); the whitespace checks.
+Run in this task, locally: the roadmap compared line by line with
+`144bb6e` (four lines differ); the full test suite and the smoke run of
+the verifier (`--skip-frontier`); the whitespace checks.
 
 Not verified: nothing of arXiv, of the remote tags or of either journal
 was read in this task; the header lines above are carried over from
-`27d1223` and the two submissions are taken from the ledger, unchecked.
-The hosted CI runs of `27d1223` were not read. Commit and push do not
-imply mathematical acceptance.
+`144bb6e`. The lines of the roadmap that this task leaves were compared
+with `144bb6e`, not with the ledgers. The hosted CI runs of `144bb6e`
+were not read. Commit and push do not imply mathematical acceptance.
 
 No blocker.
 

@@ -58,8 +58,8 @@ needs a decision of its own.
 
 ## Subsequent asymptotic scientific questions
 
-After the goal's final review packet, the highest mathematical opportunity is
-a tractable primal/dual method for the finite-word variational value. The
+The highest mathematical opportunity is a tractable primal/dual method for the
+finite-word variational value. The
 current exponential word count proves computability but leaves practical
 precision and microscopic optimizer structure unresolved. A successful next
 study should reduce that complexity or identify a matching explicit optimizer;
@@ -82,8 +82,8 @@ the normalized limit nor a fixed-order contact analysis answers their quantifier
 - Mere equality of coupling marginals does not establish recovery; the new
   word-LP relaxation instead quantifies every omitted boundary constraint.
 
-These statements retain their proof scope and owning ledger links. The final
-paper only uses dependencies actually audited for its claims; obsolete routes
+These statements retain their proof scope and owning ledger links. Each
+manuscript needs audited dependencies only for its own claims; obsolete routes
 need not be re-audited merely because they exist in cold archives.
 
 ## Finite certification beyond n=14
