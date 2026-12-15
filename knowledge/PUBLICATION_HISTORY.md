@@ -48,10 +48,9 @@ not the recommended source for any future publication.
 
 ## Journal manuscripts and replacement packages, 2026-12-01
 
-**Status:** the Paper II replacement is public as arXiv:2609.13630v4 (see
-below). Its replacement by v5 was submitted on 2026-12-05; the arXiv
-abstract page read on 2026-12-09 lists v5 as the latest version (see
-below). The Paper I replacement is public as arXiv:2607.28654v5, read on
+**Status:** the Paper II replacement is public as arXiv:2609.13630v5,
+compared with its package on 2026-12-15 (see below); v4, read on
+2026-12-02, was public before it. The Paper I replacement is public as arXiv:2607.28654v5, read on
 2026-12-11 (see below). The two journal submissions are prepared; nothing
 in this repository records them as uploaded.
 
@@ -92,6 +91,20 @@ The arXiv abstract page read on 2026-12-09 lists
 title. The PDF, the ancillary files and the other metadata of v5 were not
 compared with the package in that reading
 ([log](../ops/TASK-20261209__paper_i_jogo_r3/TASK_LOG.md)).
+
+**Paper II, v5 public, compared on 2026-12-15.** The arXiv API and the
+abstract page give v5, dated 2026-12-05 12:46:29 UTC, as the latest
+version. Title, author, abstract, comments, MSC classes, categories
+(`math.MG`, cross-list `cs.CG`) and license are those of
+[`submission/arxiv_p2_v5/`](../submission/arxiv_p2_v5/SUBMIT_HERE.md),
+field by field; the API writes the `\mu` and `\pi` of the abstract as
+characters. The public PDF has 14 pages with the content streams, fonts,
+figures, links and extracted text of the package PDF; arXiv adds its stamp
+with a link on page 1 and its metadata. The ancillary files `README.txt`,
+`s1_support.zip` and `supplement.pdf` are byte-identical to those of the
+package tarball, and the source archive holds its 15 files, with
+`00README.json` written again by arXiv with other spacing
+([evidence](../ops/TASK-20261215__paper_ii_arxiv_v5_public/EVIDENCE.md)).
 
 **Paper I, revision 3 (2026-12-09).** The prepared manuscript proves the
 tour theorem it uses in a new Appendix D, under the four-point condition

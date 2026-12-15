@@ -8,8 +8,8 @@ ci sono due approvazioni, perché cambiano il PDF.
 |---|---|---|---|
 | 0 | Approva le due dichiarazioni sull'uso dell'AI | [Paper II](p2_sidma/AI_USE_STATEMENT_DRAFT.md), [Paper I](p1_jogo/AI_USE_STATEMENT_DRAFT.md) | subito |
 | 1 | Sostituisci Paper II su arXiv (v3 → v4) | <https://arxiv.org/user> · [campi](arxiv_p2_v4/SUBMIT_HERE.md) | **fatto**: v4 pubblica, vista il 2026-12-02 |
-| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 sulla pagina arXiv, vista il 2026-12-09 |
-| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> risulta pubblico (visto il 2026-12-09) |
+| 1b | Sostituisci Paper II su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p2_v5/SUBMIT_HERE.md) | **fatto**: v5 pubblica, confrontata con il pacchetto il 15 dicembre 2026 |
+| 2 | Invia Paper II a SIDMA | <https://sidma.siam.org/cgi-bin/main.plex> · [campi](p2_sidma/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2609.13630v5> è pubblico e coincide con il pacchetto (15 dicembre 2026) |
 | 3 | Sostituisci Paper I su arXiv (v4 → v5) | <https://arxiv.org/user> · [campi](arxiv_p1_v5/SUBMIT_HERE.md) | **fatto**: v5 pubblica, vista l'11 dicembre 2026 |
 | 4 | Invia Paper I a JOGO | <https://www.editorialmanager.com/jogo/> · [campi](p1_jogo/SUBMIT_HERE.md) | ora: <https://arxiv.org/abs/2607.28654v5> risulta pubblico (visto l'11 dicembre 2026) |
 
@@ -35,9 +35,15 @@ La v4 è pubblica dal 2 dicembre. La v5 porta su arXiv la revisione 4, cioè
 lo stesso articolo che va a SIDMA. È stata inviata il 5 dicembre dal tuo
 account con il solo `arxiv_p2_v5/arxiv_p2_v5_source.tar.gz` e i campi di
 [`arxiv_p2_v5/SUBMIT_HERE.md`](arxiv_p2_v5/SUBMIT_HERE.md); il PDF che arXiv
-ha compilato ha il testo di `arxiv_p2_v5/main.pdf`. Il 9 dicembre 2026 la
-pagina arXiv elenca la v5, datata 5 dicembre, con lo stesso titolo; gli
-altri metadati non sono stati confrontati campo per campo.
+ha compilato ha il testo di `arxiv_p2_v5/main.pdf`.
+
+Il 15 dicembre 2026 la v5, datata 5 dicembre, è la versione pubblica.
+Titolo, autore, abstract, commenti, classi MSC, categorie e licenza sono
+quelli del pacchetto, campo per campo. Il PDF pubblico ha le 14 pagine di
+`arxiv_p2_v5/main.pdf` con lo stesso testo, più il timbro di arXiv. I tre
+file ancillari sono identici byte per byte a quelli del tarball, e il
+sorgente che arXiv distribuisce contiene gli stessi 15 file
+([prove](../ops/TASK-20261215__paper_ii_arxiv_v5_public/EVIDENCE.md)).
 
 ## 2. SIDMA, Paper II
 
@@ -46,9 +52,8 @@ Prima scarica i due PDF che SIDMA chiede di vedere:
 Poi completa la [lettera](p2_sidma/COVER_LETTER.md) (data, firma, eventuali
 editor suggeriti), togli l'intestazione “DRAFT” e il blocco di note in
 fondo, e salvala in PDF. La lettera dice che la versione 5 del preprint
-coincide con il manoscritto: è vero solo dopo l'annuncio di arXiv, che
-arriva almeno un giorno lavorativo dopo il caricamento. Se invii prima,
-togli quella frase. I file da caricare e i valori dei campi
+coincide con il manoscritto: dal 15 dicembre è verificato, la frase
+resta. I file da caricare e i valori dei campi
 sono in [`p2_sidma/SUBMIT_HERE.md`](p2_sidma/SUBMIT_HERE.md). Indirizzo
 postale e telefono li metti tu.
 
