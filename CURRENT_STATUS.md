@@ -2,51 +2,65 @@
 
 ```text
 repository=falker47/ringmin
-task=TASK-20261215__paper_ii_arxiv_v5_public
+task=TASK-20261215__paper_ii_sidma_submission
 mode=STRICT
 state=READY_FOR_REVIEW
-integration=committed on main together with this file
+integration=committed on main together with this file and with the record of TASK-20261215__paper_i_crosslist_jogo_submission
 release_tags=paper-ii-sidma-r4, paper-i-jogo-r3
-arxiv_public=2607.28654v5, 2609.13630v5 (2609.13630 read through the arXiv API, its abstract page, its PDF, its ancillary files and its source on 2026-12-15)
-arxiv_cross_list=math.OC for 2607.28654 requested on 2026-12-11 (submit/8513069, "submitted"); not read again in this task
+arxiv_public=2607.28654v5 (cs.CG, cross-list math.OC, read on 2026-12-15), 2609.13630v5
+journal_submission=Paper I: Journal of Global Optimization, 2026-12-15; Paper II: SIAM Journal on Discrete Mathematics, 2026-12-15 (author's report)
 observed_on=2026-12-15
 ```
 
 ## Current task and scope
 
-The public version 5 of Paper II on arXiv (2609.13630), compared with
-[`submission/arxiv_p2_v5/`](submission/arxiv_p2_v5/SUBMIT_HERE.md). The
-[dossier](ops/TASK-20261215__paper_ii_arxiv_v5_public/TASK_STATUS.md) holds
-the scope, the
-[log](ops/TASK-20261215__paper_ii_arxiv_v5_public/TASK_LOG.md) and the
-[evidence](ops/TASK-20261215__paper_ii_arxiv_v5_public/EVIDENCE.md).
+The record of the author's report that Paper II was submitted to the SIAM
+Journal on Discrete Mathematics on 2026-12-15. The
+[dossier](ops/TASK-20261215__paper_ii_sidma_submission/TASK_STATUS.md)
+holds the scope, the
+[log](ops/TASK-20261215__paper_ii_sidma_submission/TASK_LOG.md) and the
+[evidence](ops/TASK-20261215__paper_ii_sidma_submission/EVIDENCE.md).
 
-Result: v5 is the latest public version and its metadata, PDF, ancillary
-files and source are those of the package; the statement is in
-[`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md),
-paragraph “Paper II, v5 public, compared on 2026-12-15”. Revision 4 of
-the manuscript is unchanged.
+The same commit carries the record of Paper I that
+[`TASK-20261215__paper_i_crosslist_jogo_submission`](ops/TASK-20261215__paper_i_crosslist_jogo_submission/TASK_STATUS.md)
+made the same day: the cross-list `math.OC` of arXiv:2607.28654 and the
+submission to the Journal of Global Optimization.
+
+Result: the three records are in the section “Journal manuscripts and
+replacement packages” of
+[`knowledge/PUBLICATION_HISTORY.md`](knowledge/PUBLICATION_HISTORY.md). No
+manuscript number of a journal is recorded in this repository. No
+manuscript, package, tag or certificate changes.
 
 ## Verification gates and blockers
 
-Done in this task, with evidence in the dossier: the arXiv API and the
-abstract pages; the public metadata against the package files as strings;
-the public PDF against the package PDF by raw streams, by objects page by
-page and by extracted text; the ancillary files and the source archive
-against the tarball by SHA-256; each comparison script on an identical
-pair and on pairs that must fail.
+For Paper II, with evidence in its dossier. Read before this task by the
+same session, and recorded from its transcript: six of the seven files of
+the draft in the author's account at 11:23 local time (UTC+1) on
+2026-12-15, by SHA-256, four against `submission/SHA256SUMS` and two
+against the PDFs that arXiv served that morning. Run in this task,
+locally: the tag `paper-ii-sidma-r4` on the remote and the package
+unchanged since it; the full test suite and the smoke run of the verifier
+(`--skip-frontier`).
 
-Not verified: a pixel comparison of the rendered pages; the HTML version
-that arXiv serves for v5; the listing in which v5 was announced; the
-announcement of the Paper I cross-list; the hosted CI runs of `407a607`;
-the proof of Theorem 5.1 by a human referee. The full test suite and the
-verifiers were not run: no code, artifact or manuscript file changes.
-Commit and push do not imply mathematical acceptance.
+For Paper I: the checks are those of its dossier and were not repeated
+here, except the arXiv API, read again with the same version and
+categories.
+
+Not verified for Paper II: that the files were still those of 11:23 when
+the author submitted, the status on the journal's site, the fields of the
+form; the submission itself is the author's report. Not verified for
+Paper I: what its evidence lists under “Residual uncertainty”. The hosted
+CI runs of `909635d` were not read. Commit and push do not imply
+mathematical acceptance, and a submission is not an acceptance by a
+journal.
 
 No blocker.
 
 ## Exactly one next atomic task
 
-Once arXiv announces the cross-list `submit/8513069`, confirm that
-`math.OC` is among the categories of 2607.28654 and record it in
-`knowledge/PUBLICATION_HISTORY.md`.
+Rewrite the section “Priority 1” of `research/NEXT_RESEARCH_STEPS.md`,
+and nothing else in that file: it predates both submissions. The new text
+says that both manuscripts are submitted and points to
+`knowledge/PUBLICATION_HISTORY.md`; the ranking of the scientific
+questions below it stays as it is.

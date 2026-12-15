@@ -50,9 +50,12 @@ not the recommended source for any future publication.
 
 **Status:** the Paper II replacement is public as arXiv:2609.13630v5,
 compared with its package on 2026-12-15 (see below); v4, read on
-2026-12-02, was public before it. The Paper I replacement is public as arXiv:2607.28654v5, read on
-2026-12-11 (see below). The two journal submissions are prepared; nothing
-in this repository records them as uploaded.
+2026-12-02, was public before it. The Paper I replacement is public as
+arXiv:2607.28654v5, read on 2026-12-11, with the cross-list `math.OC`
+read on 2026-12-15 (see below). On 2026-12-15 Paper I was submitted to
+the Journal of Global Optimization and Paper II, by the author's report,
+to the SIAM Journal on Discrete Mathematics (see below). No manuscript
+number of a journal is recorded in this repository.
 
 | Paper | Public arXiv record on 2026-12-02 | Prepared manuscript | Target journal | Release tag |
 |---|---|---|---|---|
@@ -61,7 +64,7 @@ in this repository records them as uploaded.
 
 The sources of the two public versions are in
 [`paper_assets/arxiv_replacements/`](../paper_assets/arxiv_replacements/README.md).
-The four upload packages and the author's remaining actions are in
+The four upload packages and the record of the author's uploads are in
 [`submission/`](../submission/AUTHOR_ACTIONS_IT.md). Paper I cited Paper II
 as arXiv:2609.13630v4 through revision 2 and cites v5 from revision 3, so
 the Paper II replacements went first.
@@ -163,8 +166,55 @@ rendered and compared pixel by pixel; the source and the HTML version
 that arXiv serves for v5 were not compared with the package. The
 cross-list `math.OC` chosen by the author was requested on 2026-12-11
 from the author's account (`submit/8513069`, status “submitted”); the
-public record still lists `cs.CG` alone
+public record read that day listed `cs.CG` alone
 ([evidence](../ops/TASK-20261211__paper_i_arxiv_v5_public/EVIDENCE.md)).
+
+**Paper I, cross-list `math.OC` public, read on 2026-12-15.** The arXiv
+API and the abstract page give `cs.CG` as the primary category and
+`math.OC` (Optimization and Control) as a cross-list, and the math.OC
+listing of Monday 14 December 2026 has the record as a cross-list from
+`cs.CG`. The cross-list made no new version: v5, dated 2026-12-10
+09:02:01 UTC, is still the latest, with the title, author, abstract,
+comments and MSC classes of the package
+([evidence](../ops/TASK-20261215__paper_i_crosslist_jogo_submission/EVIDENCE.md)).
+
+**Paper I, submitted to the Journal of Global Optimization on
+2026-12-15.** The submission was approved in Editorial Manager from the
+author's account at about 15:47 local time (UTC+1). The author's list of
+submissions being processed shows it with a manuscript number, the
+initial date submitted 15 Dec 2026 and the status “New Submission”. The
+items are ten files with the names and, to 0.1 KB, the sizes of files of
+[`submission/p1_jogo/latex_source.zip`](../submission/p1_jogo/latex_source.zip)
+(`main.tex`, `Fig1.pdf` to `Fig6.pdf`, `sn-jnl.cls`,
+`sn-mathphys-num.bst`, `references.bib`), and a link to the tag
+`paper-i-jogo-r3` as supporting data. The PDF that Editorial Manager
+built from them has 33 pages: its cover page with the title, article
+type, keywords, author and abstract of the form; the 31 pages of the
+package `main.pdf`, each with the same lines of extracted text (spaces
+within a line aside), page size and number of embedded figures; and one
+page with the link. The author-compiled `main.pdf` is not among the
+items: Editorial Manager could not process it, so it was removed and the
+PDF built again before the approval. Not compared: the uploaded files
+byte by byte, the rendered pages, what the figures draw. Not read: the
+fields of the form that the cover page does not print, any message of
+the journal
+([evidence](../ops/TASK-20261215__paper_i_crosslist_jogo_submission/EVIDENCE.md)).
+
+**Paper II, submitted to the SIAM Journal on Discrete Mathematics on
+2026-12-15.** The author reports the submission of the manuscript of the
+tag `paper-ii-sidma-r4`, made from the author's account at 15:53 local
+time (UTC+1). At 11:23 that morning, before the submission, the draft in
+the author's account held seven files: `main.pdf`, `supplement.pdf`,
+`s1_support.zip` and `SMindex.html`, each with the SHA-256 that
+[`submission/SHA256SUMS`](../submission/SHA256SUMS) gives for the file of
+`p2_sidma/`; the PDFs of arXiv:2609.13630v3 and arXiv:2607.28654v4, each
+with the SHA-256 of the file that arXiv served that morning; and a cover
+letter made from
+[`COVER_LETTER.md`](../submission/p2_sidma/COVER_LETTER.md), whose PDF is
+not in this repository. Not verified: that the files were still these
+when the author submitted, the status of the submission on the journal's
+site, the fields of the form, any message of the journal
+([evidence](../ops/TASK-20261215__paper_ii_sidma_submission/EVIDENCE.md)).
 
 `arxiv_p2_v4/` is built from `paper-ii-sidma-r2`, and so were the Paper I
 packages until revision 3 (from `paper-i-jogo-r2`);
