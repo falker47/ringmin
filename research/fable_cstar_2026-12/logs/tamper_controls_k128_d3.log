@@ -1,0 +1,37 @@
+positive control (unaltered)                            accepted
+one cell, corners fine, (D) false in the interior       rejected: inequality (D) not established on cell (0,0,0)
+phi raised everywhere by 1e-9                           rejected: inequality (D) not established on cell (0,0,127)
+phi raised everywhere by 1e-6                           rejected: inequality (D) not established on cell (0,0,127)
+phi raised at the top node by 1e-6                      rejected: inequality (D) not established on cell (0,0,127)
+phi raised at a middle node by 1e-6                     rejected: inequality (D) not established on cell (0,89,63)
+phi multiplied by 1.0001                                rejected: inequality (D) not established on cell (0,0,127)
+phi replaced by the constant 1                          rejected: inequality (D) not established on cell (0,0,0)
+tightest t-dependent entry of h raised past its slack   rejected: inequality (D) not established on cell (126,21,126)
+largest t-dependent entry of h raised by 1e-2           rejected: inequality (D) not established on cell (127,0,56)
+one active entry of h lowered by 1e-3                   rejected: inequality (D) not established on cell (0,127,0)
+one generic entry of h raised by 1e-6                   rejected: inequality (D) not established on cell (41,84,0)
+h made independent of t (chain-only potential)          rejected: inequality (D) not established on cell (0,61,0)
+h transposed                                            rejected: inequality (D) not established on cell (34,0,0)
+max_depth forced to 0                                   rejected: inequality (D) not established on cell (99,0,73)
+max_depth above the allowed cap                         rejected: invalid max_depth
+two grid nodes swapped                                  rejected: nodes must increase strictly
+last node below 1                                       rejected: the last node must be 1
+cutoff node s0 lowered                                  rejected: inequality (D) not established on cell (0,0,124)
+cutoff node set to 0                                    rejected: s0 must be positive
+claim raised by 1e-6                                    rejected: claim exceeds the certified value
+claim replaced by the old upper endpoint                rejected: claim exceeds the certified value
+claim lowered to the old lower endpoint                 rejected: claim does not exceed C_term + eta_width + 1e-5
+denominator D doubled                                   rejected: claim exceeds the certified value
+denominator D halved                                    rejected: inequality (D) not established on cell (114,0,0)
+grid denominator Q changed                              rejected: the last node must be 1
+k inconsistent with the arrays                          rejected: nodes must be k+1 integers
+phi truncated                                           rejected: phi must be k+1 integers
+a row of h truncated                                    rejected: each row of h must be k+1 integers
+float entry in phi                                      rejected: phi must be k+1 integers
+boolean entry in h                                      rejected: each row of h must be k+1 integers
+unknown schema                                          rejected: unknown schema
+31 negative controls, 0 failures
+
+real	0m5.410s
+user	0m0.000s
+sys	0m0.031s

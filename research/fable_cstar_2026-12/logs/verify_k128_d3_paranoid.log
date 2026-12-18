@@ -1,0 +1,11 @@
+PASS cert/m2_s0_2over5_k128_d3.json
+  s0 = 2/5, k = 128, max_depth = 3
+  cells 2097152 = fast-P0 0 + P0 2073408 + P1 22306 + subdivided 1438; boxes 2137984, deepest level 3
+  J = int 2 s phi ds          >= 0.442461379530693
+  J / pi_upper                >= 0.140839831359137
+  claim (lower bound on C_*)   = 0.140839831359000
+  claim - 0.1405694688         = 0.000270362559000
+
+real	0m37.427s
+user	0m0.031s
+sys	0m0.000s

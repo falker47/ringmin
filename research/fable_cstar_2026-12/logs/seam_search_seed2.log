@@ -1,0 +1,10 @@
+{
+ "seed": 2,
+ "proposals": 12000,
+ "growth_before": 1417.0259056510174,
+ "growth_after": 1416.929319053555,
+ "local_before": 133.41267436684342,
+ "local_after": 133.31608776938094,
+ "C_upper_before": 0.1409541733585182,
+ "C_upper_after": 0.1409445657120041
+}

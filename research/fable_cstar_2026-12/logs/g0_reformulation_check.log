@@ -1,0 +1,32 @@
+{
+ "A_exact_words": 400,
+ "A_exact_mismatches": 0,
+ "B_float_words": 60,
+ "B_worst_relative_gap": 7.08010638811184e-16,
+ "C_n": 3200,
+ "C_ell_recursion": 1416.070166408334,
+ "C_ell_envelope": 1416.0701664083347,
+ "C_span_certificate": 1416.070166408337,
+ "C_abs_gap_recursion_envelope": 6.821210263296962e-13,
+ "C_abs_gap_to_certificate": 2.9558577807620168e-12,
+ "C_span_over_pi_n": 0.14085910421803072,
+ "E_live_lines_max": 4,
+ "E_live_lines_mean": 1.2575,
+ "E_hull_lines_max": 4,
+ "E_hull_lines_mean": 1.2565625,
+ "D_increasing_order_ell_over_n": [
+  [
+   100,
+   0.499892552601323
+  ],
+  [
+   1000,
+   0.4999986377030054
+  ],
+  [
+   4000,
+   0.49999990402601346
+  ]
+ ]
+}
+GOAL0 PASS

@@ -1,0 +1,11 @@
+# Recorded on 2026-12-18 during the session with an earlier copy of the LP builder
+# (explore/m2lp2.py, since merged into cert/generate_m2_certificate.py; same constraints
+# for depth >= 1). Float LP values, not certified. Not reproduced by lp_scan.py because of
+# the run time of the last line.
+s0=0.4 k=96 d=3 C=0.14083297 gain=+2.639e-04 active=557 rows=501030 t=88.3s
+s0=0.4 k=128 d=2 C=0.14082481 gain=+2.557e-04 active=946 rows=378999 t=16.3s
+s0=0.4 k=128 d=3 C=0.14083983 gain=+2.708e-04 active=946 rows=917321 t=75.7s
+s0=0.4 k=192 d=2 C=0.14083409 gain=+2.650e-04 active=2020 rows=967225 t=56.4s
+s0=0.39 k=128 d=2 C=0.14082303 gain=+2.540e-04 active=1081 rows=434014 t=19.9s
+s0=0.41 k=128 d=2 C=0.14081907 gain=+2.500e-04 active=816 rows=325767 t=15.7s
+s0=0.4 k=192 d=3 C=0.14084501 gain=+2.759e-04 active=2020 rows=2178256 t=287.7s

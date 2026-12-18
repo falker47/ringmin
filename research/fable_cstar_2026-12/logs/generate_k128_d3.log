@@ -1,0 +1,14 @@
+{
+ "out": "cert/m2_s0_2over5_k128_d3.json",
+ "claim": 0.140839831359,
+ "lp_rows": 917321,
+ "lp_columns": 1204,
+ "active_pairs": 946,
+ "surface_rows": 778646,
+ "lp_value": 0.4424613795307115,
+ "lp_seconds": 80.7,
+ "repair_shift_units": 1,
+ "repair_shift": 1.4210854715202004e-14,
+ "repair_general_cells": 81480,
+ "repair_seconds": 2.6
+}

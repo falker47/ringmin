@@ -1,0 +1,8 @@
+law=2 s0=0.300000 k=96 depth=2  LP/pi=0.08781751  minus old C_2 lower bound=-3.659e-04  rows=493462 active=1359  30.1s
+law=2 s0=0.340000 k=96 depth=2  LP/pi=0.08830724  minus old C_2 lower bound=+1.238e-04  rows=376358 active=1041  22.6s
+law=2 s0=0.380000 k=96 depth=2  LP/pi=0.08832745  minus old C_2 lower bound=+1.440e-04  rows=256888 active=717  12.0s
+law=2 s0=0.400000 k=96 depth=2  LP/pi=0.08824739  minus old C_2 lower bound=+6.395e-05  rows=198307 active=557  8.4s
+law=2 s0=0.420000 k=96 depth=2  LP/pi=0.08808979  minus old C_2 lower bound=-9.365e-05  rows=143750 active=407  5.4s
+law=2 s0=0.460000 k=96 depth=2  LP/pi=0.08744419  minus old C_2 lower bound=-7.392e-04  rows=52763 active=150  1.1s
+law=2 s0=0.500000 k=96 depth=2  LP/pi=0.08620821  minus old C_2 lower bound=-1.975e-03  rows=9409 active=0  0.1s
+law=2 s0=0.400000 k=128 depth=3  LP/pi=0.08826663  minus old C_2 lower bound=+8.319e-05  rows=917321 active=946  113.2s

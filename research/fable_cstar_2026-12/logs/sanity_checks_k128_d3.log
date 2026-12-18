@@ -1,0 +1,18 @@
+{
+ "S1_min_ell_minus_ell_kept": 0.0,
+ "S1_min_ell_kept_minus_second_neighbour_sum": -3.552713678800501e-14,
+ "S2_max_gap_when_s0_ge_sqrt2_minus_1": 2.1316282072803006e-14,
+ "S3_argmax_a0": 0.19502009483216465,
+ "S3_max_chain_value_over_pi": 0.1405690808452568,
+ "S3_C_term_closed_form": 0.14056908084525677,
+ "S3_dual_integral_over_pi": 0.14056908084525682,
+ "S3_min_pair_slack_su_minus_alpha_alpha": -1.6653345369377348e-16,
+ "S4_certificate_claim": 0.140839831359,
+ "S4_min_slack_random_permutations": 0.42892627038336784,
+ "S4_witness_ell": 1416.070166408334,
+ "S4_witness_certificate_lower_bound": 1415.4612167834496,
+ "S4_witness_slack": 0.6089496248844171,
+ "S4_witness_slack_per_point": 0.00019029675777638034,
+ "S4_n_times_pi_claim": 1415.8764144968313
+}
+SANITY PASS

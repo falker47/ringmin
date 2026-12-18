@@ -1,0 +1,9 @@
+s0=0.400000 a0=0.1600 k=48 depth=1  LP/pi=0.14068850  minus C_term=+1.194e-04  rows=22566 active=165  0.3s
+s0=0.400000 a0=0.1600 k=48 depth=2  LP/pi=0.14076543  minus C_term=+1.964e-04  rows=44151 active=165  0.9s
+s0=0.400000 a0=0.1600 k=64 depth=2  LP/pi=0.14079172  minus C_term=+2.226e-04  rows=81993 active=272  1.8s
+s0=0.400000 a0=0.1600 k=96 depth=1  LP/pi=0.14076999  minus C_term=+2.009e-04  rows=111898 active=557  2.6s
+s0=0.400000 a0=0.1600 k=96 depth=2  LP/pi=0.14081149  minus C_term=+2.424e-04  rows=198307 active=557  6.1s
+s0=0.400000 a0=0.1600 k=96 depth=3  LP/pi=0.14083297  minus C_term=+2.639e-04  rows=501030 active=557  88.3s
+s0=0.400000 a0=0.1600 k=128 depth=2  LP/pi=0.14082481  minus C_term=+2.557e-04  rows=378999 active=946  17.2s
+s0=0.390000 a0=0.1521 k=128 depth=2  LP/pi=0.14082303  minus C_term=+2.540e-04  rows=434014 active=1081  20.7s
+s0=0.410000 a0=0.1681 k=128 depth=2  LP/pi=0.14081907  minus C_term=+2.500e-04  rows=325767 active=816  16.9s

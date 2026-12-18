@@ -1,0 +1,13 @@
+s0=0.316228 a0=0.1000 k=96 depth=2  LP/pi=0.14034889  minus C_term=-2.202e-04  rows=446441 active=1230  24.8s
+s0=0.346410 a0=0.1200 k=96 depth=2  LP/pi=0.14068483  minus C_term=+1.157e-04  rows=357027 active=988  15.1s
+s0=0.374166 a0=0.1400 k=96 depth=2  LP/pi=0.14079426  minus C_term=+2.252e-04  rows=274230 active=765  10.7s
+s0=0.387298 a0=0.1500 k=96 depth=2  LP/pi=0.14080826  minus C_term=+2.392e-04  rows=235351 active=658  8.2s
+s0=0.400000 a0=0.1600 k=96 depth=2  LP/pi=0.14081149  minus C_term=+2.424e-04  rows=198307 active=557  6.1s
+s0=0.412311 a0=0.1700 k=96 depth=2  LP/pi=0.14080734  minus C_term=+2.383e-04  rows=164449 active=464  6.8s
+s0=0.424264 a0=0.1800 k=96 depth=2  LP/pi=0.14078211  minus C_term=+2.130e-04  rows=132677 active=376  4.5s
+s0=0.435890 a0=0.1900 k=96 depth=2  LP/pi=0.14073498  minus C_term=+1.659e-04  rows=103780 active=295  3.4s
+s0=0.441588 a0=0.1950 k=96 depth=2  LP/pi=0.14070055  minus C_term=+1.315e-04  rows=90624 active=259  2.7s
+s0=0.447214 a0=0.2000 k=96 depth=2  LP/pi=0.14065870  minus C_term=+8.962e-05  rows=78227 active=224  1.8s
+s0=0.458258 a0=0.2100 k=96 depth=2  LP/pi=0.14055006  minus C_term=-1.902e-05  rows=55954 active=159  1.2s
+s0=0.469042 a0=0.2200 k=96 depth=2  LP/pi=0.14040326  minus C_term=-1.658e-04  rows=37575 active=104  0.8s
+s0=0.489898 a0=0.2400 k=96 depth=2  LP/pi=0.13998016  minus C_term=-5.889e-04  rows=13800 active=23  0.2s
