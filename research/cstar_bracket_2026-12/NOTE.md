@@ -4,14 +4,23 @@
 run_on=2026-12-19
 base=fable/cstar-2026-12 @ 7803f90 (itself on main @ 4e02eb5)
 mode=STRICT (mathematical claims and certificates)
-state=branch research/cstar-bracket-2026-12, not merged; author-internal, not independently reviewed
+state=merged into main at 190436f (2026-12-20); author-internal; adversarial review of 2026-12-20 (Section 8); no review under RINGMIN_REVIEW_PROTOCOL.md
 scope=new files under research/cstar_bracket_2026-12/ only
+status_updated=2026-12-20 (this header, the paragraph "Status on 2026-12-20", one status phrase in the table of Section 0, and Section 8; proofs, certificates, verifiers and logs unchanged)
 ```
 
 No manuscript, submitted package, tag, ledger, status file or roadmap was
 changed. Both papers are under review; nothing here enters them. As in
 `research/fable_cstar_2026-12/NOTE.md` (below: the *December 18 note*), the
 dossier of `AGENTS.md` Section 6 is folded into this note.
+
+Status on 2026-12-20. The paragraph above describes the run of 2026-12-19.
+This folder is on `main` since `190436f`, the commit that added it. The
+ledger entry is "Second-neighbour and cyclic-word certificates: narrower
+endpoints (December 2026 notes)" of
+`knowledge/GLOBAL_BOUNDS_ASYMPTOTICS.md`; the task that wrote it is
+`ops/TASK-20261220__cstar_bracket_integration/`. Section 8 records the
+adversarial review of 2026-12-20 and what it does not cover.
 
 ## 0. Result
 
@@ -33,7 +42,7 @@ endpoints, the lower one being `(434 + 4 sqrt 2)/(1587 pi)`.
 | Premise (C) of Theorem U for the placements built from the stored words (four for `p = 1`, two for `p = 2`) | computer-certified finite results (exact integers) |
 | Inequality (D) of the December 18 note for the two stored pairs `(phi, h)`, on all `192^3` cells each | computer-certified finite results (exact integers) |
 | `C_* <= 0.140862974434` | proved corollary of Theorem U, of the certified check and of the limit theorem of `research/GLOBAL_ASYMPTOTIC_VARIATIONAL_LIMIT.md` |
-| `C_* >= 0.140859570128` | proved corollary of Theorem 5 of the December 18 note (author-internal, not independently reviewed), of the certified check and of the same limit theorem |
+| `C_* >= 0.140859570128` | proved corollary of Theorem 5 of the December 18 note (author-internal; adversarial review of 2026-12-20, Section 8), of the certified check and of the same limit theorem |
 | `0.088410198598 <= C_2 <= 0.088425558243` | conditional claim: Theorems Q and U and the certified checks give the two inequalities for `liminf b_n^(2)/n`; their reading as bounds on `C_2` needs the radius-profile limit of the Paper II journal draft, like the ledger endpoints of `C_2` |
 | Finite-size law `B_n = nE + phi(1)/2`, the estimates of `C_*` and `C_2`, every float LP value and every search score | numerical observations |
 
@@ -553,3 +562,37 @@ hosted CI; any external review.
    statement uses the finite-size law or a float value.
 8. Each certificate of `204800` labels is a file of 1.3 MB, slightly larger
    than the largest file tracked so far.
+
+**Status on 2026-12-20.** The eight points above are as written on
+2026-12-19.
+
+- Merged. `main` was fast-forwarded from `4e02eb5` to `190436f`, the commit
+  of this folder, on 2026-12-20.
+- Adversarial review of 2026-12-20. By the author's report, a separate
+  read-only session on commit `190436f` reviewed Theorem U, Lemma W and
+  Theorem Q of this note and Lemma 4, Theorem 5 and Lemma 6 of the
+  December 18 note. It found no gap and no counterexample. With code of its
+  own it re-proved inequality (D) for the three stored pairs `(phi, h)` and
+  premise (C) for the six placements. Its report and its code are not
+  tracked in this repository.
+- Point 3 stands. `--all-pairs` has not been run on the two certificates
+  with `n = 204800`. By the same report the review re-proved (C) for them
+  on the arcs shorter than 1, as the default mode does, so that case still
+  rests on Lemma W.
+- Not covered by that review: the limit theorem of the limit note
+  (existence of `E`, `C_* = E/pi`), on which both endpoints of `C_*`
+  depend; the radius-profile limit of Paper II, on which the reading of
+  both endpoints of `C_2` depends (point 6); the generators and the word
+  search (`lower/generate_m2_cuts.py`, `upper/cyc_search.cjs`,
+  `upper/make_cyclic_certificate.py`), untrusted here; the negative
+  controls of `controls/`.
+- The report names no independent check of the step from (D) and (C) to
+  the decimal endpoints: the exact integral `J`, the trapezoid sum `J_2`,
+  the circumference and the bounds on pi (among the items of points 2
+  and 5). That step rests on the verifiers.
+- It is not the review of `RINGMIN_REVIEW_PROTOCOL.md`. No review under that
+  protocol is recorded for this note in this repository; its registry was
+  not read. The points above remain the list for it.
+- The verifiers print the two endpoints of Section 5 as bounds on `C_2`.
+  The condition on Paper II is stated in this note and in the ledger, not
+  in their output.

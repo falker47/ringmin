@@ -4,8 +4,9 @@
 run_on=2026-12-18
 base=main @ 4e02eb5
 mode=STRICT (mathematical claim and certificate)
-state=branch fable/cstar-2026-12, not merged; author-internal, not independently reviewed
+state=merged into main at 190436f (2026-12-20); author-internal; adversarial review of 2026-12-20 (Section 8); no review under RINGMIN_REVIEW_PROTOCOL.md
 scope=new files under research/fable_cstar_2026-12/ only
+status_updated=2026-12-20 (this header, the paragraph "Status on 2026-12-20" and Section 8; proofs, certificate, verifier and logs unchanged)
 ```
 
 No manuscript, submitted package, tag, ledger, status file or roadmap was
@@ -13,6 +14,17 @@ changed. Both papers are under review; nothing here enters them. The task
 asked for new files under this directory only, so the dossier of `AGENTS.md`
 Section 6 is folded into this note; promoting the result to a ledger is a
 separate reviewed task.
+
+Status on 2026-12-20. The paragraph above describes the run of 2026-12-18.
+This folder is on `main` since `190436f`, as committed at `7803f90`. Both
+endpoints of Section 0 are superseded by
+`research/cstar_bracket_2026-12/NOTE.md` (below: the *later note*): the
+lower one by its Corollary L, the same theorem with a finer certificate,
+and the upper one by its Section 2.3. The ledger entry is "Second-neighbour and
+cyclic-word certificates: narrower endpoints (December 2026 notes)" of
+`knowledge/GLOBAL_BOUNDS_ASYMPTOTICS.md`; the task that wrote it is
+`ops/TASK-20261220__cstar_bracket_integration/`. Section 8 records the
+adversarial review of 2026-12-20 and what it does not cover.
 
 ## 0. Result
 
@@ -379,6 +391,9 @@ abstracts and must be rechecked before any citation.
 
 ## 8. Limits and open points
 
+The points of this list are as written on 2026-12-18. The status on
+2026-12-20 follows them.
+
 - The result is author-internal. Identifying the bound with `C_*` rests on
   the limit theorem (`E = lim b_n/n`), itself proved in the repository and
   not yet accepted externally; the `liminf` form does not need it.
@@ -407,6 +422,35 @@ abstracts and must be rechecked before any citation.
   dimension 3 to 4. On the upper side, certify the cyclic closure and search
   cyclic words directly.
 - For `C_2` only the float LP was run (Section 6); no certificate exists.
+
+**Status on 2026-12-20.**
+
+- Merged. `main` was fast-forwarded from `4e02eb5` to `190436f` on
+  2026-12-20; the files of this folder are those of `7803f90`.
+- Adversarial review of 2026-12-20. By the author's report, a separate
+  read-only session on commit `190436f` reviewed Lemma 4, Theorem 5 and
+  Lemma 6 of this note, together with Theorem U, Lemma W and Theorem Q of
+  the later note. It found no gap and no counterexample. With code of its
+  own it re-proved inequality (D) for the pair `(phi, h)` of Section 5 and
+  for the two pairs of the later note. Its report and its code are not
+  tracked in this repository.
+- Not covered by that review: the limit theorem (`E = lim b_n/n` and
+  `C_* = E/pi`), on which Corollary 8 depends; the radius-profile limit of
+  Paper II, which the reading of a bound as a bound on `C_2` needs; the
+  generator `cert/generate_m2_certificate.py`, which is not part of the
+  proof; the negative controls of `controls/tamper_controls.py`.
+  Propositions 1 to 3 and Remark 7 are not in the list of what it reviewed;
+  Corollary 8 does not use them. The report names no independent check of
+  the step from (D) to the decimal endpoint (check V4 of Section 5: the
+  exact integral and the bound on pi); that step rests on the verifier.
+- It is not the review of `RINGMIN_REVIEW_PROTOCOL.md`. No review under that
+  protocol is recorded for this note in this repository; its registry was
+  not read.
+- Taken up by the later note: a finer certificate for Theorem 5
+  (`C_* >= 0.140859570128`), certified cyclic words on the upper side, and
+  a certificate for the quadratic profile, conditional on Paper II. The
+  bullets above on the float limit of the relaxation, on the next step and
+  on `C_2` describe 2026-12-18.
 
 ## 9. Layout and reproduction
 

@@ -1249,6 +1249,13 @@ explicit endpoint is proved sharp; the finite-word variational scheme gives
 a separate arbitrarily refinable characterization of their common target.
 No finite optimum beyond n=14 or optimal reflected partition is asserted.
 
+As of 2026-12-20 the statements of this entry on the strongest
+coefficient and on the lower endpoint hold among the explicit endpoints
+only: a larger lower endpoint and a smaller upper endpoint for C_*,
+decimal and resting on computer-certified checks, are owned and
+classified by the
+[December 2026 entry](#second-neighbour-and-cyclic-word-certificates-narrower-endpoints-december-2026-notes).
+
 **Source:** `research/PERMUTED_HALVES_GENERAL_BLOCK_TRANSFER.md`, Section 5;
 continuous strict saving in `research/PERMUTED_HALVES_FOURTH_ADJACENT_BLOCK.md`.
 
@@ -1321,7 +1328,10 @@ manuscript holds the proofs.
 Consequences: `0.1405694688 < C_* < 0.140958576058` and
 `(434+4 sqrt 2)/(1587 pi) <= C_2 < 0.088581212993`. The upper endpoint for
 `C_*` supersedes `U_4` of the reflected-block entries above as the best
-proved upper bound; those entries stay true.
+proved upper bound; those entries stay true. As of 2026-12-20 narrower
+endpoints for both constants, outside the manuscript, are owned and
+classified by the
+[next entry](#second-neighbour-and-cyclic-word-certificates-narrower-endpoints-december-2026-notes).
 
 Not implied: sharpness of either endpoint; sharpness of the exponent or of
 the logarithm in Theorem 5.1; boundedness of `b_n^Q - nE` from above, which
@@ -1331,6 +1341,72 @@ statement about optimizing orders or contact structure at finite `n`.
 The proof of Theorem 5.1 has been checked by one independent agent review
 and by exact finite tests of each step. It has not been read by a human
 referee.
+
+### Second-neighbour and cyclic-word certificates: narrower endpoints (December 2026 notes)
+
+**Recorded:** 2026-12-20. **Sources:**
+`research/fable_cstar_2026-12/NOTE.md` (below: note A) and
+`research/cstar_bracket_2026-12/NOTE.md` (note B), on `main` since
+`190436f`. This entry indexes the results; the notes hold the proofs, and
+their folders hold the certificates and the verifiers. Nothing here is
+part of either submitted manuscript.
+
+`C_2` in this entry is `C_p` of Corollary 5.2 of the entry above at
+`p = 2`, the constant of the radii `i^2`. It is not the second-block
+coefficient `C_2` of the reflected-block entries. `b_n^(2)` is the least
+line span of the marks `(i/n)^2`, as in note B.
+
+| Claim | Class | Evidence |
+|---|---|---|
+| Note A: Lemma 4, Theorem 5, Lemma 6. Note B: Theorem U, Lemma W, Theorem Q | exact theorems, author-internal | written proofs; adversarial review of 2026-12-20 (below) |
+| Inequality (D) of Theorem 5 for three stored pairs `(phi, h)`: on all `128^3` cells for the cutoff `2/5`, on all `192^3` cells for each of the cutoffs `19/50` and `71/200` | computer-certified finite results (exact integers) | `research/fable_cstar_2026-12/cert/verify_m2_certificate.py`, and for the third pair `research/cstar_bracket_2026-12/lower/verify_quadratic_claim.py`, which calls it; by the author's report, (D) re-proved with independent code in the review of 2026-12-20 (see “Review status”) |
+| Premise (C) of Theorem U for the placements built from six stored cyclic words: four for the marks `i/n`, two for the marks `(i/n)^2`, of up to `204800` labels | computer-certified finite results (exact integers) | `research/cstar_bracket_2026-12/upper/verify_cyclic_certificate.py`, on the arcs shorter than 1 for the two words of `204800` labels; by the author's report, (C) re-proved with independent code in the same review, on the same arcs for those two words |
+| `0.140859570128 <= C_* <= 0.140862974434` | proved corollary of Theorem 5 (lower endpoint) and of Theorem U (upper endpoint), of the certified checks and of the [global-limit theorem](#global-normalized-limit-and-effective-variational-characterization); it depends on that theorem | note B, Corollary L and Section 2.3 |
+| `0.088410198598 <= C_2 <= 0.088425558243` | conditional claim. Theorems Q and U and the certified checks give the two inequalities for `(1/pi) liminf b_n^(2)/n`; reading them as bounds on `C_2` needs the radius-profile limit of the entry above (Theorem 3.2 and Corollary 5.2 of the Paper II journal draft) | note B, Section 5 |
+| Finite-size law `B_n ~ nE + phi(1)/2`, the point estimates of `C_*` and `C_2`, the float LP tables and the search scores | numerical observations; the estimates are heuristic | note A, Section 6; note B, Sections 2.4, 3, 4 and 5 |
+
+Consequences. The enclosure of `C_*` is `3.40e-6` wide and the conditional
+one of `C_2` is `1.536e-5` wide. They are the narrowest recorded
+enclosures: the entry above has `0.1405694688 < C_* < 0.140958576058` and
+`(434+4 sqrt 2)/(1587 pi) <= C_2 < 0.088581212993`. Those endpoints, the
+endpoint `C_term+eta_width` and the constructions up to `U_4` stay true;
+this entry changes none of them. Corollary 8 of note A,
+`C_* >= 0.140839831359`, is the same statement for the first stored pair.
+The notes also state both endpoints of `C_*` for `liminf R*(n)/n^2`; that
+form uses the two-sided finite inequality of the global-limit entry and
+not the existence of the limit.
+
+Not implied: sharpness of either endpoint; an elementary expression for
+`C_*` or `C_2`; any optimizing order or contact structure at finite `n`;
+a bound from any float value or from the finite-size law. The verifiers
+print the two endpoints of the quadratic profile as bounds on `C_2`; the
+condition is stated in note B and here, not in their output.
+
+Review status. By the author's report, an adversarial review of
+2026-12-20, made in a separate read-only session on commit `190436f`,
+covered Lemma 4, Theorem 5, Lemma 6, Theorem U, Lemma W and Theorem Q. It
+found no gap and no counterexample, and it re-proved (D) for the three
+pairs and (C) for the six placements with code of its own. Its report and
+its code are not tracked in this repository. It does not cover:
+
+- the global-limit theorem, on which both endpoints of `C_*` depend;
+- the radius-profile limit of Paper II, on which the reading of both
+  endpoints of `C_2` depends;
+- the generators and the word search, which the notes treat as untrusted;
+- the negative (tamper) controls of the verifiers.
+
+The report names no independent check of the step from (D) and (C) to the
+decimal endpoints (the exact integral, the circumference and the bounds
+on `pi`); that step rests on the verifiers.
+
+It is not the review of `RINGMIN_REVIEW_PROTOCOL.md`, and no review under
+that protocol is recorded for these results in this repository; its
+registry was not read. `--all-pairs` was not run on the
+two certificates with `204800` labels: the verifier, and by the same
+report the review, examined their arcs shorter than 1, which suffices by
+Lemma W. The three verifiers were run again on the nine certificates on
+2026-12-20, with the verdicts and the numbers of the notes
+(`ops/TASK-20261220__cstar_bracket_integration/EVIDENCE.md`).
 
 ## Heuristic, conjectural, and disproved global claims
 
@@ -1381,7 +1457,11 @@ limsup and characterizes their value by a finite-word variational limit with
 explicit error. Neither displayed construction/lower endpoint is proved sharp.
 The strongest current lower endpoint is supplied by the
 [four-level common-chain entry](#four-level-improvement-at-a-fixed-rational-witness)
-above, which solely owns that improvement.
+above, which solely owns that improvement. As of 2026-12-20 this holds
+among the explicit endpoints only: a larger lower endpoint and a smaller
+upper endpoint for C_*, decimal and resting on computer-certified checks,
+are owned and classified by the
+[December 2026 entry](#second-neighbour-and-cyclic-word-certificates-narrower-endpoints-december-2026-notes).
 
 **Sources:** `research/INDUCED_SUBSET_ASYMPTOTIC_LOWER_BOUND.md`,
 `research/ONE_GAP_TERMINAL_SUBSET_VARIATION.md`, and
@@ -1402,6 +1482,9 @@ settle the remaining coefficient gap.
    structure. Improve the explicit interval `[C_term+eta_width,U_4]` using
    tractable primal/dual certificates or better constructions. Existence and
    arbitrary-precision computability in principle are resolved; `1/8` is disproved.
+   The narrowest recorded enclosure of C_*, decimal and not in closed
+   form, is owned and classified by the
+   [December 2026 entry](#second-neighbour-and-cyclic-word-certificates-narrower-endpoints-december-2026-notes).
 4. Extend the structural analysis from radii `k` to `k^alpha` or general sequences without silently importing conclusions.
 
 The sole ranked priority is maintained in `research/NEXT_RESEARCH_STEPS.md`.
