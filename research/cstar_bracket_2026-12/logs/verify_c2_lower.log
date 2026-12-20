@@ -1,0 +1,10 @@
+PASS lower/c2_m2_s0_71over200_k192_d6.json
+  s0 = 71/200, k = 192, max_depth = 6
+  cells 7077888 = fast-P0 6885504 + P0 0 + P1 179416 + subdivided 12968; boxes 6893536, deepest level 6
+  J2 = int phi ds             >= 0.277748830418343
+  J2 / pi_upper               >= 0.088410198598143
+  claim (lower bound on C_2)   = 0.088410198598000
+
+real	0m36.117s
+user	0m0.000s
+sys	0m0.015s

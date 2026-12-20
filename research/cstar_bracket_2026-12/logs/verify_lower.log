@@ -1,0 +1,11 @@
+PASS lower/m2_s0_19over50_k192_d6.json
+  s0 = 19/50, k = 192, max_depth = 6
+  cells 7077888 = fast-P0 6954440 + P0 0 + P1 117834 + subdivided 5614; boxes 1964016, deepest level 6
+  J = int 2 s phi ds          >= 0.442523390703558
+  J / pi_upper                >= 0.140859570128514
+  claim (lower bound on C_*)   = 0.140859570128000
+  claim - 0.1405694688         = 0.000290101328000
+
+real	0m10.953s
+user	0m0.000s
+sys	0m0.000s

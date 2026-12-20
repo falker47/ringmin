@@ -1,0 +1,60 @@
+positive control (unaltered file)                              accepted
+claim lowered by 1e-6                                          rejected: claim is below the certified value
+claim lowered by 1e-9                                          rejected: claim is below the certified value
+claim replaced by a known lower endpoint of the constant       rejected: claim is below the certified value
+claim with zero denominator                                    rejected: claim must be [numerator, denominator]
+claim given as a float                                         rejected: claim must be [numerator, denominator]
+a label repeated                                               rejected: order is not a permutation of 1..n
+label 0 present                                                rejected: order is not a permutation of 1..n
+label n+1 present                                              rejected: order is not a permutation of 1..n
+boolean label                                                  rejected: order must be n integers
+float label                                                    rejected: order must be n integers
+order truncated                                                rejected: order must be n integers
+n lowered by one without changing the word                     rejected: order must be n integers
+n raised by one without changing the word                      rejected: order must be n integers
+largest label removed and n lowered (marks rescale upwards)    rejected: claim is below the certified value
+first half of the word sorted, claim kept                      rejected: claim is below the certified value
+labels 1 and n exchanged, claim kept                           rejected: claim is below the certified value
+scale 0                                                        rejected: invalid scale
+scale given as a float                                         rejected: invalid scale
+scale above the cap                                            rejected: invalid scale
+unknown schema                                                 rejected: unknown schema
+power missing                                                  rejected: invalid power
+power 3                                                        rejected: invalid power
+power given as a boolean                                       rejected: invalid power
+power given as a float                                         rejected: invalid power
+power changed from 2 to 1, claim kept                          rejected: claim is below the certified value
+duplicate key n                                                rejected: duplicate key n
+positive control (built placement), all_pairs=False            accepted
+positive control (placement rotated up to L-1), all_pairs=False accepted
+circumference lowered by one part in a thousand                rejected: coordinate outside the circle
+circumference lowered by 1/10                                  rejected: short backward arc between labels 204800 and 101958
+circumference lowered by 1/1000                                rejected: short backward arc between labels 204800 and 101958
+circumference lowered below 1                                  rejected: coordinate outside the circle
+a point moved 2 units towards a tight predecessor              rejected: short forward arc between labels 204800 and 102436
+a point moved 2 units towards a tight successor                rejected: short forward arc between labels 204800 and 102436
+last point pushed against the seam (backward arc only)         rejected: short backward arc between labels 204800 and 101958
+labels 1 and n exchanged, coordinates kept                     rejected: short forward arc between labels 200372 and 204800
+a small and a large label exchanged, coordinates kept          rejected: short forward arc between labels 144894 and 182045
+two coordinates out of order                                   rejected: coordinates must increase strictly
+two equal coordinates                                          rejected: coordinates must increase strictly
+last coordinate equal to L                                     rejected: coordinate outside the circle
+negative first coordinate                                      rejected: negative coordinate
+all coordinates and L scaled by 999/1000                       rejected: short forward arc between labels 204800 and 102436
+denominator D doubled (all lengths halved)                     rejected: short forward arc between labels 204800 and 102436
+positions truncated                                            rejected: wrong number of points
+power 1, hand-made n=6, all pairs respected, all_pairs=False   accepted
+power 1, hand-made n=6, neighbours only, all_pairs=False       rejected: short forward arc between labels 6 and 5
+power 1, hand-made n=6, all pairs respected, all_pairs=True    accepted
+power 1, hand-made n=6, neighbours only, all_pairs=True        rejected: short forward arc between labels 6 and 5
+fuzz, power 1: {"instances": 4000, "accepted": 1762, "oracle_true": 1762, "unsound": 0, "mode_mismatch": 0, "incomplete": 0}
+power 2, hand-made n=6, all pairs respected, all_pairs=False   accepted
+power 2, hand-made n=6, neighbours only, all_pairs=False       rejected: short forward arc between labels 6 and 5
+power 2, hand-made n=6, all pairs respected, all_pairs=True    accepted
+power 2, hand-made n=6, neighbours only, all_pairs=True        rejected: short forward arc between labels 6 and 5
+fuzz, power 2: {"instances": 4000, "accepted": 1907, "oracle_true": 1907, "unsound": 0, "mode_mismatch": 0, "incomplete": 0}
+26 file controls, 16 placement controls, 4 hand-made placements, 8000 fuzz instances, 0 failures
+
+real	0m26.213s
+user	0m0.000s
+sys	0m0.015s

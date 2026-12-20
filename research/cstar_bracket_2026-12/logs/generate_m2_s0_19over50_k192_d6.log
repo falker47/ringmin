@@ -1,0 +1,25 @@
+k=192 depth=6 variables=3011 nodal rows=543874 mixed cells=14234
+round 1: rows 543874, LP/pi 0.1408668920, solve 25.0s, cells checked 14234, worst violation 3.961e-04, rows added 23278, check 101.3s
+round 2: rows 567152, LP/pi 0.1408595841, solve 32.8s, cells checked 4572, worst violation 3.016e-06, rows added 404, check 30.7s
+round 3: rows 567556, LP/pi 0.1408595711, solve 35.3s, cells checked 3252, worst violation 9.164e-07, rows added 109, check 20.3s
+round 4: rows 567665, LP/pi 0.1408595703, solve 34.2s, cells checked 3237, worst violation 6.110e-08, rows added 48, check 19.9s
+round 5: rows 567713, LP/pi 0.1408595702, solve 34.1s, cells checked 3237, worst violation 1.018e-08, rows added 24, check 19.7s
+round 6: rows 567737, LP/pi 0.1408595701, solve 34.2s, cells checked 3237, worst violation 9.106e-09, rows added 1, check 19.5s
+  stalled within the solver tolerance: stop, the shift absorbs the rest
+{
+ "out": "lower/m2_s0_19over50_k192_d6.json",
+ "claim": 0.140859570128,
+ "lp_value": 0.4425233907041208,
+ "lp_value_over_pi": 0.14085957012869382,
+ "worst_float_violation": 2.275957200481571e-14,
+ "uniform_shift": 6.501332474480478e-13,
+ "tolerance": 2e-10,
+ "per_cell": 6,
+ "active_pairs": 2625,
+ "lp_columns": 3011,
+ "seconds": 508.0
+}
+
+real	8m29.074s
+user	0m0.015s
+sys	0m0.000s

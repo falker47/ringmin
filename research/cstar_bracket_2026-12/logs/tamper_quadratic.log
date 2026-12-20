@@ -1,0 +1,47 @@
+positive control (unaltered)                                   accepted
+one cell, corners fine, (D) false in the interior              rejected: inequality (D) not established on cell (0,0,0)
+phi raised everywhere by 1e-9                                  rejected: inequality (D) not established on cell (191,0,0)
+phi raised everywhere by 1e-6                                  rejected: inequality (D) not established on cell (191,0,0)
+phi raised at the top node by 1e-6                             rejected: inequality (D) not established on cell (0,0,191)
+phi raised at a middle node by 1e-6                            rejected: inequality (D) not established on cell (0,97,95)
+phi multiplied by 1.0001                                       rejected: inequality (D) not established on cell (191,0,0)
+phi replaced by the constant 1                                 rejected: inequality (D) not established on cell (0,0,0)
+tightest t-dependent entry of h raised past its slack          rejected: inequality (D) not established on cell (191,0,0)
+largest t-dependent entry of h raised by 1e-2                  rejected: inequality (D) not established on cell (191,0,0)
+one active entry of h lowered by 1e-3                          rejected: inequality (D) not established on cell (0,191,0)
+one generic entry of h raised by 1e-6                          rejected: inequality (D) not established on cell (63,127,0)
+h made independent of t (chain-only potential)                 rejected: inequality (D) not established on cell (0,58,0)
+h transposed                                                   rejected: inequality (D) not established on cell (37,0,0)
+max_depth forced to 0                                          rejected: inequality (D) not established on cell (187,0,59)
+max_depth above the allowed cap                                rejected: invalid max_depth
+two grid nodes swapped                                         rejected: nodes must increase strictly
+last node below 1                                              rejected: the last node must be 1
+cutoff node s0 lowered                                         rejected: inequality (D) not established on cell (189,0,0)
+cutoff node set to 0                                           rejected: s0 must be positive
+denominator D doubled                                          rejected: claim_quadratic exceeds the certified value
+denominator D halved                                           rejected: inequality (D) not established on cell (105,0,0)
+grid denominator Q changed                                     rejected: the last node must be 1
+k inconsistent with the arrays                                 rejected: nodes must be k+1 integers
+phi truncated                                                  rejected: phi must be k+1 integers
+a row of h truncated                                           rejected: each row of h must be k+1 integers
+float entry in phi                                             rejected: phi must be k+1 integers
+boolean entry in h                                             rejected: each row of h must be k+1 integers
+unknown schema                                                 rejected: unknown schema
+claim_quadratic raised by one unit of its last digit           rejected: claim_quadratic exceeds the certified value
+claim_quadratic raised by 1e-6                                 rejected: claim_quadratic exceeds the certified value
+claim_quadratic replaced by the ledger upper endpoint of C_2   rejected: claim_quadratic exceeds the certified value
+claim_quadratic missing                                        rejected: claim_quadratic must be [numerator, denominator]
+claim_quadratic with zero denominator                          rejected: claim_quadratic must be [numerator, denominator]
+claim_quadratic negative                                       rejected: claim_quadratic must be [numerator, denominator]
+claim_quadratic given as a float                               rejected: claim_quadratic must be [numerator, denominator]
+claim_quadratic with a boolean                                 rejected: claim_quadratic must be [numerator, denominator]
+claim_quadratic with three entries                             rejected: claim_quadratic must be [numerator, denominator]
+phi lowered everywhere by 1e-9, claim kept                     rejected: claim_quadratic exceeds the certified value
+phi lowered at the top node by 1e-3, claim kept                rejected: claim_quadratic exceeds the certified value
+positive control: phi lowered everywhere by 1e-9, claim lowered by 1e-9 accepted
+positive control: phi lowered at the top node by 1e-3, claim lowered by 1e-3 accepted
+28 inherited and 11 new negative controls, 3 positive controls, 0 failures
+
+real	7m3.366s
+user	0m0.031s
+sys	0m0.000s
