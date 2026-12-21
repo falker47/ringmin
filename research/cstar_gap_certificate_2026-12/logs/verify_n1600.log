@@ -1,0 +1,11 @@
+$ python -I -S cert/verify_gap_certificate.py --quiet cert/gap_n1600.json
+PASS cert/gap_n1600.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 7; boxes 1280840, deepest level 2
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455937, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530600614813
+  D(a, R) / pi_upper           >= 0.140861865114545
+  claim (lower bound on C_*)    = 0.140861865114000
+  claim - 0.140859570128        = 0.000002294986000
+[exit 0]

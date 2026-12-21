@@ -1,0 +1,19 @@
+$ python -B checks/random_gap_checks.py cert/gap_n1600.json 20261223 50
+certificate gap_n1600.json, seed = 20261223
+G1  random gaps, 0 to 6 hosted signs                                 20000 gaps, smallest slack +1.008e-07, negative 0
+G2  hosted sign at and around the capacity of tight pairs            47880 gaps, smallest slack +2.552e-08, negative 0
+G3  K on all pairs of nodes and cell centres (4000 smallest, exact)    4000 gaps, smallest slack +4.456e-09, negative 0
+G4  one hosted sign above the capacity                               12567 gaps, smallest slack +9.600e-08, negative 0
+G5  two and three hosted signs with R > 0                             6324 gaps, smallest slack +5.957e-02, negative 0
+G6  gaps of the certified cyclic word of 204800 labels              153601 gaps, smallest slack +4.448e-08, negative 0
+      (G3 scanned 5124801 pairs in floats)
+      (G6: at most 4 hosted signs in a gap)
+teeth: a raised everywhere by 50e-9 (this violates (G))
+  G1  random gaps, 0 to 6 hosted signs                                 20000 gaps, smallest slack +8.303e-10, negative 0
+  G2  hosted sign at and around the capacity of tight pairs            47880 gaps, smallest slack -7.448e-08, negative 404
+  G3  K on all pairs of nodes and cell centres (4000 smallest, exact)    4000 gaps, smallest slack -9.554e-08, negative 4000
+  G4  one hosted sign above the capacity                               12567 gaps, smallest slack -4.000e-09, negative 17
+  G5  two and three hosted signs with R > 0                             6324 gaps, smallest slack +5.957e-02, negative 0
+  G6  gaps of the certified cyclic word of 204800 labels              153601 gaps, smallest slack -5.552e-08, negative 257
+ALL PASSED: no negative slack on the certificate; 4678 negative on the raised copy
+[exit 0]

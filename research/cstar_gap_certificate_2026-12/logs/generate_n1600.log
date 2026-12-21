@@ -1,0 +1,8 @@
+$ python -B generate/make_gap_certificate.py 1600 100 cert/gap_n1600.json
+LP solved: N = 1600, 1284001 rows, 243 s, D = 0.442530675615  (scipy 1.17.1, numpy 2.4.3)
+float diagnostic: smallest K on the grid 4N = -9.554e-08
+delta = 100 e-9;  R = 0 up to node 218 (sign 0.379075), 1382 of 1601 nodes positive
+D(a, R) of the rounded potentials = 0.442530600614814   (float LP value minus 7.500e-08)
+claim = 140861865114 / 10^12
+written cert/gap_n1600.json
+[exit 0]

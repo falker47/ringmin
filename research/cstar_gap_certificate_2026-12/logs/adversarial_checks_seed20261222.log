@@ -1,0 +1,14 @@
+$ python -B checks/adversarial_checks.py 20261222
+seed = 20261222
+A1  Lemma S: 56730 lattice triples, 20000 random placements; threshold sharp at 397 signs below 1/2
+A2  Corollary: 2945 gaps of 600 random words; glued placement feasible on all pairs and equal to the recursion; fails with the threshold 2/5
+A3  gap spans m = 0, 1, 2: 6000 random gaps, all equal
+A4  span(1; w; 1) - span(w) <= 2: 3000 random words, largest 2; 2 attained by (1; 1; 1)
+A5  counting of the marks over the gaps: 2000 random words, exact
+A6  deleting a hosted sign: 6000 random gaps, span never larger
+A7  chain bound and its splitting, m = 2..7: 4000 random gaps
+A8  Lemma V, descent of the proof: 4000 starts; 2991 ends on the surface f = theta (value K), 24288 at node triples
+A9  Lemma K: tangent bound on 4000 random points; cell bound on 23934 points of random boxes
+A10 corner property for D_end and S_int: 4000 random cells
+ALL PASSED
+[exit 0]

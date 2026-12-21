@@ -1,0 +1,64 @@
+# delta_NN.json: python -B generate/make_gap_certificate.py 1600 NN tmp/delta_NN.json --lp-cache tmp/lp_n1600.npz
+# (NN = delta in units of 1e-9; the LP solution is the one of logs/generate_n1600.log, stored once; tmp/ is not kept;
+#  tmp/delta_100.json is cert/gap_n1600.json byte for byte)
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_90.json
+FAIL tmp/delta_90.json: K >= 0 not established on cell (692,1007)
+[exit 1]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_95.json
+FAIL tmp/delta_95.json: K >= 0 not established on cell (692,1007)
+[exit 1]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_96.json
+PASS tmp/delta_96.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 12; boxes 1280888, deepest level 3
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455939, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530603614813
+  D(a, R) / pi_upper           >= 0.140861866069475
+  claim (lower bound on C_*)    = 0.140861866069000
+  claim - 0.140859570128        = 0.000002295941000
+[exit 0]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_97.json
+PASS tmp/delta_97.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 10; boxes 1280880, deepest level 3
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455939, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530602864813
+  D(a, R) / pi_upper           >= 0.140861865830743
+  claim (lower bound on C_*)    = 0.140861865830000
+  claim - 0.140859570128        = 0.000002295702000
+[exit 0]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_98.json
+PASS tmp/delta_98.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 10; boxes 1280880, deepest level 3
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455938, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530602114813
+  D(a, R) / pi_upper           >= 0.140861865592010
+  claim (lower bound on C_*)    = 0.140861865592000
+  claim - 0.140859570128        = 0.000002295464000
+[exit 0]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_99.json
+PASS tmp/delta_99.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 9; boxes 1280868, deepest level 3
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455938, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530601364813
+  D(a, R) / pi_upper           >= 0.140861865353278
+  claim (lower bound on C_*)    = 0.140861865353000
+  claim - 0.140859570128        = 0.000002295225000
+[exit 0]
+$ python -I -S cert/verify_gap_certificate.py --quiet tmp/delta_100.json
+PASS tmp/delta_100.json
+  a: 1600 cells on [1/2, 1];  R: 1600 cells, R > 0 above the sign 0.379075;  max_depth = 8
+  V3  K >= 0: cell pairs 1280800, of which subdivided 7; boxes 1280840, deepest level 2
+  V4  one hosted sign above the capacity: 3354059673 node triples
+  V5  two or more hosted signs: D_end = 0.063455937, S_int = 0.132068487 (rounded down), S_int >= max(0, 2 D_end)
+  D(a, R)                      >= 0.442530600614813
+  D(a, R) / pi_upper           >= 0.140861865114545
+  claim (lower bound on C_*)    = 0.140861865114000
+  claim - 0.140859570128        = 0.000002294986000
+[exit 0]

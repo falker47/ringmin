@@ -1,0 +1,47 @@
+$ python -I -B controls/tamper_gap.py cert/gap_n1600.json
+positive control (unaltered)                               accepted
+hand-built: K >= 0 everywhere, false above the capacity    rejected: a hosted sign above the capacity violates (G): node 1 of R, node 0 of a
+hand-built: fine for one hosted sign, false for two        rejected: S_int is negative
+hand-built: K >= 0 at the corners, negative inside         rejected: K >= 0 not established on cell (0,0)
+a raised everywhere by 1e-6                                rejected: K >= 0 not established on cell (0,1594); witness K(x_733, x_987) = -1.996e-06
+a raised everywhere by 5e-8                                rejected: K >= 0 not established on cell (665,1007); witness K(x_733, x_987) = -9.554e-08
+a raised everywhere by 5e-9 [tight]                        rejected: K >= 0 not established on cell (692,1007); witness K(x_733, x_987) = -5.544e-09
+a raised at the first node past its slack                  rejected: K >= 0 not established on cell (0,1599); witness K(x_0, x_1600) = -8.882e-16
+a raised at a middle node past its slack                   rejected: K >= 0 not established on cell (799,850); witness K(x_800, x_851) = -6.750e-16
+a raised at the last node past its slack                   rejected: K >= 0 not established on cell (0,1599); witness K(x_1600, x_1600) = -1.000e-07
+a multiplied by 1.00001                                    rejected: K >= 0 not established on cell (0,1591); witness K(x_1600, x_1600) = -8.751e-06
+a moved by one node towards smaller signs                  rejected: K >= 0 not established on cell (0,1516); witness K(x_483, x_1204) = -4.772e-04
+R raised by 1e-6 where it is positive                      rejected: K >= 0 not established on cell (652,1029); witness K(x_733, x_987) = -9.955e-07
+R raised by 1e-8 where it is positive [tight]              rejected: K >= 0 not established on cell (692,1007); witness K(x_733, x_987) = -5.544e-09
+R raised at the last node past the slack of K(1, 1)        rejected: K >= 0 not established on cell (1599,1599); witness K(x_1600, x_1600) = -8.882e-16
+R raised at a middle node past the slack of its pair       rejected: K >= 0 not established on cell (1207,1207); witness K(x_1208, x_1208) = -6.693e-16
+R moved by one node towards smaller signs                  rejected: K >= 0 not established on cell (659,1018); witness K(x_1599, x_1599) = -1.747e-04
+R positive (one unit) below its first positive node        rejected: S_int < 2 D_end
+R not zero at its first node                               rejected: R must vanish at its first node
+R negative at a node                                       rejected: R must be nondecreasing
+R lowered at one node below its left neighbour             rejected: R must be nondecreasing
+a and R exchanged                                          rejected: R must vanish at its first node
+max_depth forced to 0                                      rejected: K >= 0 not established on cell (693,990)
+max_depth above the allowed cap                            rejected: invalid max_depth
+denominator D halved                                       rejected: K >= 0 not established on cell (0,42); witness K(x_1600, x_1600) = -1.000e+00
+denominator D doubled                                      rejected: claim exceeds the certified value
+grid denominator QX changed                                rejected: the first node of a must be 1/2; witness K(x_1019, x_1019) = -7.214e-04
+grid denominator QF changed                                rejected: the last node of R must be 1/2
+two nodes of a swapped                                     rejected: x_nodes must increase strictly; witness K(x_4, x_1598) = -3.122e-04
+first node of a above 1/2                                  rejected: the first node of a must be 1/2
+last node of a below 1                                     rejected: the last node of a must be 1; witness K(x_1600, x_1600) = -3.126e-04
+two nodes of R swapped                                     rejected: f_nodes must increase strictly
+last node of R below 1/2                                   rejected: the last node of R must be 1/2
+first node of R set to 0                                   rejected: the first node of R must be positive
+claim raised by 1e-9                                       rejected: claim exceeds the certified value
+claim raised by 1e-6                                       rejected: claim exceeds the certified value
+claim replaced by C_1 = 0.140861936783                     rejected: claim exceeds the certified value
+claim replaced by the certified upper endpoint             rejected: claim exceeds the certified value
+claim lowered to the certified lower endpoint              rejected: claim does not exceed the certified lower endpoint 0.140859570128
+a truncated                                                rejected: a must be one integer per node of x_nodes
+R truncated                                                rejected: R must be one integer per node of f_nodes
+float entry in a                                           rejected: a must be one integer per node of x_nodes
+boolean entry in R                                         rejected: R must be one integer per node of f_nodes
+unknown schema                                             rejected: unknown schema
+43 negative controls, 17 with an exact witness of K < 0, 0 failures
+[exit 0]
