@@ -1,0 +1,7 @@
+seed = 20261221
+T1 Lemma S on 400 random rational words: 8525 gaps, all equal
+T2 gap spans on 4000 random rational gaps: all equal
+T3 capacity on 20000 random pairs: monotone, >= min/4
+T4 c(16 + 4u/3, 16 - u) - 4 >= 0 on [0, 2]: smallest value 0.000e+00 (at u = 0); polynomial factor at u = 2 equals 49/18; identity exact at 9 rational points
+T5 word of Proposition S for m = 1..60: 12750 hosted marks, all fit
+ALL PASSED

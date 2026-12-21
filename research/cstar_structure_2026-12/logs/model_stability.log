@@ -1,0 +1,27 @@
+1. capacity of the pairs (h, 1 - 3h/4), h in [4/7, 1]
+   at h = 4/7: 0.142857143 (1/7 = 0.142857143)
+   largest: 0.143841 at h = 0.63473 (smaller mark 0.52395)
+   above 1/7 for h in (0.57143, 0.69851)
+   capacity >= 0.1430 for h in [0.57618, 0.69369]: length 0.11750, against 0.00014 marks in [1/7, 0.1430)
+   capacity >= 0.1433 for h in [0.58773, 0.68199]: length 0.09426, against 0.00044 marks in [1/7, 0.1433)
+   capacity >= 0.1436 for h in [0.60333, 0.66625]: length 0.06292, against 0.00074 marks in [1/7, 0.1436)
+
+2. K_1 across the equal pairs: K_1(t - d, t + d) = c2(t) d^2 + O(d^4)
+   c2 changes sign at the mark 8/(10 + sqrt 7) = 0.632624
+   mark h    c2(sqrt h)    K_1(t - d, t + d)/d^2 at d = 1e-3
+   0.571429  -0.250000     +nan
+   0.590000  -0.172584     -0.172586
+   0.610000  -0.090810     -0.090812
+   0.630000  -0.010449     -0.010451
+   0.632624  +0.000000     -0.000002
+   0.640000  +0.029275     +0.029272
+   0.700000  +0.262957     +0.262955
+   0.800000  +0.646447     +0.646445
+   0.900000  +1.046225     +1.046225
+
+3. K_1 on the 2003001 pairs of a grid of 2001 signs in [1/2, 1]
+   smallest K_1 = -9.150e-05 at signs (0.74000, 0.81525), marks (0.54760, 0.66463), capacity 0.15047
+   pairs with K_1 < -1e-12: 75417 (0.0377 of the grid)
+   shifting a_1 by half of that value restores K >= 0 on this grid and
+   lowers the dual value by 3/4 of it: E_1 -6.863e-05
+   (E_1 = 0.442530825767)

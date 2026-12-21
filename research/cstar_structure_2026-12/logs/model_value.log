@@ -1,0 +1,37 @@
+Value of Model 1 and its test against the certified enclosure of C_*.
+
+criteria R1 and R2 are evaluated below; R3 is the job of model_words.py
+
+closed form   E_1 = 1/4 + sqrt(3) pi/36 + (sqrt(3)/6) asin(1/7)
+              E_1 = 0.442530825767113712763675747263
+              C_1 = E_1/pi = 1/(4 pi) + sqrt(3)/36 + sqrt(3) asin(1/7)/(6 pi)
+              C_1 = 0.140861936782748866102742998736
+
+R2  quadrature of the cost density on [4/7, 1]: 0.442530825767113712763675747263
+    closed form minus quadrature: 5.7397e-42
+    dual integral of the potentials (a, R):     0.442530825767113712763675747263
+    closed form minus dual integral: 5.7397e-42
+    a(1) = 0.442530825767113712763675747263   (E_1 - a(1) = 0.0: the top mark is charged 2 E_1)
+    a(1/2) = 0.057469174232886287236, R(1/2) = 0.11493834846577257447, R(1/sqrt 7) = -1.1479e-41
+    R2 passed
+
+R1  certified enclosure   0.140859570128 <= C_* <= 0.140862974434
+    C_1 - lower endpoint = 2.36665e-6
+    upper endpoint - C_1 = 1.03765e-6
+    R1 passed: C_1 is inside the enclosure
+    position in the enclosure: 0.6952 of its width above the lower endpoint
+    error of the evaluation: below 1e-30 (40-digit arithmetic), against a width 3.40e-6
+
+variants: lowest mark in contact a0 (Model 1 is a0 = 1/7)
+    a0          cost F(a0)                       F(a0) - E_1
+    0.14285714  0.4425308257671137127637  -5.74e-42
+    0.1433      0.4425308254570909213723  -3.1e-10
+    0.14378     0.4425308229645742139991  -2.803e-9
+    0.1444      0.4425308126891449201541  -1.308e-8
+    0.15        0.4425295434968639941751  -1.282e-6
+    0.16        0.4425134599385795024768  -1.737e-5
+    0.17        0.4424632277765848893019  -6.76e-5
+    0.2         0.4419327520320454411652  -0.0005981
+    0.25        0.4388676206223767135948  -0.003663
+    (a0 = 1/4 is the terminal chain on [1/4, 1]; the certified lower value
+     is E >= 0.442523390702)

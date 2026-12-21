@@ -1,0 +1,105 @@
+certificate: k = 192, s0 = 0.380000 (mark 0.144400), nodes spaced 0.003229
+J = int 2 s phi ds = 0.442523390704   J/pi = 0.140859570129   (certified claim 0.140859570128)
+Model 1: E_1 = 0.442530825767   E_1 - J = 7.435e-06
+
+1. phi (certificate) against phi_1 (Model 1)
+   sign     mark     phi        phi_1      phi - phi_1
+   0.38000  0.14440  -0.00012501  0.00002904  -1.54e-04
+   0.38323  0.14686  0.00001160  0.00019470  -1.83e-04
+   0.38646  0.14935  0.00031654  0.00050789  -1.91e-04
+   0.39292  0.15438  0.00139870  0.00158081  -1.82e-04
+   0.40583  0.16470  0.00541746  0.00554140  -1.24e-04
+   0.41875  0.17535  0.01187401  0.01197963  -1.06e-04
+   0.43167  0.18634  0.02087099  0.02097104  -1.00e-04
+   0.45750  0.20931  0.04690853  0.04695874  -5.02e-05
+   0.48333  0.23361  0.08428395  0.08431375  -2.98e-05
+   0.50917  0.25925  0.13323068  0.13321520  +1.55e-05
+   0.53500  0.28623  0.18412426  0.18409581  +2.85e-05
+   0.58667  0.34418  0.28286992  0.28286009  +9.83e-06
+   0.63833  0.40747  0.37716557  0.37715141  +1.42e-05
+   0.69000  0.47610  0.46631748  0.46632070  -3.22e-06
+   0.74167  0.55007  0.54953176  0.54959872  -6.70e-05
+   0.79333  0.62938  0.62694570  0.62689820  +4.75e-05
+   0.84500  0.71402  0.69971996  0.69970153  +1.84e-05
+   0.89667  0.80401  0.76751631  0.76752864  -1.23e-05
+   0.94833  0.89934  0.82963067  0.82963905  -8.38e-06
+   1.00000  1.00000  0.88504009  0.88506165  -2.16e-05
+   all nodes               max |phi - phi_1| = 1.95e-04   mean (phi - phi_1) = -1.45e-05
+   marks below 0.17        max |phi - phi_1| = 1.95e-04   mean (phi - phi_1) = -1.57e-04
+   marks in [0.17, 0.25)   max |phi - phi_1| = 1.15e-04   mean (phi - phi_1) = -5.47e-05
+   marks in [0.25, 0.50)   max |phi - phi_1| = 2.85e-05   mean (phi - phi_1) = +9.27e-06
+   marks in [0.50, 0.68)   max |phi - phi_1| = 6.97e-05   mean (phi - phi_1) = +4.94e-06
+   marks in [0.68, 1]      max |phi - phi_1| = 2.58e-05   mean (phi - phi_1) = -6.83e-06
+   phi(1)/2 = 0.442520045,  phi_1(1)/2 = 0.442530826 = E_1
+   int 2 s (phi_1 - phi) ds on the grid = 7.596e-06
+
+2. slack of (D) at the 193^3 node triples: min 6.372e-13
+   triples with slack < 1e-11: 562877
+   triples with slack < 1e-09: 562877
+   triples with slack < 1e-07: 563263
+   of the 562877 tight triples (slack < 1e-09):
+     chain branch strictly larger (s u - (t u - s t) > 2 grid steps): 562873
+     skip branch strictly larger: 0
+     within 2 grid steps of the kink t u = s (t + u): 4
+   tight triples near the kink: |t - u| mean 0.2955, max 0.3972; s/(t u/(t+u)) mean 1.0066
+     by mark of s:   s^2 interval    triples   mean t^2   mean u^2   4 s^2
+                     [0.144,0.150)        3    0.3673     1.0000     0.5776
+
+3. signs s that precede u in a tight triple (marks s^2), against Model 1
+   Model 1: before a mark h >= 4/7 comes 1 - 3h/4 or h/4; before a mark l in
+   [1/4, 4/7) comes 4(1 - l)/3; before a mark f in [1/7, 1/4) comes 4f.
+   u^2 = 1.0000   tight s^2: 0.1444-0.2463, 0.2527                        Model 1: 0.2500, 0.2500
+   u^2 = 0.9490   tight s^2: 0.2862-0.2897                                Model 1: 0.2882, 0.2373
+   u^2 = 0.8993   tight s^2: 0.3218-0.3292                                Model 1: 0.3255, 0.2248
+   u^2 = 0.8510   tight s^2: 0.3595-0.3634                                Model 1: 0.3617, 0.2128
+   u^2 = 0.7982   tight s^2: 0.3993-0.4034                                Model 1: 0.4013, 0.1996
+   u^2 = 0.7527   tight s^2: 0.4326-0.4368                                Model 1: 0.4354, 0.1882
+   u^2 = 0.6977   tight s^2: 0.4761-0.4806                                Model 1: 0.4767, 0.1744
+   u^2 = 0.6605   tight s^2: 0.5032                                       Model 1: 0.5046, 0.1651
+   u^2 = 0.6192   tight s^2: 0.5358                                       Model 1: 0.5356, 0.1548
+   u^2 = 0.5891   tight s^2: 0.5597                                       Model 1: 0.5582, 0.1473
+   u^2 = 0.5694   tight s^2: 0.5792                                       Model 1: 0.5741
+   u^2 = 0.5501   tight s^2: 0.5990                                       Model 1: 0.5999
+   u^2 = 0.4986   tight s^2: 0.6658-0.6710                                Model 1: 0.6685
+   u^2 = 0.4497   tight s^2: 0.7305-0.7360                                Model 1: 0.7337
+   u^2 = 0.3993   tight s^2: 0.7982-0.8040                                Model 1: 0.8010
+   u^2 = 0.3518   tight s^2: 0.8630-0.8690                                Model 1: 0.8643
+   u^2 = 0.3002   tight s^2: 0.9302-0.9365                                Model 1: 0.9330
+   u^2 = 0.2593   tight s^2: 0.9871                                       Model 1: 0.9877
+   u^2 = 0.2399   tight s^2: 0.8932-1.0000                                Model 1: 0.9596
+   u^2 = 0.2213   tight s^2: 0.7640-1.0000                                Model 1: 0.8852
+   u^2 = 0.2005   tight s^2: 0.6397-1.0000                                Model 1: 0.8021
+   u^2 = 0.1808   tight s^2: 0.5311-1.0000                                Model 1: 0.7232
+   u^2 = 0.1595   tight s^2: 0.4283-1.0000                                Model 1: 0.6380
+   u^2 = 0.1494   tight s^2: 0.3831-1.0000                                Model 1: 0.5974
+   u^2 = 0.1444   tight s^2: 0.3752-1.0000                                Model 1: 0.5776
+
+4. slack of (D) along the certified cyclic words (kept marks: sign >= s0)
+   cyclic_n12800.json: kept marks 10952, sum of psi = 5664.852559, sum of phi = 5664.741947
+     sum of slacks = 0.110613 = 1.010e-05 per kept mark; min slack 6.43e-13
+     triple (t,s,u)   count    share of triples   mean slack   share of the sum
+       H f H           1286      0.1174          6.668e-05     0.7753
+       H L H           4050      0.3698          2.004e-06     0.0734
+       L H L           3031      0.2768          2.089e-06     0.0572
+       L f H             40      0.0037          1.153e-04     0.0417
+       H f L             25      0.0023          1.239e-04     0.0280
+       f H L           1044      0.0953          2.177e-06     0.0205
+       H H H             62      0.0057          3.209e-06     0.0018
+       f L H             25      0.0023          4.661e-06     0.0011
+       f H H             15      0.0014          3.538e-06     0.0005
+       H H L             15      0.0014          2.003e-06     0.0003
+   cyclic_n204800.json: kept marks 175227, sum of psi = 90630.980739, sum of phi = 90629.232984
+     sum of slacks = 1.747755 = 9.974e-06 per kept mark; min slack 6.42e-13
+     triple (t,s,u)   count    share of triples   mean slack   share of the sum
+       H f H          20576      0.1174          6.562e-05     0.7725
+       H L H          64779      0.3697          1.994e-06     0.0739
+       L H L          48560      0.2771          2.065e-06     0.0574
+       L f H            640      0.0037          1.151e-04     0.0422
+       H f L            410      0.0023          1.248e-04     0.0293
+       f H L          16658      0.0951          2.191e-06     0.0209
+       H H H           1038      0.0059          3.139e-06     0.0019
+       f L H            410      0.0023          4.744e-06     0.0011
+       f H H            225      0.0013          3.700e-06     0.0005
+       H H L            201      0.0011          2.135e-06     0.0002
+
+   reference signs: 1/sqrt(7) = 0.377964, 2/sqrt(7) = 0.755929

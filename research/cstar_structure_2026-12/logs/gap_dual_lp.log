@@ -1,0 +1,92 @@
+scipy 1.17.1, numpy 2.4.3;  E_1 = 0.442530825767;  FLO = 0.36
+
+N = 200  (20501 constraints, 0 s)
+  D = 0.442530189524      D - E_1 = -6.362e-07
+  first node with R > 0: sign 0.38030, mark 0.14463
+  sampled violations of (G):
+    K  (m <= 1, hosted sign fits), grid  4N   -1.142e-06 at signs (0.912500, 0.913750)
+    K  (m <= 1, hosted sign fits), grid 16N   -1.240e-06 at signs (0.912500, 0.913906)
+    V1 (one sign above capacity)    -1.142e-06
+    V2 (two hosted signs)           +0.000e+00
+    m >= 3: D_end = 0.062018, S_int = 0.132744, S_int >= D_end: True
+  lower estimate D + 3v/4 = 0.442529259732   = E_1 -1.566e-06   (/pi: 0.140861438298)
+  potentials against Model 1 (max |difference|):
+    a, backbone marks in [0.25, 0.50]: 3.00e-05
+    a, backbone marks in [0.50, 0.68]: 3.37e-05
+    a, backbone marks in [0.68, 1.00]: 2.90e-05
+    R, hosted marks in [0.13, 0.17]:   6.94e-05
+    R, hosted marks in [0.17, 0.25]:   5.96e-05
+    a(1) = 0.442505269 (Model 1: 0.442530826);  R(1/2) = 0.114989463 (Model 1: 0.114938348)
+  tight grid pairs (reduced cost < 2e-9): 375
+    equal marks (within 2 grid steps): 160, marks from 0.5700 to 1.0000
+    unequal marks with capacity <= 0.1440: 172, max |l - (1 - 3h/4)| = 0.0034
+    unequal marks with capacity > 0.1440: 43; larger mark in [0.5891, 0.6931], smaller in [0.5077, 0.6806], capacity in (0.1440, 0.1717]
+
+N = 400  (81001 constraints, 2 s)
+  D = 0.442530559969      D - E_1 = -2.658e-07
+  first node with R > 0: sign 0.37960, mark 0.14410
+  sampled violations of (G):
+    K  (m <= 1, hosted sign fits), grid  4N   -4.660e-07 at signs (0.991250, 0.991875)
+    K  (m <= 1, hosted sign fits), grid 16N   -5.071e-07 at signs (0.991250, 0.991953)
+    V1 (one sign above capacity)    -5.473e-09
+    V2 (two hosted signs)           +0.000e+00
+    m >= 3: D_end = 0.062700, S_int = 0.132431, S_int >= D_end: True
+  lower estimate D + 3v/4 = 0.442530179680   = E_1 -6.461e-07   (/pi: 0.140861731127)
+  potentials against Model 1 (max |difference|):
+    a, backbone marks in [0.25, 0.50]: 1.20e-05
+    a, backbone marks in [0.50, 0.68]: 2.90e-05
+    a, backbone marks in [0.68, 1.00]: 1.18e-05
+    R, hosted marks in [0.13, 0.17]:   5.84e-05
+    R, hosted marks in [0.17, 0.25]:   2.37e-05
+    a(1) = 0.442521487 (Model 1: 0.442530826);  R(1/2) = 0.114957026 (Model 1: 0.114938348)
+  tight grid pairs (reduced cost < 2e-9): 757
+    equal marks (within 2 grid steps): 316, marks from 0.5738 to 1.0000
+    unequal marks with capacity <= 0.1440: 347, max |l - (1 - 3h/4)| = 0.0051
+    unequal marks with capacity > 0.1440: 94; larger mark in [0.6065, 0.7098], smaller in [0.5059, 0.7035], capacity in (0.1440, 0.1767]
+
+N = 800  (322001 constraints, 22 s)
+  D = 0.442530652451      D - E_1 = -1.733e-07
+  first node with R > 0: sign 0.37925, mark 0.14383
+  sampled violations of (G):
+    K  (m <= 1, hosted sign fits), grid  4N   -1.190e-07 at signs (0.995625, 0.995937)
+    K  (m <= 1, hosted sign fits), grid 16N   -1.295e-07 at signs (0.995625, 0.995977)
+    V1 (one sign above capacity)    -5.001e-09
+    V2 (two hosted signs)           +0.000e+00
+    m >= 3: D_end = 0.063042, S_int = 0.132274, S_int >= D_end: True
+  lower estimate D + 3v/4 = 0.442530555329   = E_1 -2.704e-07   (/pi: 0.140861850700)
+  potentials against Model 1 (max |difference|):
+    a, backbone marks in [0.25, 0.50]: 1.48e-06
+    a, backbone marks in [0.50, 0.68]: 3.12e-05
+    a, backbone marks in [0.68, 1.00]: 1.48e-06
+    R, hosted marks in [0.13, 0.17]:   6.25e-05
+    R, hosted marks in [0.17, 0.25]:   2.97e-06
+    a(1) = 0.442529998 (Model 1: 0.442530826);  R(1/2) = 0.114940004 (Model 1: 0.114938348)
+  tight grid pairs (reduced cost < 2e-9): 1616
+    equal marks (within 2 grid steps): 641, marks from 0.5738 to 1.0000
+    unequal marks with capacity <= 0.1440: 701, max |l - (1 - 3h/4)| = 0.0046
+    unequal marks with capacity > 0.1440: 274; larger mark in [0.6006, 0.7580], smaller in [0.5068, 0.7547], capacity in (0.1440, 0.1891]
+
+N = 1600  (1284001 constraints, 214 s)
+  D = 0.442530675615      D - E_1 = -1.502e-07
+  first node with R > 0: sign 0.37916, mark 0.14376
+  sampled violations of (G):
+    K  (m <= 1, hosted sign fits), grid  4N   -9.554e-08 at signs (0.729062, 0.808437)
+    K  (m <= 1, hosted sign fits), grid 16N   -9.554e-08 at signs (0.729062, 0.808437)
+    V1 (one sign above capacity)    -8.552e-08
+    V2 (two hosted signs)           +0.000e+00
+    m >= 3: D_end = 0.063126, S_int = 0.132233, S_int >= D_end: True
+  lower estimate D + 3v/4 = 0.442530603957   = E_1 -2.218e-07   (/pi: 0.140861866178)
+  potentials against Model 1 (max |difference|):
+    a, backbone marks in [0.25, 0.50]: 1.01e-06
+    a, backbone marks in [0.50, 0.68]: 3.09e-05
+    a, backbone marks in [0.68, 1.00]: 1.01e-06
+    R, hosted marks in [0.13, 0.17]:   6.18e-05
+    R, hosted marks in [0.17, 0.25]:   2.01e-06
+    a(1) = 0.442530988 (Model 1: 0.442530826);  R(1/2) = 0.114938025 (Model 1: 0.114938348)
+  tight grid pairs (reduced cost < 2e-9): 6280
+    equal marks (within 2 grid steps): 1345, marks from 0.5738 to 1.0000
+    unequal marks with capacity <= 0.1440: 1536, max |l - (1 - 3h/4)| = 0.0052
+    unequal marks with capacity > 0.1440: 3399; larger mark in [0.5948, 0.7547], smaller in [0.5045, 0.7531], capacity in (0.1440, 0.1885]
+
+last three sizes: successive differences 9.248e-08, 2.316e-08 (ratio 3.99)
+geometric extrapolation of D: 0.442530683356 = E_1 -1.424e-07   (/pi: 0.140861891452)

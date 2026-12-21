@@ -1,0 +1,25 @@
+line words of Proposition S, n = 28 m
+       n      float span      sum of backbone products   difference   span - n E_1   hosted marks not fitting
+      700      309.884740      309.884740            +0.00e+00    0.113162       0
+     1400      619.656594      619.656594            +1.14e-12    0.113438       0
+     2800     1239.199889     1239.199889            -2.27e-13    0.113576       0
+     5600     2478.286270     2478.286270            -3.64e-12    0.113646       0
+    11200     4956.458929     4956.458929            -9.09e-12    0.113680       0
+    22400     9912.804195     9912.804195            +1.27e-11    0.113697       0
+    44800    19825.494700    19825.494700            -2.36e-10    0.113706       0
+    89600    39650.875699    39650.875699            +4.37e-11    0.113710       0
+  span - n E_1 over these sizes: min 0.113162, max 0.113710, spread 5.49e-04
+  R3 passed (bounded excess over n E_1)
+
+cyclic words with the pair statistics of Model 1
+        n   float circumference   /(pi n)           circumference - n E_1   floaters not fitting
+      1400         620.023096   0.140971057949   0.479940                0
+      2800        1239.566175   0.140916488631   0.479863                0
+      5600        2478.652449   0.140889210519   0.479825                0
+     11200        4956.825054   0.140875573103   0.479805                0
+     22400        9913.170293   0.140868754806   0.479796                0
+     44800       19825.860785   0.140865345760   0.479791                0
+    204800       90630.892241   0.140862836884   0.579124                0
+             certified word cyclic_n204800.json, same float evaluation:
+    204800       90630.980739   0.140862974433   0.667622
+             built word minus certified word: -0.088498 (float; no certificate was made)
