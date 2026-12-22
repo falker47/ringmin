@@ -3,10 +3,11 @@
 ```text
 run_on=2026-12-21 and 2026-12-22
 base=research/cstar-structure-2026-12 @ 8054de5
-branch=research/cstar-gap-certificate-2026-12 (not on main)
+branch=research/cstar-gap-certificate-2026-12
 mode=STRICT (mathematical claims, certification logic)
-state=READY_FOR_REVIEW; author-internal; no review under RINGMIN_REVIEW_PROTOCOL.md
+state=on main at 55a60a7 (2026-12-22); author-internal; independent read-only review of 2026-12-22 (Section 9); lower endpoint of the ledger since 2026-12-22; no review under RINGMIN_REVIEW_PROTOCOL.md
 scope=new files under research/cstar_gap_certificate_2026-12/ only
+status_updated=2026-12-22 (this header, the paragraph "Status on 2026-12-22", status phrases in Sections 0, 4.3 and 9, three corrections in Sections 2.1, 4.2 and 9, the status blocks of Sections 9, 10, 12 and 13; proofs, certificates, verifier, scripts, tests and logs unchanged)
 ```
 
 No manuscript, submitted package, tag, ledger, status file, roadmap,
@@ -16,6 +17,19 @@ existing certificate or existing verifier was changed, and nothing under
 `knowledge/GLOBAL_BOUNDS_ASYMPTOTICS.md` is **unchanged** by this note: the
 bound below is not a ledger endpoint. As in the three December notes, the
 dossier of `AGENTS.md` Section 6 is folded into this note (Section 12).
+
+Status on 2026-12-22. The paragraph above describes the run of 2026-12-21
+and 2026-12-22, on its branch. This folder is on `main` since `55a60a7`,
+the commit that added it. An independent read-only session reviewed the
+chain on that commit on the same day; Section 9 records what it covered
+and what it did not. After it, a separate task,
+`ops/TASK-20261222__cstar_gap_lower_endpoint/`, entered the bound below
+in the ledger as the lower endpoint of `C_*`: the entry is
+"Second-neighbour and cyclic-word certificates: narrower endpoints
+(December 2026 notes)" of `knowledge/GLOBAL_BOUNDS_ASYMPTOTICS.md`. Where
+the text below says "the lower endpoint of the ledger" or "the present
+lower endpoint", it means `0.140859570128`, the endpoint until that task;
+that bound stays true and comes from a different method.
 
 Below, the *structure note* is `research/cstar_structure_2026-12/NOTE.md`,
 the *December 18 note* is `research/fable_cstar_2026-12/NOTE.md`, the
@@ -39,10 +53,11 @@ What it rests on:
 
 1. Lemma S, its corollary and Proposition G of the structure note, read
    again here adversarially (Section 2): no error found, no counterexample
-   in exact arithmetic. They remain author-internal and unreviewed.
+   in exact arithmetic. They were author-internal and unreviewed when this
+   was written; the review of 2026-12-22 is recorded in Section 9.
 2. Four short lemmas that reduce (G), for piecewise-linear potentials, to
    finitely many sign tests on integers (Section 3). New here, with hand
-   proofs; unreviewed.
+   proofs; unreviewed when this was written (Section 9).
 3. A stored pair of potentials `(a, R)` with rational nodes and an exact
    verifier, standard library only, which proves (G) for it on every pair of
    backbone signs, every number of hosted signs and every hosted sign
@@ -51,16 +66,16 @@ What it rests on:
 
 | Claim | Class |
 |---|---|
-| Lemma S, its corollary, the gap spans, Proposition G (Section 2) | exact theorems with hand proofs; author-internal; read twice (structure note, Section 8; here), no review under the protocol |
-| Lemmas D, M, V, K and Theorem C (Section 3) | exact theorems with hand proofs; new here; author-internal, unreviewed |
+| Lemma S, its corollary, the gap spans, Proposition G (Section 2) | exact theorems with hand proofs; author-internal; read twice (structure note, Section 8; here); independent review of 2026-12-22 (Section 9); no review under the protocol |
+| Lemmas D, M, V, K and Theorem C (Section 3) | exact theorems with hand proofs; new here; author-internal; independent review of 2026-12-22 (Section 9); no review under the protocol |
 | Checks V2 to V5 on `cert/gap_n1600.json`: inequality (G) for the stored `(a, R)` | computer-certified finite result (exact integers) |
 | `D(a, R) >= 0.442530600614813` for that file | computer-certified finite result (exact rationals) |
-| `C_* >= 0.140861865114` | proved corollary of Proposition G, of Theorem C, of the certified checks and of the limit theorem; it depends on results that are not reviewed; **not** a ledger endpoint |
+| `C_* >= 0.140861865114` | proved corollary of Proposition G, of Theorem C, of the certified checks and of the limit theorem, on which it depends; the lower endpoint of the ledger since 2026-12-22 (status paragraph above; review record in Section 9) |
 | `C_* >= 0.140861433457` from the reduced file `cert/gap_n200.json` | same class; superseded by the line above |
 | The float linear program, its value, the margin `delta = 1e-7` and why it is needed (Section 5) | numerical observations; the generator is not part of the proof |
 | 43 negative controls rejected; seeded exact tests without a counterexample (Sections 6 and 7) | engineering facts; tests, not premises |
-| The enclosure would become `[0.140861865114, 0.140862974434]`, `1.11e-6` wide against `3.40e-6` | consequence, if the note is accepted; not recorded in the ledger by this task |
-| `C_1 - 0.140861865114 = 7.2e-8` | numerical observation on two results that are both unreviewed |
+| The enclosure becomes `[0.140861865114, 0.140862974434]`, `1.11e-6` wide against `3.40e-6` | consequence; not recorded by the task of this note; recorded in the ledger on 2026-12-22 by the later task of the status paragraph above |
+| `C_1 - 0.140861865114 = 7.2e-8` | numerical observation; `C_1` is unreviewed and is not in the ledger |
 
 ## 1. What counts as failure
 
@@ -126,7 +141,9 @@ word is a nondecreasing sequence of positions with
 `span(w)` is the smallest span. By the limit note, Section 1, the smallest
 span is attained by `x_1 = 0`, `x_k = max_{j<k} (x_j + s_j s_k)`, and `b_n`
 is the smallest `span(w)` over the orders `w` of the marks `i/n`,
-`i = 1, ..., n`; `E = lim b_n/n` exists and `C_* = E/pi`.
+`i = 1, ..., n`. By the limit theorem, `E = lim b_n/n` exists and
+`C_* = E/pi`: the limit note states this in its Section 1, display (3),
+and proves it in its Sections 2 (inequality (6)) and 3.
 
 A sign is *backbone* if it is at least `1/2` and *hosted* if it is below
 `1/2`. A *gap* is a word `(x; f_1, ..., f_m; y)` with `x, y` backbone and
@@ -482,7 +499,7 @@ over the cells of `a` (twice) and of `R` is `D(a, R)`, a rational number.
 `pi_upper = 16 A - 4 B`, with `A` a partial sum of the series of
 `atan(1/5)` that ends with a positive term (31 terms) and `B` one of
 `atan(1/239)` that ends with a negative term (12 terms): an upper bound for
-`pi` by Machin's formula, within `1e-20` of it.
+`pi` by Machin's formula, `2.3e-45` above it.
 
 ### 4.3 The recorded run
 
@@ -507,8 +524,9 @@ PASS cert/gap_n1600.json
 and V6 gives `D(a, R)/pi >= D(a, R)/pi_upper >= claim`. ∎
 
 Class: proved corollary of Proposition G, Theorem C, the certified checks
-and the limit theorem; it depends on results that are not reviewed; not a
-ledger endpoint.
+and the limit theorem, on which it depends. It is the lower endpoint of
+the ledger since 2026-12-22 (status paragraph after the header); the
+review record is in Section 9.
 
 Consistency (F4): `0.140861865114 < C_1 = 0.140861936783 < 0.140862974434`.
 
@@ -718,14 +736,17 @@ file.
 - The same session wrote the lemmas, the verifier, the controls and the
   tests. Nothing here was reviewed under `RINGMIN_REVIEW_PROTOCOL.md`.
 - The bound rests on Lemma S and Proposition G of the structure note,
-  which are also unreviewed, and on the limit theorem of the limit note.
+  which were also unreviewed when this was written, and on the limit
+  theorem of the limit note.
 - The verifier is sound by the lemmas of Section 3, not complete: a file
   that satisfies (G) can be refused.
 - The certificate is the stored file. A rerun of the generator depends on
   the scipy and HiGHS versions at the `1e-9` level; on this machine three
   solves gave the same bytes.
-- All runs are local (Windows 11, Python 3.14.3). Hosted CI was not run on
-  this branch, and the folder is outside `testpaths`.
+- All runs are local (Windows 11, Python 3.14.3). Hosted CI had not run
+  on this branch when this was written. After the push it ran on
+  `55a60a7` and succeeded (status block below); it does not run the tests
+  or the verifier of this folder, which is outside `testpaths`.
 
 Points to attack, in the order in which an error would cost most:
 
@@ -744,7 +765,81 @@ Points to attack, in the order in which an error would cost most:
    points.
 6. V6: the cell formula, the factor 2 on `a`, `pi_upper`.
 
+**Status on 2026-12-22.** The five limits and the six points above are as
+written before the review, apart from one dated phrase in the second
+limit and the sentence on hosted CI in the fifth.
+
+- On `main`. `main` was fast-forwarded from `277de06` to `55a60a7` on
+  2026-12-22. The 33 files of this folder and of the folder of the
+  structure note were added; no existing file changed.
+- Independent review of 2026-12-22. A separate read-only session reviewed
+  the chain on commit `55a60a7`. This record is taken from its report,
+  which was read in the task named in the status paragraph after the
+  header. The report and the code of the review are not tracked in this
+  repository, and that task ran none of that code again.
+- What it did, by its report. It wrote again, from the statements, the
+  proofs of Lemma S, of its corollary, of the gap spans, of Proposition G,
+  of Lemmas D, M, V, K and of Theorem C: no error, no counterexample. The
+  report addresses each of the six points above and finds no error in
+  any of them. It read the verifier line by line against the hypotheses
+  of Theorem C and derived the integer formula of V3 by hand.
+- What it reproduced, by its report, with code of its own that shares
+  none with this folder. On `cert/gap_n1600.json`: V3 with the counts of
+  Section 4.3 (1280800 cell pairs, 7 subdivided, 1280840 boxes, deepest
+  level 2), in exact rationals from the definitions; (K) again by a
+  second method, without the tangent plane of Lemma K, with no failure;
+  V4 on all 3354059673 triples of nodes; V5 with the same `D_end` and
+  `S_int`; the values `D(a, R) = 0.442530600614813546...` and
+  `D(a, R)/pi = 0.140861865114545826...`, with `pi` from another formula.
+  It found no negative slack of (G) in 244161 exact evaluations, and no
+  accepted file that violates (G) among 700 small certificates at the
+  edge of acceptance. The verifier rejected seven altered files of the
+  review, each with an exact witness. It ran again the commands of
+  Section 11, except the two runs of the generator and the search of the
+  margin, and the tests of the folder, with the lines of the logs, and
+  found the sixteen hashes of Section 11 equal to the files of the
+  commit.
+- Not covered by that review: the limit theorem of the limit note
+  (existence of `E`, `C_* = E/pi`), on which the bound depends like both
+  endpoints of the ledger, except the left inequality of (6), which it
+  checked again; the upper endpoint `0.140862974434`; `C_1` and
+  Proposition S of the structure note; whether the stored potentials are
+  optimal; the generator, the linear program, the search of the margin
+  and the numbers of Section 5, which are not part of the proof; the
+  correctness of the Python interpreter.
+- Same model. The session that reviewed and the session that wrote this
+  note are sessions of the same AI model. Proofs written again, separate
+  code and a second method for (K) lower the risk of a common error and
+  do not remove it. No human or external referee has read the chain.
+- It is not the review of `RINGMIN_REVIEW_PROTOCOL.md`. Its registry was
+  not read or updated, and no review under that protocol is recorded for
+  this note in this repository. The first limit above stands in that
+  sense.
+- Applied here from the remarks of the review: the distance of `pi_upper`
+  from `pi` in Section 4.2 (`2.3e-45`; "within `1e-20`" was true and
+  loose), the sentence on hosted CI above, and the reference to the limit
+  note in Section 2.1. Not applied: the review notes that the verifier is
+  prudent beyond need in two cases (with `R` identically zero it still
+  asks `S_int >= 2 D_end`; some small files one unit past the edge of
+  acceptance are refused with no violation of (G) found). That is the
+  third limit above, in the safe direction; the verifier is not edited.
+- Hosted CI. Two runs of the workflow `CI` exist for `55a60a7`, one for
+  the push of the branch and one for the push to `main`, both with
+  conclusion `success` (read on 2026-12-22). They run the suite of the
+  repository and its verifiers, not the tests or the verifier of this
+  folder.
+- The verifier requires `claim > 0.140859570128` (V7) and its text calls
+  that number the certified lower endpoint of the ledger. It is the
+  endpoint until 2026-12-22. The verifier is not edited, so that the
+  hashes of Section 11 stay valid.
+
 ## 10. Not done
+
+As written before the review and before the ledger task. Since
+2026-12-22 the first point is superseded for the ledger and for
+`CURRENT_STATUS.md` (status paragraph after the header), and the review
+of Section 9 wrote a second implementation, which is not tracked in this
+repository.
 
 - The ledger, `CURRENT_STATUS.md` and the roadmap are untouched: the bound
   is not registered anywhere but here.
@@ -852,6 +947,9 @@ protected    manuscripts, submitted packages, tags, knowledge/, PROJECT_KNOWLEDG
              research/cstar_structure_2026-12/: none changed
 integration  by the instruction of this task, the branch is committed and pushed only on the author's
              explicit yes; nothing goes to main; the bound is not entered in the ledger
+after        2026-12-22: on main at 55a60a7; independent read-only review of the same day (Section 9);
+             the bound entered in the ledger by ops/TASK-20261222__cstar_gap_lower_endpoint/, which also
+             made the status update of the header; the lines above describe the task of this note
 ```
 
 Gates: adversarial reading without a counterexample (met, Section 2);
@@ -912,6 +1010,14 @@ In order, 2026-12-21 and 2026-12-22. Failed attempts are kept.
     independent. No decision of the verifier, no line of a `PASS` and no
     seeded stream changed; both certificates came out identical.
 12. Final runs of Section 11, all on the final code.
+13. 2026-12-22, after the task of this note, by
+    `ops/TASK-20261222__cstar_gap_lower_endpoint/`: the status update
+    listed in the header. Three corrections from the review of Section 9:
+    in Section 2.1 the limit theorem is referred to the sections of the
+    limit note that prove it, not only to its Section 1; in Section 4.2
+    "within `1e-20`" becomes "`2.3e-45` above"; in Section 9 the
+    sentence on hosted CI says what ran after the push. No proof,
+    certificate, verifier, script, test or log was changed.
 
 ### 12.3 Evidence
 
@@ -943,3 +1049,8 @@ Independent review, under `RINGMIN_REVIEW_PROTOCOL.md`, of the chain behind
 (Section 3 here), and the verifier with a rerun of Sections 4, 6 and 7.
 Outcome: whether `0.140861865114` may replace `0.140859570128` as the lower
 endpoint of the ledger.
+
+Status on 2026-12-22. The replacement was made on 2026-12-22, after the
+independent review recorded in Section 9, which is not the review under
+the protocol. That review is still open for this chain. The one next task
+of the repository is the one of `CURRENT_STATUS.md`.

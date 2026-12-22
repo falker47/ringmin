@@ -1344,12 +1344,16 @@ referee.
 
 ### Second-neighbour and cyclic-word certificates: narrower endpoints (December 2026 notes)
 
-**Recorded:** 2026-12-20. **Sources:**
+**Recorded:** 2026-12-20; the lower endpoint of `C_*` was replaced on
+2026-12-22. **Sources:**
 `research/fable_cstar_2026-12/NOTE.md` (below: note A) and
 `research/cstar_bracket_2026-12/NOTE.md` (note B), on `main` since
-`190436f`. This entry indexes the results; the notes hold the proofs, and
-their folders hold the certificates and the verifiers. Nothing here is
-part of either submitted manuscript.
+`190436f`, and `research/cstar_gap_certificate_2026-12/NOTE.md` (note C),
+on `main` since `55a60a7`. This entry indexes the results; the notes hold
+the proofs, and their folders hold the certificates and the verifiers.
+Nothing here is part of either submitted manuscript. The heading is the
+one of 2026-12-20, kept because other documents link to it; since
+2026-12-22 the entry also holds the gap-duality certificate of note C.
 
 `C_2` in this entry is `C_p` of Corollary 5.2 of the entry above at
 `p = 2`, the constant of the radii `i^2`. It is not the second-block
@@ -1359,32 +1363,52 @@ line span of the marks `(i/n)^2`, as in note B.
 | Claim | Class | Evidence |
 |---|---|---|
 | Note A: Lemma 4, Theorem 5, Lemma 6. Note B: Theorem U, Lemma W, Theorem Q | exact theorems, author-internal | written proofs; adversarial review of 2026-12-20 (below) |
+| Note C: Lemma S, its corollary on gaps, the gap spans and Proposition G (Section 2; first stated in `research/cstar_structure_2026-12/NOTE.md`, Sections 2 and 6.1); Lemmas D, M, V, K and Theorem C (Section 3) | exact theorems, author-internal | written proofs; independent review of 2026-12-22 (below) |
 | Inequality (D) of Theorem 5 for three stored pairs `(phi, h)`: on all `128^3` cells for the cutoff `2/5`, on all `192^3` cells for each of the cutoffs `19/50` and `71/200` | computer-certified finite results (exact integers) | `research/fable_cstar_2026-12/cert/verify_m2_certificate.py`, and for the third pair `research/cstar_bracket_2026-12/lower/verify_quadratic_claim.py`, which calls it; by the author's report, (D) re-proved with independent code in the review of 2026-12-20 (see “Review status”) |
 | Premise (C) of Theorem U for the placements built from six stored cyclic words: four for the marks `i/n`, two for the marks `(i/n)^2`, of up to `204800` labels | computer-certified finite results (exact integers) | `research/cstar_bracket_2026-12/upper/verify_cyclic_certificate.py`, on the arcs shorter than 1 for the two words of `204800` labels; by the author's report, (C) re-proved with independent code in the same review, on the same arcs for those two words |
-| `0.140859570128 <= C_* <= 0.140862974434` | proved corollary of Theorem 5 (lower endpoint) and of Theorem U (upper endpoint), of the certified checks and of the [global-limit theorem](#global-normalized-limit-and-effective-variational-characterization); it depends on that theorem | note B, Corollary L and Section 2.3 |
+| The hypotheses of Theorem C for the pair of potentials `(a, R)` stored in `cert/gap_n1600.json` of note C (checks V2 to V5: the conditions on the nodes and that `R` is nondecreasing from `0`, (K) on every pair of cells, (N) at every admissible triple of nodes, `S_int >= max(0, 2 D_end)`); and `D(a, R)/pi_upper >= 0.140861865114` for a rational upper bound `pi_upper` of `pi` (check V6) | computer-certified finite results (exact integers and rationals) | `research/cstar_gap_certificate_2026-12/cert/verify_gap_certificate.py`; by the report of the review of 2026-12-22, reproduced there with independent code, (K) also by a second method (see “Review status”) |
+| `0.140861865114 <= C_* <= 0.140862974434` | proved corollary of Proposition G and Theorem C of note C (lower endpoint) and of Theorem U (upper endpoint), of the certified checks and of the [global-limit theorem](#global-normalized-limit-and-effective-variational-characterization); it depends on that theorem | note C, Corollary C (Section 4.3); note B, Section 2.3 |
+| `C_* >= 0.140859570128`, the lower endpoint of this entry from 2026-12-20 to 2026-12-22 | proved corollary of Theorem 5, of its certified check and of the same theorem, on which it depends; still true, by a different method (second neighbours); weaker than the row above by `2.295e-6` | note B, Corollary L |
 | `0.088410198598 <= C_2 <= 0.088425558243` | conditional claim. Theorems Q and U and the certified checks give the two inequalities for `(1/pi) liminf b_n^(2)/n`; reading them as bounds on `C_2` needs the radius-profile limit of the entry above (Theorem 3.2 and Corollary 5.2 of the Paper II journal draft) | note B, Section 5 |
-| Finite-size law `B_n ~ nE + phi(1)/2`, the point estimates of `C_*` and `C_2`, the float LP tables and the search scores | numerical observations; the estimates are heuristic | note A, Section 6; note B, Sections 2.4, 3, 4 and 5 |
+| Finite-size law `B_n ~ nE + phi(1)/2`, the point estimates of `C_*` and `C_2`, the float LP tables and the search scores; in note C, the float linear program, its value and the margin of the stored potentials | numerical observations; the estimates are heuristic | note A, Section 6; note B, Sections 2.4, 3, 4 and 5; note C, Section 5 |
 
-Consequences. The enclosure of `C_*` is `3.40e-6` wide and the conditional
-one of `C_2` is `1.536e-5` wide. They are the narrowest recorded
-enclosures: the entry above has `0.1405694688 < C_* < 0.140958576058` and
+Consequences. The enclosure of `C_*` is `1.109e-6` wide and the
+conditional one of `C_2` is `1.536e-5` wide. They are the narrowest
+recorded enclosures: the entry above has
+`0.1405694688 < C_* < 0.140958576058` and
 `(434+4 sqrt 2)/(1587 pi) <= C_2 < 0.088581212993`. Those endpoints, the
 endpoint `C_term+eta_width` and the constructions up to `U_4` stay true;
-this entry changes none of them. Corollary 8 of note A,
-`C_* >= 0.140839831359`, is the same statement for the first stored pair.
-The notes also state both endpoints of `C_*` for `liminf R*(n)/n^2`; that
-form uses the two-sided finite inequality of the global-limit entry and
-not the existence of the limit.
+this entry changes none of them. From 2026-12-20 to 2026-12-22 the lower
+endpoint of `C_*` in this entry was `0.140859570128` and the enclosure
+was `3.40e-6` wide. That bound stays true: it comes from Theorem 5, a
+different method, and the proof of the present lower endpoint does not
+use it. Corollary 8 of note A, `C_* >= 0.140839831359`, is the same
+statement as that bound for the first stored pair. Notes A and B also
+state the bound `0.140859570128` and the upper endpoint for
+`liminf R*(n)/n^2`; that form uses the two-sided finite inequality of the
+global-limit entry and not the existence of the limit. Note C states its
+bound for `C_*` only, through the existence of the limit.
 
 Not implied: sharpness of either endpoint; an elementary expression for
 `C_*` or `C_2`; any optimizing order or contact structure at finite `n`;
 a bound from any float value or from the finite-size law. The verifiers
 print the two endpoints of the quadratic profile as bounds on `C_2`; the
-condition is stated in note B and here, not in their output.
+condition is stated in note B and here, not in their output. The
+verifier of note C requires its claim to exceed `0.140859570128`, which
+its text calls the certified lower endpoint of the ledger (check V7),
+and prints the difference; that is the endpoint of this entry until
+2026-12-22, and the verifier is not edited. Of
+`research/cstar_structure_2026-12/NOTE.md` this entry records only
+Lemma S, its corollary, the gap spans and Proposition G, as note C proves
+them again. Its Proposition S, its closed-form value and its model are
+not recorded in this ledger: they are author-internal, outside the review
+of 2026-12-22, and the lower endpoint does not use them.
 
-Review status. By the author's report, an adversarial review of
-2026-12-20, made in a separate read-only session on commit `190436f`,
-covered Lemma 4, Theorem 5, Lemma 6, Theorem U, Lemma W and Theorem Q. It
+Review status of notes A and B (the upper endpoint of `C_*`, the bound
+`0.140859570128`, both endpoints of `C_2`). By the author's report, an
+adversarial review of 2026-12-20, made in a separate read-only session on
+commit `190436f`, covered Lemma 4, Theorem 5, Lemma 6, Theorem U, Lemma W
+and Theorem Q. It
 found no gap and no counterexample, and it re-proved (D) for the three
 pairs and (C) for the six placements with code of its own. Its report and
 its code are not tracked in this repository. It does not cover:
@@ -1407,6 +1431,59 @@ report the review, examined their arcs shorter than 1, which suffices by
 Lemma W. The three verifiers were run again on the nine certificates on
 2026-12-20, with the verdicts and the numbers of the notes
 (`ops/TASK-20261220__cstar_bracket_integration/EVIDENCE.md`).
+
+Review status of note C (the lower endpoint of `C_*`). An independent
+read-only session reviewed note C on 2026-12-22, on commit `55a60a7`.
+This record is taken from its report, which was read in the task that
+wrote the record. The report and the code of the review are not tracked
+in this repository, and that task ran none of that code again. By the
+report, the review:
+
+- wrote again, from the statements, the proofs of Lemma S, of its
+  corollary, of the gap spans, of Proposition G, of Lemmas D, M, V, K and
+  of Theorem C, and found no error and no counterexample;
+- read the verifier line by line against the hypotheses of Theorem C,
+  and derived by hand the integer formula of its check V3;
+- reproduced on `cert/gap_n1600.json`, with an implementation of its own
+  that shares no code with the verifier, the counts and the outcome of
+  the checks V3, V4 and V5, and the values of `D(a, R)` and of
+  `D(a, R)/pi`: (K) in exact rationals from the definitions, and again by
+  a second method that does not use the tangent plane of Lemma K; (N) on
+  all `3354059673` triples of nodes;
+- found no negative slack of (G) in `244161` exact evaluations, and no
+  accepted file that violates (G) among `700` small certificates at the
+  edge of acceptance; the verifier rejected seven altered files of the
+  review, each with an exact witness;
+- ran again the verifier, the controls, the checks and the tests of the
+  folder of note C, with the lines of the recorded logs, and found the
+  sixteen hashes listed in note C equal to the files of the commit.
+
+It does not cover:
+
+- the global-limit theorem (the existence of the limit and
+  `C_* = (1/pi) lim b_n/n`), on which both endpoints of `C_*` depend; of
+  it the review checked again only the left inequality
+  `b_n/(pi*n)-1/n <= R*(n)/n^2`;
+- the upper endpoint `0.140862974434`, whose review record is the one of
+  2026-12-20 above;
+- the generator and the float linear program of note C, which were not
+  run again, the search of the margin and the numbers of its Section 5;
+  note C keeps them outside the proof;
+- Proposition S, its closed-form value and the model of
+  `research/cstar_structure_2026-12/NOTE.md`, and whether the stored
+  potentials are optimal;
+- the correctness of the Python interpreter (large integers, `json`,
+  `fractions`).
+
+The session that reviewed and the session that wrote note C are sessions
+of the same AI model. Proofs written again, separate code and a second
+method for (K) lower the risk of a common error and do not remove it. No
+human or external referee has read the chain. It is not the review of
+`RINGMIN_REVIEW_PROTOCOL.md`: the registry of that protocol was not read
+or updated, and no review under it is recorded for this result in this
+repository. The verifier of note C was run again on
+`cert/gap_n1600.json` on 2026-12-22, with the verdict and the numbers of
+the note (`ops/TASK-20261222__cstar_gap_lower_endpoint/EVIDENCE.md`).
 
 ## Heuristic, conjectural, and disproved global claims
 
